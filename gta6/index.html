@@ -8,7 +8,7 @@
   SEO — canonical · og:url 은 실제 배포 주소(https://yderz.com/gta6/)로 설정되어 있습니다.
   (예: https://yderz.com/gta6/ 또는 GitHub Pages 주소)
 ============================================================ -->
-<title>GTA 6 공략 허브 (시안)</title>
+<title>GTA 6 공략 허브 — 스토리 13편 · 히든 차량 · 인터랙티브 지도 | YDERZ</title>
 <meta name="description" content="GTA 6 한국어판 공략을 한 페이지에. 챕터1~3 스토리 13편, 방탄차·군용 험비·85 센티넬 위치를 지도 핀으로, 히든 패키지·스턴트 점프·다리 밑 통과 등 수집품·활동 8,555핀까지 인터랙티브 지도에서.">
 <meta name="keywords" content="GTA 6 공략, GTA6 스토리 공략, GTA 6 방탄차, GTA 6 군용 험비, GTA 6 85 센티넬, GTA 6 히든미션, GTA 6 돈복사, GTA 6 지도, GTA 6 히든 패키지, GTA 6 수집품 지도">
 <meta name="author" content="YDERZ (와이더즈)">
@@ -542,6 +542,31 @@ footer .foot-cc a{font-weight:700}
   .map-detail .spec-row{grid-template-columns:42px 1fr}
 }
 @media (max-width:390px){.brand-sub{display:none}}
+
+/* 사이트 공통 메뉴 */
+.site-nav{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav .lbl{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);padding-right:2px}
+.site-nav a{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ink-dim);border:1px solid var(--line);border-radius:99px;padding:5px 11px;white-space:nowrap;background:var(--card)}
+.site-nav a:hover{color:var(--ink);border-color:var(--pink)}
+.site-nav a[aria-current="page"]{color:#04211d;background:var(--cyan);border-color:transparent}
+
+/* 웹 공략 가이드 바로가기 */
+.guides-strip{margin:18px 0 0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:14px}
+.guides-strip .gs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.guides-strip h2{margin:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.guides-strip h2::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--pink),var(--violet))}
+.guides-strip .more{font-size:12px;font-weight:800;color:var(--cyan)}
+.guides-strip .more:hover{text-decoration:underline;text-underline-offset:3px}
+.guides-strip ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+@media (min-width:700px){.guides-strip ul{grid-template-columns:1fr 1fr}}
+.guides-strip li a{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-dim);padding:7px 9px;border-radius:9px;border:1px solid transparent;background:var(--line-soft)}
+.guides-strip li a:hover{color:var(--ink);border-color:var(--cyan-soft);background:var(--card-hi)}
+.guides-strip li .n{font-size:10.5px;font-weight:800;color:var(--pink);font-variant-numeric:tabular-nums}
+.guides-strip li .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guides-strip li .r{margin-left:auto;font-size:10.5px;color:var(--ink-mute);white-space:nowrap}
+footer .footnav{display:flex;flex-wrap:wrap;gap:4px 12px;flex-basis:100%;margin-bottom:8px}
+footer .footnav a{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -586,6 +611,15 @@ footer .foot-cc a{font-weight:700}
       <button class="tab" type="button" data-tab="vehicle" aria-pressed="false">히든 차량 <span class="cnt" data-cnt="vehicle">0</span></button>
       <button class="tab" type="button" data-tab="tip" aria-pressed="false">무기·팁 <span class="cnt" data-cnt="tip">0</span></button>
       <button class="tab" type="button" data-tab="map" aria-pressed="false">지도 <span class="cnt" data-cnt="map">0</span></button>
+    </nav>
+
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <span class="lbl" aria-hidden="true">YDERZ</span>
+      <a href="/gta6/" aria-current="page">공략 허브</a>
+      <a href="/gta6/guides/">웹 공략 가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
     </nav>
   </div>
 </header>
@@ -667,6 +701,22 @@ footer .foot-cc a{font-weight:700}
     </div>
 
     <div class="ad-slot"><span>광고 자리 A</span></div>
+
+    <!-- 웹 전용 원본 공략 6편 바로가기 -->
+    <section class="guides-strip" aria-labelledby="gsTitle">
+      <div class="gs-head">
+        <h2 id="gsTitle">웹 공략 가이드 6편</h2>
+        <a class="more" href="/gta6/guides/">전체 보기 →</a>
+      </div>
+      <ul>
+        <li><a href="/gta6/guides/bulletproof-car/"><span class="n">01</span><span class="t">방탄차 — 데빌즈 로프 건틀릿</span><span class="r">엠브로시아</span></a></li>
+        <li><a href="/gta6/guides/humvee/"><span class="n">02</span><span class="t">군용 험비 '92 패트리어트</span><span class="r">갈렛 마시</span></a></li>
+        <li><a href="/gta6/guides/sentinel-85/"><span class="n">03</span><span class="t">에어서스펜션 85' 센티넬</span><span class="r">카프리</span></a></li>
+        <li><a href="/gta6/guides/hidden-mission/"><span class="n">04</span><span class="t">바네사 노트북 — 무료 차고</span><span class="r">라 펄</span></a></li>
+        <li><a href="/gta6/guides/money-glitch/"><span class="n">05</span><span class="t">은닉물 가방 복사</span><span class="r">햄릿</span></a></li>
+        <li><a href="/gta6/guides/drain-plunger/"><span class="n">06</span><span class="t">뚫어뻥 — 배관 작업</span><span class="r">키 렌토</span></a></li>
+      </ul>
+    </section>
 
     <!-- ============================================================
          인터랙티브 지도 (MapGenie / Zelda Dungeon 스타일)
@@ -798,11 +848,18 @@ footer .foot-cc a{font-weight:700}
       <h2>이 페이지에 대해</h2>
       <p>YDERZ(와이더즈)가 직접 플레이하고 해외 공략과 교차 확인해 쓴 GTA 6 한국어판 공략 모음입니다. 미션명은 인게임 한국어 표기를 먼저 쓰고 영문 원제를 함께 적었습니다.</p>
       <p>지도는 Rockstar Games 공식 레오니다 지도(포스터판)를 배경으로 쓰고, YDERZ 검증 핀 9개와 <b>Open GTA 6 Map</b>(CC BY 4.0)의 수집품·활동·장소 핀 8,555개를 함께 올렸습니다. Open GTA 6 Map 좌표는 해안선·도로망 대조로 이 지도에 맞게 보정했고 카테고리 이름은 한국어로 옮겼습니다. 핀은 근사 위치이니 정확한 좌표·동선은 각 글의 지도 이미지를 봐 주세요. 진행률 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
-      <p>문의: <a href="https://blog.naver.com/yderz" target="_blank" rel="noopener">blog.naver.com/yderz</a></p>
+      <p>문의: <a href="/contact/">yderz.com/contact</a> · <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a> · <a href="https://blog.naver.com/yderz" target="_blank" rel="noopener">blog.naver.com/yderz</a></p>
       <p style="font-size:11.5px;color:var(--ink-mute)">GTA 6 및 관련 상표는 Rockstar Games의 자산이며, 이 페이지는 팬 공략 사이트입니다.</p>
     </div>
 
     <footer>
+      <div class="footnav">
+        <a href="/gta6/guides/">웹 공략 가이드</a>
+        <a href="/about/">소개</a>
+        <a href="/contact/">문의</a>
+        <a href="/privacy/">개인정보처리방침</a>
+        <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a>
+      </div>
       <span>© 2026 YDERZ (와이더즈)</span>
       <span>마지막 정리 2026-12-08 · 공략 <span id="footTotal">26</span>편 · 지도 <span id="footPins">9</span>핀</span>
       <span class="foot-cc">Map data: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0) · 한국어 번역·좌표 보정 · 지도 배경 © Rockstar Games</span>

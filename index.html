@@ -71,11 +71,21 @@
   .tx span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-mute);line-height:1.5}
   .go{margin-left:auto;color:var(--ink-mute);font-size:17px;flex:0 0 auto}
 
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media (max-width:380px){.mini{grid-template-columns:1fr}}
+  .mini a{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:13px;font-weight:700;color:var(--ink-dim);text-decoration:none;
+    background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+  .mini a:hover{color:var(--ink);border-color:var(--line-hi);background:rgba(255,255,255,.04)}
+
   footer{
     flex:0 0 auto;border-top:1px solid var(--line);padding-top:16px;
     color:var(--ink-mute);font-size:11.5px;line-height:1.7}
   footer a{color:#c9d2e2;text-decoration:none;border-bottom:1px solid var(--line-hi)}
   footer p{margin:0 0 4px}
+  .footnav{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:9px}
+  .footnav a{border-bottom:0;font-weight:700}
 </style>
 </head>
 <body>
@@ -105,6 +115,15 @@
         <span class="go" aria-hidden="true">→</span>
       </a>
 
+      <a class="card" href="/gta6/guides/">
+        <div class="ic" aria-hidden="true">🧭</div>
+        <div class="tx">
+          <b>웹 공략 가이드 6편</b>
+          <span>위치 · 선행 조건 · 단계 · 실패 시 복구까지</span>
+        </div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+
       <a class="card" href="https://blog.naver.com/yderz" target="_blank" rel="noopener">
         <div class="ic" aria-hidden="true">✍️</div>
         <div class="tx">
@@ -114,10 +133,22 @@
         <span class="go" aria-hidden="true">↗</span>
       </a>
     </nav>
+
+    <div class="mini">
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의 · 오류 제보</a>
+    </div>
   </main>
 
   <footer>
-    <p>문의 · <a href="https://blog.naver.com/yderz" target="_blank" rel="noopener">blog.naver.com/yderz</a></p>
+    <div class="footnav">
+      <a href="/gta6/">공략 허브</a>
+      <a href="/gta6/guides/">공략 가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+    </div>
+    <p>문의 · <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a></p>
     <p>GTA 6 및 관련 상표는 Rockstar Games의 자산이며, 이 사이트는 팬 공략 사이트입니다.</p>
     <p>© 2026 YDERZ (와이더즈)</p>
   </footer>
