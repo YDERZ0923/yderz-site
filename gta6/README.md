@@ -7,7 +7,8 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 페이지 전체(HTML·CSS·JS 한 파일). 외부 CDN 없음. 수집품·활동 핀 데이터도 이 안에 내장 |
-| `map-leonida.jpg` | 지도 배경 — Rockstar 공식 레오니다 지도(포스터판 5775×7900)에서 지도 영역만 잘라 2400×3353으로 축소 |
+| `map-leonida-ingame.jpg` | 지도 배경 — **인게임 레오니다 지도**(직접 촬영 영상 합성, 3000×4182). 2026-12-08 교체 |
+| `map-leonida.jpg` | (이전) Rockstar 공식 포스터 지도 2400×3353 — 롤백용으로만 남겨 둠 |
 | `map-ambrosia.jpg` | 방탄차 핀 상세에 쓰는 인게임 지도 캡처(엠브로시아 일대) |
 | `README.md` | 이 문서 |
 
@@ -24,6 +25,22 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 - **검색**: 상단 검색창은 블로그 공략과 동시에 전체 핀을 한글/영문으로 찾습니다. 결과는 지도 위 `~ 지도 핀 N개` 목록에 뜨고, 누르면 해당 핀으로 이동해 상세가 열립니다(꺼 둔 카테고리도 자동으로 켜짐).
 - **출처 표기(CC BY 4.0)**: 지도 패널 상단·지도 범례·푸터에 `Map data: Open GTA 6 Map (CC BY 4.0) · 한국어 번역·좌표 보정`과 원 저장소 링크를 넣었습니다. 라이선스상 이 표기는 지우지 마세요.
 
+
+## 2026-12-08 지도 교체 — 인게임 지도 합성
+
+- **원본**: 사용자가 직접 촬영한 인게임 지도 영상 두 편
+  - 전체 지도(넓게 보기): `attachments/2026-12-08/27286-….mp4` (1280×720, 100초, 5:55 PM)
+  - 유튜브 `https://youtu.be/fAY2FuX-jKo` (4:55, 1080p60 업로드본) — 봇 확인 차단으로 파일 내려받기 불가, 720p 화면 캡처로도 원본보다 해상도가 높지 않아 베이스로는 쓰지 않음
+- **제작 과정** (`downloads/gta6-map-video/` 스크립트)
+  1. 4fps 프레임 399장 추출 → SIFT 특징점으로 프레임 간 이동(순수 평행이동, 스케일 1.000±0.002) 추정 → 전역 최소자승으로 0.4px 이내 정합
+  2. 2배 캔버스에 다중 노출 합성(`build2x.py`) — UI(상단 바·좌측 아이콘 열·머니·우측 범례) 마스크, 구름/미탐험 영역 제외
+  3. 구름에 가린 7% 구역은 Open GTA 6 Map 벡터(육지·도시·도로)와 주변색 inpaint를 섞어 보정(`compose2.py`)
+  4. 바다·먼바다는 거리 기반 합성색으로 정리해 타일 경계·UI 잔상을 제거(`finalize6.py`)
+  5. 3000×4182로 리사이즈 + 언샤프. 최종 894KB
+- **좌표 정합**: 게임 격자 → 이미지 선형 변환(`s = 3.7863 px/unit`, 원점 211.31/215.19). 육지 마스크 IoU **0.80**, 도로망을 겹쳐 바이스 시티·포트 겔혼·켈리 카운티에서 도로선 일치 확인
+- **한계(솔직히)**: 720p 원본이라 최대 확대에서 부드럽습니다. 해상도는 주 전체 기준 약 1,450px(1배) → 2배 다중노출로 3,000px. 게임 POI 아이콘·한글 지명이 지도에 함께 찍혀 있습니다.
+- YDERZ 9핀은 기존 포스터 백분율을 3차 다항식 역변환으로 게임 좌표로 되돌린 뒤 새 지도 좌표로 옮겼습니다(`downloads/gta6-map-video/yderz_game_coords.json`).
+
 ## 배포 상태 (2026-12-08)
 
 | 항목 | 값 |
@@ -39,7 +56,7 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 
 ```bash
 # 이 폴더(gta6-guide-web)가 원본입니다. 사이트 레포의 gta6/ 폴더로 복사해 커밋·푸시하면 1~2분 뒤 반영됩니다.
-cp index.html README.md map-ambrosia.jpg map-leonida.jpg <yderz-site 체크아웃>/gta6/
+cp index.html README.md map-ambrosia.jpg map-leonida-ingame.jpg <yderz-site 체크아웃>/gta6/
 cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱신" && git push
 ```
 
@@ -78,7 +95,7 @@ cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱�
 
 ### 지도 핀
 
-- YDERZ 핀: `var PINS = [...]` 배열. 좌표는 `map-leonida.jpg`(2400×3353) 기준 **백분율**입니다.
+- YDERZ 핀: `var PINS = [...]` 배열. 좌표는 `map-leonida-ingame.jpg`(3000×4182) 기준 **백분율**입니다.
   ```js
   {id:"p1", slug:"bulletproof-car", post:"h1", cat:"vehicle", x:56.72, y:35.79, label:"방탄차"}
   ```
