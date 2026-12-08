@@ -250,8 +250,15 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .pin.g-randy .pin-body{background:linear-gradient(150deg,#7c3aed,#22d3ee)}
 .pin.g-randy .pin-body span{font-size:10px;font-weight:800;color:#fff;letter-spacing:-.02em}
 .pin.g-randy .pin-label{font-size:10px}
+/* 방탄차 3대 — 따로 모아 보는 그룹 핀 */
+.pin.g-bulletproof{width:26px;height:33px}
+.pin.g-bulletproof .pin-body{width:26px;height:26px;border-width:1.8px;background:linear-gradient(150deg,#e8a317,#fde68a)}
+.pin.g-bulletproof .pin-body span{font-size:13px}
+.pin.g-bulletproof .pin-label{font-size:10.5px;border-color:rgba(253,230,138,.45)}
 .chip.cr{background:rgba(124,58,237,.16);border-color:rgba(124,58,237,.45)}
 .chip.cr .n{color:#a78bfa}
+.chip.cb{background:rgba(240,180,41,.12);border-color:rgba(240,180,41,.42)}
+.chip.cb .n{color:#fcd34d}
 .pin::after{
   content:"";position:absolute;left:50%;bottom:-4px;width:10px;height:4px;border-radius:50%;
   background:rgba(0,0,0,.45);transform:translateX(-50%);
@@ -344,6 +351,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .map-legend i{width:9px;height:9px;border-radius:50%;display:block}
 .map-legend i.v{background:linear-gradient(150deg,#ff2f7d,#fb923c)}
 .map-legend i.s{background:linear-gradient(150deg,#18c8b4,#38e1c4)}
+.map-legend i.b{background:linear-gradient(150deg,#e8a317,#fde68a)}
 .map-legend i.t{background:linear-gradient(150deg,#ffc46b,#ffe0a8)}
 .map-legend .lgp{margin-left:auto;color:var(--ink-mute)}
 
@@ -353,6 +361,25 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .map-filters .chip.cv[aria-pressed="true"]{border-color:#ff2f7d;background:rgba(255,47,125,.16)}
 .map-filters .chip.cs[aria-pressed="true"]{border-color:var(--cyan);background:var(--cyan-soft)}
 .map-filters .chip.ct[aria-pressed="true"]{border-color:#ffc46b;background:rgba(255,196,107,.16)}
+.map-filters .chip.cb[aria-pressed="true"]{border-color:#f0b429;background:rgba(240,180,41,.2);color:#fde68a}
+.map-filters .chip.cb[aria-pressed="true"] .n{color:#fde68a}
+.map-filters.solo .chip:not(.cb){opacity:.45}
+/* 방탄차 3대만 보기 — 결과 패널 */
+.solo-panel{border:1px solid rgba(240,180,41,.38);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden;background:linear-gradient(180deg,rgba(240,180,41,.11),rgba(240,180,41,.02))}
+.solo-panel .solo-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;padding:9px 12px;border-bottom:1px solid rgba(240,180,41,.22);font-size:12px}
+.solo-panel .solo-head b{font-size:12.5px;color:#fde68a}
+.solo-panel .solo-head span{font-size:11.5px;font-weight:600;color:var(--ink-mute)}
+.solo-list{list-style:none;margin:0;padding:0}
+.solo-list li+li{border-top:1px solid var(--line-soft)}
+.solo-list button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 12px;font-size:12.5px}
+.solo-list button:hover{background:var(--card-hi)}
+.solo-list .r-ic{flex:0 0 auto;font-size:13px;line-height:1}
+.solo-list .r-main{flex:1;min-width:0}
+.solo-list .r-name{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.solo-list .r-sub{display:block;font-size:11px;color:var(--ink-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.solo-list .r-go{flex:0 0 auto;font-size:11px;font-weight:800;color:#fcd34d}
+.solo-panel .solo-blog{display:block;padding:8px 12px;border-top:1px solid rgba(240,180,41,.22);font-size:11.5px;font-weight:800;color:#fde68a}
+.solo-panel .solo-blog:hover{background:rgba(240,180,41,.1)}
 
 /* 핀 상세 패널 */
 .map-detail{
@@ -412,6 +439,8 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .md-btn.go-link:hover{background:var(--cyan);color:#04211d}
 .md-btn.mark{background:var(--line-soft);color:var(--ink-dim)}
 .md-btn.mark[aria-pressed="true"]{background:linear-gradient(120deg,#18c8b4,#38e1c4);color:#04211d;border-color:transparent}
+.spec-link{color:#fcd34d;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.spec-link:hover{color:#fde68a}
 .md-empty{font-size:12.5px;color:var(--ink-mute);text-align:center;padding:26px 8px}
 
 /* ============================== 스토리 리스트 */
@@ -451,6 +480,8 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
   border:1px solid var(--cyan-soft);background:var(--cyan-soft);white-space:nowrap;
 }
 .go:hover{background:var(--cyan);color:#062421;border-color:transparent}
+.go.alt{margin-left:0;color:#fcd34d;border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.12)}
+.go.alt:hover{background:#f0b429;color:#241703;border-color:transparent}
 .go svg{width:11px;height:11px;stroke:currentColor;stroke-width:2.4;fill:none}
 
 /* ============================== 카드 그리드 */
@@ -713,7 +744,7 @@ footer .footnav a{font-size:11.5px}
         <li><a href="/gta6/guides/hidden-mission/"><span class="n">06</span><span class="t">바네사 노트북 — 무료 차고</span><span class="r">라 펄</span></a></li>
         <li><a href="/gta6/guides/money-glitch/"><span class="n">07</span><span class="t">은닉물 가방 복사</span><span class="r">햄릿</span></a></li>
         <li><a href="/gta6/guides/drain-plunger/"><span class="n">08</span><span class="t">뚫어뻥 — 배관 작업</span><span class="r">키 렌토</span></a></li>
-        <li><a href="/gta6/guides/randy-wishlist/"><span class="n">09</span><span class="t">랜디 위시리스트 — 16대 위치·지급액</span><span class="r">바이스 시티</span></a></li>
+        <li><a href="/gta6/guides/randy-wishlist/"><span class="n">09</span><span class="t">랜디 위시리스트 — 17대 위치·지급액</span><span class="r">바이스 시티</span></a></li>
       </ul>
       </div>
       </div>
@@ -734,7 +765,9 @@ footer .footnav a{font-size:11.5px}
         <button class="chip cs" type="button" data-mf="story" aria-pressed="true">🎯 스토리 <span class="n" data-mfc="story">0</span></button>
         <button class="chip ct" type="button" data-mf="tip" aria-pressed="true">🔫 팁·무기 <span class="n" data-mfc="tip">0</span></button>
         <button class="chip cr" type="button" data-mfg="randy" aria-pressed="true" title="랜디의 위시리스트 17대만 켜고 끕니다">🏁 랜디 17대 <span class="n" data-mfgc="randy">0</span></button>
+        <button class="chip cb" type="button" data-mfg="bulletproof" aria-pressed="false" title="방탄차 3대(건틀렛·버번 윈저·조루쏘) 핀만 따로 모아 봅니다 — 다시 누르면 전체 핀">🛡️ 방탄차 3대 <span class="n" data-mfgc="bulletproof">0</span></button>
       </div>
+      <div class="solo-panel hide" id="soloPanel" aria-live="polite"></div>
 
       <!-- Open GTA 6 Map (CC BY 4.0) 수집품·활동·장소 핀 -->
       <div class="mf-block">
@@ -781,6 +814,7 @@ footer .footnav a{font-size:11.5px}
 
           <div class="map-legend">
             <span class="lg"><i class="v"></i>차량·장비</span>
+            <span class="lg"><i class="b"></i>방탄차</span>
             <span class="lg"><i class="s"></i>스토리</span>
             <span class="lg"><i class="t"></i>팁·무기</span>
             <span class="lgp">지도 바탕·수집·활동 핀 © <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0) · 원작 © Rockstar Games</span>
@@ -944,7 +978,8 @@ var POSTS = [
    warn:"정문은 경비 시야. 팔면 약 $19,900에 재스폰이 없을 수 있고, 창문을 커스텀하면 방탄 옵션이 풀린다는 제보도 있습니다.",
    reward:"방탄 유리·방탄 타이어 머슬카 (구매 0원)",
    tags:["밤 잠입","등록 즉시","팔지 말 것"], img:"map-ambrosia.jpg",
-   imgCap:"인게임 지도 · 엠브로시아 일대", url:"https://blog.naver.com/yderz/224507767973"},
+   imgCap:"인게임 지도 · 엠브로시아 일대", url:"https://blog.naver.com/yderz/224507767973",
+   blog:"https://blog.naver.com/yderz/224509263024", blogLabel:"방탄차 3종 총정리 (블로그)"},
   {id:"h2", tab:"vehicle", type:"군용차", region:"사우스 바이스데일", diff:"하", check:true, date:"2026-12-06",
    title:"군용 험비 — 매머드 '92 패트리어트",
    loc:"갈렛 마시 활주로 옆 폐차장 (영상 기준 새벽 4:44)",
@@ -962,13 +997,15 @@ var POSTS = [
    loc:"스톡야드 사운드4사운드 스튜디오 · 건물 북서쪽 사진 스튜디오, 흰 배경 세트",
    warn:"잠겨 있지 않고 추적기도 없습니다. 다만 갱 조직원이 무장한 거점이라 셔터·게이트 스위치를 쏴서 나와야 하고, 랜디에게 팔면 되찾을 수 없습니다. 방탄은 차체·유리만 — 소프트탑 지붕과 타이어는 취약합니다.",
    reward:"차체·유리 방탄 컨버터블 (등록비 $9,500)",
-   tags:["갱 거점","등록비 $9,500","랜디에게 팔지 말 것"], url:"https://yderz.com/gta6/guides/bourbon-windsor/"},
+   tags:["갱 거점","등록비 $9,500","랜디에게 팔지 말 것"], url:"https://yderz.com/gta6/guides/bourbon-windsor/",
+   blog:"https://blog.naver.com/yderz/224509263024", blogLabel:"방탄차 3종 총정리 (블로그)"},
   {id:"h7", tab:"vehicle", type:"방탄차", region:"피콕 베이", diff:"상", check:true, date:"2026-12-08",
    title:"방탄차 — 그랑포르마 쓰나미 조루쏘",
    loc:"피콕 베이 남쪽 피콕 이스테이트 — 종탑이 있는 크림색 저택, 마당 왼쪽 차고 두 번째 문",
    warn:"고급 추적기가 달려 있어 그냥 훔치면 등록되지 않습니다. 키 클로너(챕터 3)와 챕터 4 랜디 선택 미션 'Dale Mamba' 이후에 열리는 고급 추적기 등록 권한이 필요하고, 등록비는 $87,400입니다.",
    reward:"방탄 타이어 슈퍼카 (등록비 $87,400)",
-   tags:["키 클로너","고급 추적기","등록비 $87,400"], url:"https://yderz.com/gta6/guides/zorusso/"},
+   tags:["키 클로너","고급 추적기","등록비 $87,400"], url:"https://yderz.com/gta6/guides/zorusso/",
+   blog:"https://blog.naver.com/yderz/224509263024", blogLabel:"방탄차 3종 총정리 (블로그)"},
   {id:"h4", tab:"vehicle", type:"수집", region:"레오니다 전역", diff:"중", check:true, date:"2026-11-26",
    title:"랜디의 위시리스트 17대 차량",
    loc:"지도 19장(권역 지도·확대 지도)으로 전시장 반납 위치 확인",
@@ -983,12 +1020,13 @@ var POSTS = [
    tags:["도구","에피소드 4"], url:"https://blog.naver.com/yderz/224491689624"},
 
   {id:"h8", tab:"vehicle", type:"수집", region:"레오니다 전역", diff:"중", check:true, date:"2026-12-08",
-   title:"랜디의 위시리스트 — 16대 위치·지급액과 고급 추적기",
-   loc:"발세로 리오나이다 오토 월드 전시장 (반납) · 16대는 바이스 시티 일대에 흩어져 있습니다",
+   title:"랜디의 위시리스트 — 17대 위치·지급액과 고급 추적기",
+   loc:"발세로 리오나이다 오토 월드 전시장 (반납) · 17대는 바이스 시티 일대에 흩어져 있습니다",
    warn:"목록 차량은 키 클로너로 시동만 걸립니다. 고급 추적기 차량의 등록·매각은 ¡달레 맘바! 완료 후 랜디의 후속 전화를 받아야 열립니다.",
    reward:"차량당 $3,150~$21,225 + 상태 보너스 최대 $10,000 · 트랙스 → 딜리버리 데이",
-   tags:["16대 위치","¡달레 맘바!","고급 추적기"],
-   url:"https://yderz.com/gta6/guides/randy-wishlist/"},
+   tags:["17대 위치","¡달레 맘바!","고급 추적기"],
+   url:"https://yderz.com/gta6/guides/randy-wishlist/",
+   blog:"https://blog.naver.com/yderz/224509241523", blogLabel:"랜디 위시리스트 총정리 (블로그)"},
 
   /* ---------------- 무기·팁 ---------------- */
   {id:"t1", tab:"tip", kind:"히든미션", check:true, date:"2026-11-25",
@@ -1032,7 +1070,7 @@ var POSTS = [
   cat: vehicle | story | tip
 ============================================================ */
 var PINS = [
-  {id:"p1", slug:"bulletproof-car", post:"h1", cat:"vehicle", x:56.81, y:34.78, label:"방탄차"},
+  {id:"p1", slug:"bulletproof-car", post:"h1", cat:"vehicle", grp:"bulletproof", x:56.81, y:34.78, label:"건틀렛"},
   {id:"p2", slug:"sentinel-85", post:"h3", cat:"vehicle", x:29.97, y:53.85, label:"85' 센티넬"},
   {id:"p3", slug:"humvee", post:"h2", cat:"vehicle", x:50.07, y:73.35, label:"군용 험비"},
   {id:"p4", slug:"drain-plunger", post:"h5", cat:"vehicle", x:56.57, y:87.17, label:"뚫어뻥"},
@@ -1041,10 +1079,10 @@ var PINS = [
   {id:"p7", slug:"ch3-vice-city", post:"s12", cat:"story", x:71.58, y:53.34, label:"챕터3 · 바이스 시티"},
   {id:"p8", slug:"hidden-mission", post:"t2", cat:"tip", x:65.67, y:52.50, label:"히든미션"},
   {id:"p9", slug:"money-glitch", post:"t3", cat:"tip", x:63.07, y:70.22, label:"돈복사"},
-  {id:"p10", slug:"bourbon-windsor", post:"h6", cat:"vehicle", x:73.45, y:43.80, label:"버번 윈저"},
-  {id:"p11", slug:"zorusso", post:"h7", cat:"vehicle", x:68.70, y:68.20, label:"쓰나미 조루쏘"},
+  {id:"p10", slug:"bourbon-windsor", post:"h6", cat:"vehicle", grp:"bulletproof", x:73.45, y:43.80, label:"버번 윈저"},
+  {id:"p11", slug:"zorusso", post:"h7", cat:"vehicle", grp:"bulletproof", x:68.70, y:68.20, label:"쓰나미 조루쏘"},
   {id:"p12", slug:"randy-wishlist", post:"h8", cat:"vehicle", kind:"차량 목록", x:57.00, y:49.70, label:"랜디 전시장",
-   title:"랜디의 위시리스트 — 리오나이다 오토 월드", loc:"발세로 리오나이다 오토 월드 · 전시장 옆 정비 구역 안쪽 차고 (반납)", warn:"16대를 모두 여기로 가져옵니다. 반납 전에 북쪽 주유소나 페이 앤 스프레이에서 수리하면 상태 보너스를 지킬 수 있습니다.", url:"/gta6/guides/randy-wishlist/"},
+   title:"랜디의 위시리스트 — 리오나이다 오토 월드", loc:"발세로 리오나이다 오토 월드 · 전시장 옆 정비 구역 안쪽 차고 (반납)", warn:"17대를 모두 여기로 가져옵니다. 반납 전에 북쪽 주유소나 페이 앤 스프레이에서 수리하면 상태 보너스를 지킬 수 있습니다.", url:"/gta6/guides/randy-wishlist/"},
   {id:"r1", slug:"randy-zorrusso", post:"h8", cat:"vehicle", grp:"randy", n:1, kind:"랜디 1/17", x:91.39, y:53.41, label:"조루쏘",
    title:"그랑포르마 조루쏘 — 오션 비치 해서웨이 아파트", loc:"오션 비치 해서웨이 아파트 지상 주차장 1층 — 챕터 3 조루쏘 배달 미션에서 바로 넘깁니다", warn:"미션 지급 차량이라 목록 카드에는 뜨지 않습니다. 흠집 없이 넘기면 상태 보너스 $10,000이 붙습니다.", rows:[["무손상 지급액","$21,225 + 보너스 $10,000"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
   {id:"r2", slug:"randy-vitello", post:"h8", cat:"vehicle", grp:"randy", n:2, kind:"랜디 2/17", x:81.28, y:34.03, label:"비텔로",
@@ -1196,6 +1234,8 @@ function drawDataAt(tx, ty, s){
   var ctx = mdCtx;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  /* 방탄차 3대만 보기 중에는 수집품·활동 점도 비켜 둔다 */
+  if(state.solo){ md.hits = []; return; }
 
   var q = state.q ? state.q.toLowerCase() : "";
   var hits = [];
@@ -1349,7 +1389,7 @@ function openDataPin(i, opts){
 var STORE_PREFIX = "gta6.v1.";
 var CHECK_IDS = POSTS.filter(function(p){return p.check;}).map(function(p){return p.id;});
 var state = {tab:"all", ch:"all", region:"all", type:"all", q:"", hideFound:false,
-             pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true}, selectedPin:null};
+             pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true}, solo:null, selectedPin:null};
 var view = {scale:1, x:0, y:0};
 
 function loadDone(){
@@ -1490,6 +1530,7 @@ function cardHtml(p){
     '<div class="card-foot">' +
       '<button class="check" type="button" aria-pressed="' + (done ? "true" : "false") + '" data-check="' + p.id + '" aria-label="' + esc(p.title) + ' 완료 표시">' + checkSvg() + '</button>' +
       '<a class="go" href="' + p.url + '" target="_blank" rel="noopener">' + linkWord(p) + ' 상세 ' + arrowSvg() + '</a>' +
+      (p.blog ? '<a class="go alt" href="' + p.blog + '" target="_blank" rel="noopener">총정리 ' + arrowSvg() + '</a>' : '') +
     '</div>' +
   '</article>';
 }
@@ -1574,6 +1615,8 @@ function renderSections(){
   지도 — 핀 렌더
 ============================================================ */
 function pinVisible(pin){
+  /* 방탄차 3대만 보기 — 다른 핀은 스토리·차량 구분 없이 잠시 숨긴다 */
+  if(state.solo) return pin.grp === state.solo;
   if(pin.grp && !state.grp[pin.grp]) return false;
   if(!state.pinCat[pin.cat]) return false;
   var p = item(pin.post);
@@ -1583,9 +1626,9 @@ function renderPins(){
   var layer = document.getElementById("pinLayer");
   layer.innerHTML = PINS.filter(pinVisible).map(function(pin){
     var p = item(pin.post);
-    var done = !!DONE[pin.grp ? pin.id : pin.post];
+    var done = !!DONE[pin.grp === "randy" ? pin.id : pin.post];
     var pressed = state.selectedPin === pin.id;
-    var icon = pin.grp === "randy" ? String(pin.n) : (pin.cat === "vehicle" ? "🚗" : "🎯");
+    var icon = pin.grp === "randy" ? String(pin.n) : (pin.grp === "bulletproof" ? "🛡️" : (pin.cat === "vehicle" ? "🚗" : "🎯"));
     return '<button class="pin c-' + pin.cat + (pin.grp ? " g-" + pin.grp : "") + (done ? " done" : "") + '" type="button" data-pin="' + pin.id + '"' +
       ' aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + esc(pin.title || p.title) + ' · ' + esc(pin.label) + '"' +
       ' style="left:' + pin.x + '%;top:' + pin.y + '%">' +
@@ -1602,6 +1645,33 @@ function renderPins(){
   });
   var rl = document.querySelector('[data-mfgc="randy"]');
   if(rl) rl.textContent = PINS.filter(function(p){ return p.grp === "randy"; }).length;
+  var bl = document.querySelector('[data-mfgc="bulletproof"]');
+  if(bl) bl.textContent = PINS.filter(function(p){ return p.grp === "bulletproof"; }).length;
+  renderSolo();
+}
+
+/* 방탄차 3대만 보기 — 칩을 누르면 일반 차량·스토리 핀과 섞이지 않고 3대만 따로 뜨고,
+   같은 칩을 다시 누르면 보던 필터 그대로 돌아온다. */
+function renderSolo(){
+  var box = document.getElementById("soloPanel");
+  if(!box) return;
+  if(!state.solo){ box.classList.add("hide"); box.innerHTML = ""; return; }
+  var list = PINS.filter(function(p){ return p.grp === state.solo; });
+  var names = {p1:"브라바도 데빌즈 로프 건틀렛", p10:"버킹엄 버번 윈저", p11:"그랑포르마 쓰나미 조루쏘"};
+  box.innerHTML =
+    '<div class="solo-head"><b>🛡️ 방탄차 ' + list.length + '대만 지도에 표시 중</b>' +
+      '<span>일반 차량·스토리 핀은 숨겼습니다 · 칩을 다시 누르면 전체 핀</span></div>' +
+    '<ul class="solo-list">' + list.map(function(pin){
+      var p = item(pin.post) || {};
+      var sub = [p.region || "", pin.loc || p.loc || ""].filter(Boolean).join(" · ");
+      return '<li><button type="button" data-solopin="' + pin.id + '">' +
+        '<span class="r-ic" aria-hidden="true">🛡️</span>' +
+        '<span class="r-main"><span class="r-name">' + esc(names[pin.id] || p.title || pin.label) + '</span>' +
+        '<span class="r-sub">' + esc(sub) + '</span></span>' +
+        '<span class="r-go">지도에서 →</span></button></li>';
+    }).join("") + '</ul>' +
+    '<a class="solo-blog" href="https://blog.naver.com/yderz/224509263024" target="_blank" rel="noopener">블로그 총정리 — 방탄차 3종 위치·등록비·해금 조건 <span aria-hidden="true">↗</span></a>';
+  box.classList.remove("hide");
 }
 
 /* 핀 상세 */
@@ -1615,7 +1685,7 @@ function renderDetail(){
     return;
   }
   var p = item(pin.post);
-  var chkKey = pin.grp ? pin.id : p.id;
+  var chkKey = pin.grp === "randy" ? pin.id : p.id;
   var done = !!DONE[chkKey];
   var pTitle = pin.title || p.title;
   var pLoc = pin.loc || p.loc;
@@ -1626,7 +1696,8 @@ function renderDetail(){
   var lines = "";
   if(pLoc) lines += '<div class="spec-row"><dt>위치</dt><dd><strong>' + esc(pLoc) + '</strong></dd></div>';
   if(pWarn) lines += '<div class="spec-row"><dt>주의</dt><dd>' + esc(pWarn) + '</dd></div>';
-  if(p.reward && !pin.grp) lines += '<div class="spec-row"><dt>보상</dt><dd>' + esc(p.reward) + '</dd></div>';
+  if(p.reward && pin.grp !== "randy") lines += '<div class="spec-row"><dt>보상</dt><dd>' + esc(p.reward) + '</dd></div>';
+  if(p.blog) lines += '<div class="spec-row"><dt>총정리</dt><dd><a class="spec-link" href="' + esc(p.blog) + '" target="_blank" rel="noopener">' + esc(p.blogLabel || "블로그 총정리 글") + ' <span aria-hidden="true">↗</span></a></dd></div>';
   if(pin.rows && pin.rows.length){ pin.rows.forEach(function(r){ lines += '<div class="spec-row"><dt>' + esc(r[0]) + '</dt><dd><strong>' + esc(r[1]) + '</strong></dd></div>'; }); }
   if(!pLoc && p.sum) lines += '<div class="spec-row"><dt>요약</dt><dd>' + esc(p.sum) + '</dd></div>';
 
@@ -1968,28 +2039,60 @@ document.getElementById("tabs").addEventListener("click", function(e){
 });
 
 /* 지도 필터 (YDERZ 핀) */
+function syncFilterChips(){
+  document.querySelectorAll(".map-filters [data-mf]").forEach(function(b){
+    b.setAttribute("aria-pressed", state.pinCat[b.getAttribute("data-mf")] ? "true" : "false");
+  });
+  var rbtn = document.querySelector('.map-filters [data-mfg="randy"]');
+  if(rbtn) rbtn.setAttribute("aria-pressed", state.grp.randy ? "true" : "false");
+  var bbtn = document.querySelector('.map-filters [data-mfg="bulletproof"]');
+  if(bbtn) bbtn.setAttribute("aria-pressed", state.solo === "bulletproof" ? "true" : "false");
+  var bar = document.querySelector(".map-filters");
+  if(bar) bar.classList.toggle("solo", !!state.solo);
+}
+function dropHiddenPin(){
+  if(!state.selectedPin) return;
+  var cur = null;
+  for(var i=0;i<PINS.length;i++){ if(PINS[i].id === state.selectedPin) cur = PINS[i]; }
+  if(cur && !pinVisible(cur)){ state.selectedPin = null; renderDetail(); }
+}
 document.querySelector(".map-filters").addEventListener("click", function(e){
   var gbtn = e.target.closest("[data-mfg]");
   if(gbtn){
     var g = gbtn.getAttribute("data-mfg");
+    if(g === "bulletproof"){
+      state.solo = state.solo === "bulletproof" ? null : "bulletproof";
+      if(state.solo && md.sel != null) md.sel = null;
+      syncFilterChips();
+      dropHiddenPin();
+      renderPins();
+      drawData();
+      return;
+    }
+    if(state.solo){ state.solo = null; syncFilterChips(); }
     state.grp[g] = !state.grp[g];
     gbtn.setAttribute("aria-pressed", state.grp[g] ? "true" : "false");
-    var cur = state.selectedPin ? PINS.filter(function(p){ return p.id === state.selectedPin; })[0] : null;
-    if(cur && cur.grp && !state.grp[cur.grp]){ state.selectedPin = null; renderDetail(); }
+    dropHiddenPin();
     renderPins();
+    drawData();
     return;
   }
   var btn = e.target.closest("[data-mf]");
   if(!btn) return;
+  if(state.solo){ state.solo = null; syncFilterChips(); }
   var cat = btn.getAttribute("data-mf");
   state.pinCat[cat] = !state.pinCat[cat];
   btn.setAttribute("aria-pressed", state.pinCat[cat] ? "true" : "false");
-  var sel = state.selectedPin ? item((PINS.filter(function(p){return p.id===state.selectedPin;})[0]||{}).post) : null;
-  if(sel){
-    var pin = PINS.filter(function(p){return p.id === state.selectedPin;})[0];
-    if(pin && !state.pinCat[pin.cat]){ state.selectedPin = null; renderDetail(); }
-  }
+  dropHiddenPin();
   renderPins();
+  drawData();
+});
+
+/* 방탄차 3대 목록에서 바로 핀 열기 */
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-solopin]");
+  if(!b) return;
+  openPin(b.getAttribute("data-solopin"), {fly:true, scale:2.6, url:true});
 });
 
 /* Open GTA 6 Map 데이터 필터 */
@@ -2095,6 +2198,7 @@ var qBox = document.getElementById("searchBox");
 qEl.addEventListener("input", function(){
   state.q = qEl.value.trim();
   qBox.classList.toggle("has-value", state.q.length > 0);
+  if(state.solo){ state.solo = null; syncFilterChips(); }
   renderStory(); renderHidden(); renderTips(); renderPins();
   renderMdResults(); updateMdCount(); drawData();
 });
