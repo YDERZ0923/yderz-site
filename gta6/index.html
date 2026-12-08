@@ -1389,7 +1389,7 @@ function openDataPin(i, opts){
 var STORE_PREFIX = "gta6.v1.";
 var CHECK_IDS = POSTS.filter(function(p){return p.check;}).map(function(p){return p.id;});
 var state = {tab:"all", ch:"all", region:"all", type:"all", q:"", hideFound:false,
-             pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true}, solo:null, selectedPin:null};
+             pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true, bulletproof:true}, solo:null, selectedPin:null};
 var view = {scale:1, x:0, y:0};
 
 function loadDone(){
