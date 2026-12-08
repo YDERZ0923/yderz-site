@@ -24,30 +24,35 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 - **검색**: 상단 검색창은 블로그 공략과 동시에 전체 핀을 한글/영문으로 찾습니다. 결과는 지도 위 `~ 지도 핀 N개` 목록에 뜨고, 누르면 해당 핀으로 이동해 상세가 열립니다(꺼 둔 카테고리도 자동으로 켜짐).
 - **출처 표기(CC BY 4.0)**: 지도 패널 상단·지도 범례·푸터에 `Map data: Open GTA 6 Map (CC BY 4.0) · 한국어 번역·좌표 보정`과 원 저장소 링크를 넣었습니다. 라이선스상 이 표기는 지우지 마세요.
 
-## 배포 방법
+## 배포 상태 (2026-12-08)
 
-### 1) GitHub Pages
+| 항목 | 값 |
+| --- | --- |
+| 저장소 | `YDERZ0923/yderz-site` (Public) — **레포 루트가 곧 사이트 루트** |
+| 배포 | GitHub Pages · Branch `main` / `/` (root) |
+| 도메인 | `yderz.com` (루트) — 레포의 `CNAME` 파일이 커스텀 도메인을 고정 |
+| DNS | Squarespace Domains에 GitHub Pages 사전 설정(A `185.199.108~111.153`, AAAA `2606:50c0:8000~8003::153`, `www` CNAME `yderz0923.github.io`) |
+| 이메일 | 같은 도메인의 Google Workspace `MX`·`SPF`·`DKIM` 은 그대로 유지 |
+
+### 내용 수정 → 배포
 
 ```bash
-# 저장소 루트에 이 폴더를 그대로 올립니다
-git add gta6-guide-web && git commit -m "GTA 6 공략 허브 + Open GTA 6 Map 통합" && git push
+# 이 폴더(gta6-guide-web)가 원본입니다. 사이트 레포로 그대로 복사해 커밋·푸시하면 1~2분 뒤 반영됩니다.
+cp index.html README.md map-ambrosia.jpg map-leonida.jpg <yderz-site 체크아웃>/
+cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱신" && git push
 ```
 
-저장소 → Settings → Pages → Source `Deploy from a branch`, Branch `main` / `/root` → 저장.
-주소는 `https://<계정>.github.io/<저장소>/gta6-guide-web/` 형태가 됩니다.
+`CNAME` 파일은 지우지 마세요. 지워지면 커스텀 도메인 연결이 풀립니다.
 
-### 2) Cloudflare Pages / Vercel
+### 처음부터 다시 붙일 때 (참고)
 
-- 빌드 명령 없음(Build command 비움), 출력 디렉터리 `gta6-guide-web` 로 지정해 연결하면 끝입니다.
-- 두 서비스 모두 커스텀 도메인에 `yderz.com` 하위 경로(`gta6`) 또는 서브도메인(`gta6.yderz.com`)을 붙일 수 있습니다.
+1. 빈 퍼블릭 저장소를 만들고 이 폴더의 파일 + `CNAME`(`yderz.com`)을 `main`에 푸시
+2. 저장소 → Settings → Pages → Source `Deploy from a branch`, Branch `main` / `/ (root)` → Save
+3. Custom domain 에 `yderz.com` 입력 → Save
+4. Squarespace Domains → DNS → 사전 설정 `GitHub Pages` 추가 (GitHub 사용자 이름 = `yderz0923`), 기존 `Squarespace 기본값` 파킹 레코드는 삭제
+5. DNS 확인이 통과하면 Pages 설정에서 `Enforce HTTPS` 체크
 
-### 3) yderz.com 에 붙일 때
-
-- `https://yderz.com/gta6/` 로 서비스하려면 위 호스팅에 `gta6` 경로를 연결하거나, 기존 서버에 폴더만 복사합니다.
-- 배포 후 `index.html`의 아래 세 곳을 실제 주소로 바꿔 주세요.
-  - `<link rel="canonical" href="https://yderz.com/gta6/">`
-  - `<meta property="og:url" content="https://yderz.com/gta6/">`
-  - og:image 주석(1200×630 커버 이미지를 같은 폴더에 `og-cover.png`로 넣고 주석 해제)
+> `canonical`·`og:url` 은 실제 배포 주소(`https://yderz.com/`)로 설정되어 있습니다. 다른 주소로 옮기면 함께 바꿔 주세요.
 
 ## SEO
 
