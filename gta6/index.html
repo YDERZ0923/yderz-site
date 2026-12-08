@@ -218,7 +218,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 /* 139.4% = map-leonida-clean.jpg 5018 / 3600 (= 4182 / 3000) — 어떤 브라우저에서도 같은 비율 유지 */
 .map-stage.zoomed{touch-action:none}
 .map-stage.dragging{cursor:grabbing}
-.map-canvas{position:absolute;inset:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+.map-canvas{position:absolute;inset:0;transform-origin:0 0;z-index:1;will-change:transform;backface-visibility:hidden}
 .map-canvas.anim{transition:transform .34s cubic-bezier(.22,.61,.36,1)}
 .map-canvas .map-img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none}
 #pinLayer{position:absolute;inset:0}
@@ -283,6 +283,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 
 /* Open GTA 6 Map 데이터 레이어 (캔버스) */
 #pinCanvas{position:absolute;inset:0;pointer-events:none;z-index:2}
+#vecCanvas{position:absolute;inset:0;pointer-events:none;z-index:0;transform-origin:0 0;display:none;will-change:transform}
 
 /* 데이터 필터 패널 */
 .mf-block{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);padding:10px 10px 8px;margin-bottom:10px}
@@ -796,12 +797,13 @@ footer .footnav a{font-size:11.5px}
         <div class="map-box">
           <div class="map-stage" id="mapStage">
             <div class="map-canvas" id="mapCanvas">
-              <img class="map-img" id="mapImg" src="map-leonida-clean.jpg" width="3600" height="5018"
+              <img class="map-img" id="mapImg" src="map-leonida-low.jpg" width="1900" height="2648"
                    alt="GTA 6 레오니다 전체 지도 — 루멕스·켈프·레너드·바이스데일·마리안나 카운티, 바이스 시티·포트 겔혼·키 렌토 (HUD 없는 순수 지형·도로)" draggable="false">
 
               <div id="pinLayer"></div>
             </div>
 
+            <canvas id="vecCanvas" aria-hidden="true"></canvas>
             <canvas id="pinCanvas" aria-hidden="true"></canvas>
 
             <div class="map-ctl">
@@ -809,7 +811,7 @@ footer .footnav a{font-size:11.5px}
               <button type="button" id="zoomOut" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
               <button type="button" id="zoomReset" aria-label="지도 초기화"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1116 0v4a4 4 0 01-4 4H8"/><path d="M4 6v4h4"/></svg></button>
             </div>
-            <span class="map-hint">✦ 핀 선택 · 끌어서 이동 · 두 손가락 확대</span>
+            <span class="map-hint">✦ 핀 선택 · 끌어서 이동 · 두 손가락 확대 · 골목까지</span>
           </div>
 
           <div class="map-legend">
@@ -882,7 +884,7 @@ footer .footnav a{font-size:11.5px}
     <div class="about">
       <h2>이 페이지에 대해</h2>
       <p>YDERZ(와이더즈)가 직접 플레이하고 해외 공략과 교차 확인해 쓴 GTA 6 한국어판 공략 모음입니다. 미션명은 인게임 한국어 표기를 먼저 쓰고 영문 원제를 함께 적었습니다.</p>
-      <p>지도 배경은 Open GTA 6 Map(CC BY 4.0)의 지형·도로·건물 벡터 데이터를 YDERZ가 직접 촬영한 인게임 레오니다 지도 영상의 좌표계에 맞춰 HUD 없이 다시 그린 지도입니다(원작 지도 © Rockstar Games). 인게임 화면에 원래 떠 있던 차고·상점·미션 아이콘과 수배 구역 표시, 지역명 글자는 걷어내고 순수 지형·도로만 남겨, YDERZ 핀과 겹쳐 보이지 않게 했습니다. 여기에 YDERZ 검증 핀 15개와 <b>Open GTA 6 Map</b>의 수집품·활동·장소 핀 8,555개를 함께 올렸고, 카테고리 이름은 한국어로 옮겼습니다. 핀은 근사 위치이니 정확한 좌표·동선은 각 글의 지도 이미지를 봐 주세요. 진행률 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+      <p>지도 배경은 Open GTA 6 Map(CC BY 4.0)의 지형·도로·건물 벡터 데이터를 YDERZ가 직접 촬영한 인게임 레오니다 지도 영상의 좌표계에 맞춰 HUD 없이 다시 그린 지도입니다(원작 지도 © Rockstar Games). 같은 벡터를 브라우저에서 직접 그려 내므로, 확대하면 건물·골목 단위까지 계단 현상 없이 선명하게 볼 수 있습니다(최대 150배). 인게임 화면에 원래 떠 있던 차고·상점·미션 아이콘과 수배 구역 표시, 지역명 글자는 걷어내고 순수 지형·도로만 남겨, YDERZ 핀과 겹쳐 보이지 않게 했습니다. 여기에 YDERZ 검증 핀 15개와 <b>Open GTA 6 Map</b>의 수집품·활동·장소 핀 8,555개를 함께 올렸고, 카테고리 이름은 한국어로 옮겼습니다. 핀은 근사 위치이니 정확한 좌표·동선은 각 글의 지도 이미지를 봐 주세요. 진행률 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
       <p>문의: <a href="/contact/">yderz.com/contact</a> · <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a> · <a href="https://blog.naver.com/yderz" target="_blank" rel="noopener">blog.naver.com/yderz</a></p>
       <p style="font-size:11.5px;color:var(--ink-mute)">GTA 6 및 관련 상표는 Rockstar Games의 자산이며, 이 페이지는 팬 공략 사이트입니다.</p>
     </div>
@@ -1750,7 +1752,7 @@ function pinNavHtml(pin){
 var stage = document.getElementById("mapStage");
 var canvas = document.getElementById("mapCanvas");
 var mapImg = document.getElementById("mapImg");
-var MAX_SCALE = 10, MIN_SCALE = 1;
+var MAX_SCALE = 150, MIN_SCALE = 1;
 var animTimer = null;
 var animRAF = 0;
 
@@ -1767,6 +1769,7 @@ function syncAnim(ms){
       if(v){
         var n = v[1].split(",");
         drawDataAt(parseFloat(n[4]), parseFloat(n[5]), parseFloat(n[0]) || 1);
+        scheduleVec(parseFloat(n[4]), parseFloat(n[5]), parseFloat(n[0]) || 1);
       }
     }catch(err){}
     if(t - t0 < ms){ animRAF = window.requestAnimationFrame(tick); }
@@ -1804,8 +1807,197 @@ function applyView(){
   canvas.style.setProperty("--pk", String(k / view.scale));
   stage.classList.toggle("zoomed", view.scale > 1.01);
   stageWH.w = stage.clientWidth; stageWH.h = stage.clientHeight;
+  scheduleVec(view.x, view.y, view.scale);
   drawData();
 }
+/* ============================================================
+  벡터 지도 레이어 — 인벤 지도 수준의 고배율 확대
+  · map-vector.js: Open GTA 6 Map(CC BY 4.0) land·surface·도로 벡터를
+    퍼센트 공간(3000×4182)으로 변환한 데이터(1/20px 정수 단위)
+  · 배율이 낮을 때는 기존 래스터(map-leonida-clean.jpg)를 쓰고,
+    일정 배율 이상에서 이 캔버스가 배경을 대신한다.
+  · 확대·이동 중에는 마지막으로 그린 그림을 변환해 보여주고(빠름),
+    손을 떼고 140ms 뒤 현재 배율로 다시 그린다(항상 선명).
+============================================================ */
+var vecCanvas = document.getElementById("vecCanvas");
+var vctx = vecCanvas ? vecCanvas.getContext("2d") : null;
+var VEC = null, vecLoading = false;
+var VEC_MIN = 2.6;                       /* 이 배율 이상에서 벡터 배경 사용 */
+var vDrawn = {tx: 0, ty: 0, s: 0};
+var vTimer = 0;
+var VC = {
+  sea: "#0e1b2b", shallow: "#1a4b52", land: "#6ea07d", sand: "#cdba96",
+  park: "#709860", urban: "#acbcb2", paved: "#9ca8a0", building: "#929c92",
+  coast: "#5c7e60",
+  road: {
+    street: {c: "#bcc4bc", w: 0.62, m: 1.10, cap: 10},
+    minor:  {c: "#ccd6ce", w: 0.85, m: 1.35, cap: 13},
+    main:   {c: "#d4e0da", w: 1.35, m: 1.58, cap: 17},
+    highway:{c: "#e6f4f0", w: 2.10, m: 2.17, cap: 22}
+  }
+};
+var VU = 0.05;                           /* 저장 단위(1/20px) → 3000px 공간 */
+
+function ensureVec(){
+  if(VEC || vecLoading || !vecCanvas) return;
+  vecLoading = true;
+  var sc = document.createElement("script");
+  sc.src = "map-vector.js";
+  sc.async = true;
+  sc.onload = function(){
+    vecLoading = false;
+    VEC = window.GTA6VEC || null;
+    if(VEC){
+      vDrawn.s = 0;
+      scheduleVec(view.x, view.y, view.scale);
+    }
+  };
+  sc.onerror = function(){ vecLoading = false; };
+  document.head.appendChild(sc);
+}
+
+function vecPolyLayer(c, list, color, bx0, by0, bx1, by1, minSpan){
+  c.fillStyle = color;
+  for(var i = 0; i < list.length; i++){
+    var e = list[i];
+    if(e[2] < bx0 || e[0] > bx1 || e[3] < by0 || e[1] > by1) continue;
+    if(e[2] - e[0] < minSpan && e[3] - e[1] < minSpan) continue;
+    c.beginPath();
+    for(var r = 4; r < e.length; r++){
+      var ring = e[r];
+      c.moveTo(ring[0] * VU, ring[1] * VU);
+      for(var k = 2; k < ring.length; k += 2) c.lineTo(ring[k] * VU, ring[k + 1] * VU);
+      c.closePath();
+    }
+    c.fill("evenodd");
+  }
+}
+
+function vecRoadLayer(c, list, color, wpx, bx0, by0, bx1, by1, f){
+  c.strokeStyle = color;
+  c.lineWidth = wpx / f;                 /* 화면 px → 3000px 공간 단위 */
+  c.lineJoin = "round";
+  c.lineCap = "round";
+  c.beginPath();
+  for(var i = 0; i < list.length; i++){
+    var e = list[i];
+    if(e[2] < bx0 || e[0] > bx1 || e[3] < by0 || e[1] > by1) continue;
+    var p = e[4];
+    c.moveTo(p[0] * VU, p[1] * VU);
+    for(var k = 2; k < p.length; k += 2) c.lineTo(p[k] * VU, p[k + 1] * VU);
+  }
+  c.stroke();
+}
+
+function drawVecScene(tx, ty, s){
+  if(!VEC || !vctx || !stage.clientWidth) return;
+  var W = stage.clientWidth, H = stage.clientHeight;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(vecCanvas.width !== Math.round(W * dpr) || vecCanvas.height !== Math.round(H * dpr)){
+    vecCanvas.width = Math.round(W * dpr);
+    vecCanvas.height = Math.round(H * dpr);
+    vecCanvas.style.width = W + "px";
+    vecCanvas.style.height = H + "px";
+  }
+  var c = vctx;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = VC.sea;
+  c.fillRect(0, 0, W, H);
+
+  var fx = W * s / 3000;                 /* 화면 px per 3000px 공간 1px (x) */
+  var fy = H * s / 4182;                 /* (y) */
+  c.setTransform(dpr * fx, 0, 0, dpr * fy, dpr * tx, dpr * ty);
+
+  var x0 = -tx / fx, x1 = (W - tx) / fx;
+  var y0 = -ty / fy, y1 = (H - ty) / fy;
+  var bx0 = x0 / VU - 4, bx1 = x1 / VU + 4, by0 = y0 / VU - 4, by1 = y1 / VU + 4;
+  var P = VEC.poly, R = VEC.road;
+
+  vecPolyLayer(c, P.shallow, VC.shallow, bx0, by0, bx1, by1, 0.4 / fx / VU);
+  /* 해안선 — land 조각마다 생기는 이음매가 보이지 않도록, 외곽 스트로크를
+     land 채우기 아래에 깔아 바깥쪽 테두리만 남긴다 */
+  c.strokeStyle = VC.coast;
+  c.lineWidth = 2 * Math.min(24, Math.max(0.45, 0.45 * fx)) / fx;
+  c.lineJoin = "round";
+  c.beginPath();
+  for(var i = 0; i < P.land.length; i++){
+    var e = P.land[i];
+    if(e[2] < bx0 || e[0] > bx1 || e[3] < by0 || e[1] > by1) continue;
+    for(var r = 4; r < e.length; r++){
+      var ring = e[r];
+      c.moveTo(ring[0] * VU, ring[1] * VU);
+      for(var k = 2; k < ring.length; k += 2) c.lineTo(ring[k] * VU, ring[k + 1] * VU);
+      c.closePath();
+    }
+  }
+  c.stroke();
+  vecPolyLayer(c, P.land, VC.land, bx0, by0, bx1, by1, 0.4 / fx / VU);
+
+  vecPolyLayer(c, P.sand, VC.sand, bx0, by0, bx1, by1, 0.35 / fx / VU);
+  vecPolyLayer(c, P.park, VC.park, bx0, by0, bx1, by1, 0.35 / fx / VU);
+  vecPolyLayer(c, P.urban, VC.urban, bx0, by0, bx1, by1, 0.3 / fx / VU);
+  vecPolyLayer(c, P.paved, VC.paved, bx0, by0, bx1, by1, 0.3 / fx / VU);
+  if(fx > 0.35){
+    vecPolyLayer(c, P.building, VC.building, bx0, by0, bx1, by1, 0.7 / fx / VU);
+    /* 건물 윤곽 — 확대했을 때 형태가 읽히도록 */
+    if(fx > 1.6){
+      c.strokeStyle = "rgba(40,60,52,.35)";
+      c.lineWidth = 0.8 / fx;
+      c.beginPath();
+      for(var bi = 0; bi < P.building.length; bi++){
+        var be = P.building[bi];
+        if(be[2] < bx0 || be[0] > bx1 || be[3] < by0 || be[1] > by1) continue;
+        if(be[2] - be[0] < 1.5 / fx / VU && be[3] - be[1] < 1.5 / fx / VU) continue;
+        for(var br = 4; br < be.length; br++){
+          var bing = be[br];
+          c.moveTo(bing[0] * VU, bing[1] * VU);
+          for(var bk = 2; bk < bing.length; bk += 2) c.lineTo(bing[bk] * VU, bing[bk + 1] * VU);
+          c.closePath();
+        }
+      }
+      c.stroke();
+    }
+  }
+
+  var kinds = ["street", "minor", "main", "highway"];
+  for(var q = 0; q < kinds.length; q++){
+    var kk = kinds[q], spec = VC.road[kk];
+    var wpx = Math.max(spec.w, spec.m) * fx;
+    if(wpx > spec.cap) wpx = spec.cap;
+    vecRoadLayer(c, R[kk], spec.c, wpx, bx0, by0, bx1, by1, fx);
+  }
+
+  vDrawn.tx = tx; vDrawn.ty = ty; vDrawn.s = s;
+  vecCanvas.style.transform = "translate3d(0,0,0)";
+}
+
+/* 배율·위치가 바뀔 때마다 호출 — 즉시 변환, 정착 후 정밀 재드로 */
+function scheduleVec(tx, ty, s){
+  if(!vecCanvas) return;
+  if(!VEC || s < VEC_MIN){
+    if(vecCanvas.style.display !== "none"){
+      vecCanvas.style.display = "none";
+      if(mapImg) mapImg.style.opacity = "";
+      vDrawn.s = 0;
+    }
+    return;
+  }
+  if(vecCanvas.style.display !== "block"){
+    vecCanvas.style.display = "block";
+    if(mapImg) mapImg.style.opacity = "0";
+    vDrawn.s = 0;
+  }
+  if(vDrawn.s > 0 && Math.abs(vDrawn.s - s) < 1e-6){
+    /* 이동만 — 그려 둔 그림을 그대로 평행 이동 */
+    vecCanvas.style.transform = "translate3d(" + (tx - vDrawn.tx) + "px," + (ty - vDrawn.ty) + "px,0)";
+  } else if(vDrawn.s > 0){
+    var k = s / vDrawn.s;
+    vecCanvas.style.transform = "translate3d(" + (tx - vDrawn.tx * k) + "px," + (ty - vDrawn.ty * k) + "px,0) scale(" + k + ")";
+  }
+  if(vTimer) clearTimeout(vTimer);
+  vTimer = setTimeout(function(){ drawVecScene(view.x, view.y, view.scale); }, 140);
+}
+
 function zoomAt(cx, cy, factor){
   var s0 = view.scale;
   var s1 = Math.min(MAX_SCALE, Math.max(MIN_SCALE, s0 * factor));
@@ -1813,6 +2005,7 @@ function zoomAt(cx, cy, factor){
   view.x = cx - (cx - view.x) * (s1 / s0);
   view.y = cy - (cy - view.y) * (s1 / s0);
   view.scale = s1;
+  if(s1 > 1.6) ensureVec();
   applyView();
 }
 /* 핀 중심으로 부드럽게 이동 (딥링크·이전/다음) */
@@ -1826,11 +2019,25 @@ function flyTo(pin, targetScale, ms){
   view.scale = s;
   view.x = w / 2 - px * s;
   view.y = h / 2 - py * s - lift;
+  if(s > 1.6) ensureVec();
   animOn(ms || 420);
   applyView();
 }
 view.scale = 1; view.x = 0; view.y = 0;
 applyView();
+/* 지도가 화면에 가까워지면 벡터 데이터를 미리 받아 둔다(첫 확대가 즉시 선명) */
+(function(){
+  var fired = false;
+  function go(){ if(fired) return; fired = true; ensureVec(); }
+  function idle(){ if(window.requestIdleCallback) window.requestIdleCallback(go, {timeout: 2500}); else setTimeout(go, 700); }
+  var host = document.getElementById("map") || stage;
+  if(window.IntersectionObserver){
+    var io = new IntersectionObserver(function(es){
+      for(var i = 0; i < es.length; i++){ if(es[i].isIntersecting){ io.disconnect(); idle(); } }
+    }, {rootMargin: "600px 0px"});
+    io.observe(host);
+  } else { setTimeout(idle, 2500); }
+})();
 if(mapImg && !mapImg.complete){
   mapImg.addEventListener("load", function(){ applyView(); });
 }
@@ -1849,11 +2056,12 @@ window.addEventListener("resize", function(){
 
 document.getElementById("zoomIn").addEventListener("click", function(){
   animOn(240);
-  zoomAt(stage.clientWidth/2, stage.clientHeight/2, 1.4);
+  zoomAt(stage.clientWidth/2, stage.clientHeight/2, 1.8);
+  ensureVec();
 });
 document.getElementById("zoomOut").addEventListener("click", function(){
   animOn(240);
-  zoomAt(stage.clientWidth/2, stage.clientHeight/2, 1/1.4);
+  zoomAt(stage.clientWidth/2, stage.clientHeight/2, 1/1.8);
 });
 document.getElementById("zoomReset").addEventListener("click", function(){
   animOn(320);
@@ -1865,7 +2073,7 @@ stage.addEventListener("wheel", function(e){
   e.preventDefault();
   animOff();
   var r = stage.getBoundingClientRect();
-  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.14 : 1/1.14);
+  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.2 : 1/1.2);
 }, {passive:false});
 
 /* 드래그 · 핀치 */
@@ -1917,7 +2125,7 @@ stage.addEventListener("touchmove", function(e){
     var r = stage.getBoundingClientRect();
     var cx = ((a.clientX + b.clientX) / 2) - r.left;
     var cy = ((a.clientY + b.clientY) / 2) - r.top;
-    var target = Math.min(3.5, Math.max(1, pinch.s0 * (d / (pinch.d0 || d))));
+    var target = Math.min(MAX_SCALE, Math.max(1, pinch.s0 * (d / (pinch.d0 || d))));
     var factor = target / view.scale;
     zoomAt(cx, cy, factor);
   }
@@ -1955,7 +2163,7 @@ function openPin(id, opts){
   md.sel = null;
   renderPins();
   renderDetail();
-  if(opts.fly) flyTo(pin, opts.scale || 2.6, opts.ms);
+  if(opts.fly) flyTo(pin, opts.scale || 16, opts.ms);
   if(opts.url) setPinUrl(pin);
   if(window.innerWidth < 900){
     var d = document.getElementById("mapDetail");
@@ -1989,7 +2197,7 @@ document.addEventListener("click", function(e){
   if(!btn) return;
   var pin = findPin(btn.getAttribute("data-nav-pin"));
   if(!pin) return;
-  var keep = Math.max(view.scale, 2.2);
+  var keep = Math.max(view.scale, 15);
   openPin(pin.id, {fly:true, scale:keep, ms:420, url:true});
 });
 
@@ -2154,7 +2362,7 @@ document.addEventListener("click", function(e){
   var hit = e.target.closest("[data-mdhit]");
   if(hit){
     var i = +hit.getAttribute("data-mdhit");
-    openDataPin(i, {fly:true, scale:3.4, ms:460});
+    openDataPin(i, {fly:true, scale:18, ms:460});
     var sec = document.getElementById("map");
     if(sec){
       var top = sec.getBoundingClientRect().top + window.pageYOffset - 70;
@@ -2163,7 +2371,7 @@ document.addEventListener("click", function(e){
     return;
   }
   var zoom = e.target.closest("[data-mdzoom]");
-  if(zoom){ openDataPin(+zoom.getAttribute("data-mdzoom"), {fly:true, scale:3.6, ms:460}); return; }
+  if(zoom){ openDataPin(+zoom.getAttribute("data-mdzoom"), {fly:true, scale:45, ms:520}); return; }
   var solo = e.target.closest("[data-mdsolo]");
   if(solo){
     var keep = +solo.getAttribute("data-mdsolo");
@@ -2271,7 +2479,7 @@ applyView();
   renderPins();
   renderCounts();
   window.setTimeout(function(){
-    openPin(pin.id, {fly:true, scale: pin.grp === "randy" ? 4.0 : 2.7, ms:520, url:false});
+    openPin(pin.id, {fly:true, scale: 16, ms:520, url:false});
     var sec = document.getElementById("map");
     if(sec){
       var top = sec.getBoundingClientRect().top + window.pageYOffset - 70;
