@@ -16,6 +16,7 @@
 .jump a .n{color:var(--ink-mute);font-size:10.5px;font-variant-numeric:tabular-nums}
 
 /* ---- 미션 블록 ---- */
+#mission-prologue{scroll-margin-top:84px}
 section.mission{
   border-top:1px solid var(--line);
   margin:34px 0 0;padding:24px 0 4px;
