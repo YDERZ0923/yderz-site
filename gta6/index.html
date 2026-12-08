@@ -676,7 +676,7 @@ footer .footnav a{font-size:11.5px}
     <!-- 웹 전용 원본 공략 8편 바로가기 -->
     <section class="guides-strip" aria-labelledby="gsTitle">
       <div class="gs-head">
-        <h2 id="gsTitle">웹 공략 가이드 8편</h2>
+        <h2 id="gsTitle">웹 공략 가이드 9편</h2>
         <a class="more" href="/gta6/guides/">전체 보기 →</a>
       </div>
       <ul>
@@ -688,6 +688,7 @@ footer .footnav a{font-size:11.5px}
         <li><a href="/gta6/guides/hidden-mission/"><span class="n">06</span><span class="t">바네사 노트북 — 무료 차고</span><span class="r">라 펄</span></a></li>
         <li><a href="/gta6/guides/money-glitch/"><span class="n">07</span><span class="t">은닉물 가방 복사</span><span class="r">햄릿</span></a></li>
         <li><a href="/gta6/guides/drain-plunger/"><span class="n">08</span><span class="t">뚫어뻥 — 배관 작업</span><span class="r">키 렌토</span></a></li>
+        <li><a href="/gta6/guides/randy-wishlist/"><span class="n">09</span><span class="t">랜디 위시리스트 — 16대 위치·지급액</span><span class="r">바이스 시티</span></a></li>
       </ul>
     </section>
 
@@ -1528,7 +1529,7 @@ function renderPins(){
     var pressed = state.selectedPin === pin.id;
     var icon = pin.cat === "vehicle" ? "🚗" : (pin.cat === "story" ? "🎯" : "🎯");
     return '<button class="pin c-' + pin.cat + (done ? " done" : "") + '" type="button" data-pin="' + pin.id + '"' +
-      ' aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + esc(p.title) + '"' +
+      ' aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + esc(pin.title || p.title) + ' · ' + esc(pin.label) + '"' +
       ' style="left:' + pin.x + '%;top:' + pin.y + '%">' +
       '<span class="pin-body"><span>' + icon + '</span></span>' +
       '<span class="pin-label">' + esc(pin.label) + '</span>' +
