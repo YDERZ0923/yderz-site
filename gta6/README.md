@@ -28,17 +28,18 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 
 | 항목 | 값 |
 | --- | --- |
-| 저장소 | `YDERZ0923/yderz-site` (Public) — **레포 루트가 곧 사이트 루트** |
+| 저장소 | `YDERZ0923/yderz-site` (Public) — 루트는 YDERZ 허브 랜딩, 이 공략 허브는 **`/gta6/`** |
 | 배포 | GitHub Pages · Branch `main` / `/` (root) |
-| 도메인 | `yderz.com` (루트) — 레포의 `CNAME` 파일이 커스텀 도메인을 고정 |
+| 도메인 | `yderz.com` (루트) — 레포 루트의 `CNAME` 파일이 커스텀 도메인을 고정 |
+| 공략 허브 주소 | `https://yderz.com/gta6/` (파일은 레포의 **`gta6/`** 폴더) |
 | DNS | Squarespace Domains에 GitHub Pages 사전 설정(A `185.199.108~111.153`, AAAA `2606:50c0:8000~8003::153`, `www` CNAME `yderz0923.github.io`) |
 | 이메일 | 같은 도메인의 Google Workspace `MX`·`SPF`·`DKIM` 은 그대로 유지 |
 
 ### 내용 수정 → 배포
 
 ```bash
-# 이 폴더(gta6-guide-web)가 원본입니다. 사이트 레포로 그대로 복사해 커밋·푸시하면 1~2분 뒤 반영됩니다.
-cp index.html README.md map-ambrosia.jpg map-leonida.jpg <yderz-site 체크아웃>/
+# 이 폴더(gta6-guide-web)가 원본입니다. 사이트 레포의 gta6/ 폴더로 복사해 커밋·푸시하면 1~2분 뒤 반영됩니다.
+cp index.html README.md map-ambrosia.jpg map-leonida.jpg <yderz-site 체크아웃>/gta6/
 cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱신" && git push
 ```
 
@@ -46,13 +47,13 @@ cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱�
 
 ### 처음부터 다시 붙일 때 (참고)
 
-1. 빈 퍼블릭 저장소를 만들고 이 폴더의 파일 + `CNAME`(`yderz.com`)을 `main`에 푸시
+1. 빈 퍼블릭 저장소를 만들고 루트에 `CNAME`(`yderz.com`)·랜딩 `index.html`, 이 폴더 내용을 `gta6/`에 넣어 `main`에 푸시
 2. 저장소 → Settings → Pages → Source `Deploy from a branch`, Branch `main` / `/ (root)` → Save
 3. Custom domain 에 `yderz.com` 입력 → Save
 4. Squarespace Domains → DNS → 사전 설정 `GitHub Pages` 추가 (GitHub 사용자 이름 = `yderz0923`), 기존 `Squarespace 기본값` 파킹 레코드는 삭제
 5. DNS 확인이 통과하면 Pages 설정에서 `Enforce HTTPS` 체크
 
-> `canonical`·`og:url` 은 실제 배포 주소(`https://yderz.com/`)로 설정되어 있습니다. 다른 주소로 옮기면 함께 바꿔 주세요.
+> `canonical`·`og:url` 은 실제 배포 주소(`https://yderz.com/gta6/`)로 설정되어 있습니다. 경로가 바뀌면 함께 바꿔 주세요.
 
 ## SEO
 
