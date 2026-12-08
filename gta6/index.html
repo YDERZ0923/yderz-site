@@ -818,7 +818,7 @@ footer .footnav a{font-size:11.5px}
     <div class="about">
       <h2>이 페이지에 대해</h2>
       <p>YDERZ(와이더즈)가 직접 플레이하고 해외 공략과 교차 확인해 쓴 GTA 6 한국어판 공략 모음입니다. 미션명은 인게임 한국어 표기를 먼저 쓰고 영문 원제를 함께 적었습니다.</p>
-      <p>지도 배경은 YDERZ가 직접 촬영한 인게임 레오니다 지도 영상을 이어 붙여 만든 지도입니다(지도 원본 © Rockstar Games). 여기에 YDERZ 검증 핀 11개와 <b>Open GTA 6 Map</b>(CC BY 4.0)의 수집품·활동·장소 핀 8,555개를 함께 올렸습니다. Open GTA 6 Map 좌표는 게임 지도 격자를 그대로 쓰는 인게임 지도에 맞춰 정합했고, 카테고리 이름은 한국어로 옮겼습니다. 핀은 근사 위치이니 정확한 좌표·동선은 각 글의 지도 이미지를 봐 주세요. 진행률 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+      <p>지도 배경은 YDERZ가 직접 촬영한 인게임 레오니다 지도 영상을 이어 붙여 만든 지도입니다(지도 원본 © Rockstar Games). 여기에 YDERZ 검증 핀 15개와 <b>Open GTA 6 Map</b>(CC BY 4.0)의 수집품·활동·장소 핀 8,555개를 함께 올렸습니다. Open GTA 6 Map 좌표는 게임 지도 격자를 그대로 쓰는 인게임 지도에 맞춰 정합했고, 카테고리 이름은 한국어로 옮겼습니다. 핀은 근사 위치이니 정확한 좌표·동선은 각 글의 지도 이미지를 봐 주세요. 진행률 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
       <p>문의: <a href="/contact/">yderz.com/contact</a> · <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a> · <a href="https://blog.naver.com/yderz" target="_blank" rel="noopener">blog.naver.com/yderz</a></p>
       <p style="font-size:11.5px;color:var(--ink-mute)">GTA 6 및 관련 상표는 Rockstar Games의 자산이며, 이 페이지는 팬 공략 사이트입니다.</p>
     </div>
@@ -952,6 +952,14 @@ var POSTS = [
    reward:"배관 작업 진행 (에피소드 4)",
    tags:["도구","에피소드 4"], url:"https://blog.naver.com/yderz/224491689624"},
 
+  {id:"h8", tab:"vehicle", type:"수집", region:"레오니다 전역", diff:"중", check:true, date:"2026-12-08",
+   title:"랜디의 위시리스트 — 16대 위치·지급액과 고급 추적기",
+   loc:"발세로 리오나이다 오토 월드 전시장 (반납) · 16대는 바이스 시티 일대에 흩어져 있습니다",
+   warn:"목록 차량은 키 클로너로 시동만 걸립니다. 고급 추적기 차량의 등록·매각은 ¡달레 맘바! 완료 후 랜디의 후속 전화를 받아야 열립니다.",
+   reward:"차량당 $3,150~$21,225 + 상태 보너스 최대 $10,000 · 트랙스 → 딜리버리 데이",
+   tags:["16대 위치","¡달레 맘바!","고급 추적기"],
+   url:"https://yderz.com/gta6/guides/randy-wishlist/"},
+
   /* ---------------- 무기·팁 ---------------- */
   {id:"t1", tab:"tip", kind:"히든미션", check:true, date:"2026-11-25",
    title:"챕터1·2 히든미션 — 놓치면 다시 못 깨는 것들",
@@ -1004,7 +1012,15 @@ var PINS = [
   {id:"p8", slug:"hidden-mission", post:"t2", cat:"tip", x:65.67, y:52.50, label:"히든미션"},
   {id:"p9", slug:"money-glitch", post:"t3", cat:"tip", x:63.07, y:70.22, label:"돈복사"},
   {id:"p10", slug:"bourbon-windsor", post:"h6", cat:"vehicle", x:73.45, y:43.80, label:"버번 윈저"},
-  {id:"p11", slug:"zorusso", post:"h7", cat:"vehicle", x:68.70, y:68.20, label:"쓰나미 조루쏘"}
+  {id:"p11", slug:"zorusso", post:"h7", cat:"vehicle", x:68.70, y:68.20, label:"쓰나미 조루쏘"},
+  {id:"p12", slug:"randy-wishlist", post:"h8", cat:"vehicle", kind:"차량 목록", x:57.00, y:49.70, label:"랜디 전시장",
+   title:"랜디의 위시리스트 — 리오나이다 오토 월드", loc:"발세로 리오나이다 오토 월드 · 전시장 옆 정비 구역 안쪽 차고 (반납)", warn:"16대를 모두 여기로 가져옵니다. 반납 전에 북쪽 주유소나 페이 앤 스프레이에서 수리하면 상태 보너스를 지킬 수 있습니다.", url:"/gta6/guides/randy-wishlist/"},
+  {id:"p13", slug:"randy-mamba", post:"h8", cat:"vehicle", kind:"미션", x:80.40, y:41.95, label:"맘바 GT · 리프 링크스",
+   title:"¡달레 맘바! — 리프 링크스 저택의 64년식 맘바 GT", loc:"리프 링크스 저택 · 담을 넘어 오른쪽, 본채 소파 뒤 그릇에 열쇠", warn:"클래식 차량이라 키 클로너가 통하지 않습니다. 경비를 건드리지 말고 스냅 건으로 문을 열어 열쇠부터 챙기세요.", url:"/gta6/guides/randy-wishlist/"},
+  {id:"p14", slug:"randy-bayside", post:"h8", cat:"vehicle", kind:"차량 스폰", x:72.37, y:46.33, label:"베이사이드 딜러십",
+   title:"랜디 위시리스트 — 베이사이드 딜러십 4대", loc:"베이사이드 스테이터스 오토 임포츠 전시장 (윈저 드롭·주빌리·이탈리 RSX·덥스타)", warn:"전시장 하나에서 네 대가 나옵니다. 먼저 훑고 부촌으로 넘어가면 이동 시간이 크게 줄어듭니다.", url:"/gta6/guides/randy-wishlist/"},
+  {id:"p15", slug:"randy-southside", post:"h8", cat:"vehicle", kind:"차량 스폰", x:64.30, y:63.50, label:"사우스사이드 전시장",
+   title:"랜디 위시리스트 — 사우스사이드 육각 전시장 2대", loc:"사우스사이드 엘 호벤 블러바드 육각 전시장 (그라울러·밴시)", warn:"전시장 앞과 가운데에 두 대가 서는 자리입니다. 비어 있으면 저장 후 재시작하거나 시간대를 바꿔 보세요.", url:"/gta6/guides/randy-wishlist/"}
 ];
 
 /* ============================================================
@@ -1539,12 +1555,17 @@ function renderDetail(){
   }
   var p = item(pin.post);
   var done = !!DONE[p.id];
-  var kindLabel = pin.cat === "vehicle" ? (p.type || "차량") : (pin.cat === "story" ? ("챕터 " + p.ch) : (p.kind || "팁"));
+  var pTitle = pin.title || p.title;
+  var pLoc = pin.loc || p.loc;
+  var pWarn = pin.warn || p.warn;
+  var pLink = pin.url || p.url;
+  var pLinkWord = pin.url ? (pin.url.indexOf("blog.naver.com") === -1 ? "웹" : "블로그") : linkWord(p);
+  var kindLabel = pin.cat === "vehicle" ? (pin.kind || p.type || "차량") : (pin.cat === "story" ? ("챕터 " + p.ch) : (p.kind || "팁"));
   var lines = "";
-  if(p.loc) lines += '<div class="spec-row"><dt>위치</dt><dd><strong>' + esc(p.loc) + '</strong></dd></div>';
-  if(p.warn) lines += '<div class="spec-row"><dt>주의</dt><dd>' + esc(p.warn) + '</dd></div>';
+  if(pLoc) lines += '<div class="spec-row"><dt>위치</dt><dd><strong>' + esc(pLoc) + '</strong></dd></div>';
+  if(pWarn) lines += '<div class="spec-row"><dt>주의</dt><dd>' + esc(pWarn) + '</dd></div>';
   if(p.reward) lines += '<div class="spec-row"><dt>보상</dt><dd>' + esc(p.reward) + '</dd></div>';
-  if(!p.loc && p.sum) lines += '<div class="spec-row"><dt>요약</dt><dd>' + esc(p.sum) + '</dd></div>';
+  if(!pLoc && p.sum) lines += '<div class="spec-row"><dt>요약</dt><dd>' + esc(p.sum) + '</dd></div>';
 
   box.innerHTML =
     '<button class="md-close" type="button" data-close-detail aria-label="상세 닫기">&times;</button>' +
@@ -1552,12 +1573,12 @@ function renderDetail(){
       '<span class="md-kind ' + pin.cat + '">' + esc(kindLabel) + '</span>' +
       (p.region ? '<span class="md-region">' + pinSvg() + esc(p.region) + '</span>' : '') +
     '</div>' +
-    '<h3>' + esc(p.title) + '</h3>' +
+    '<h3>' + esc(pTitle) + '</h3>' +
     (p.img ? '<figure class="md-shot"><img src="' + esc(p.img) + '" alt="' + esc(p.imgCap || p.title) + '" loading="lazy"><figcaption>' + esc(p.imgCap || "") + '</figcaption></figure>' : '') +
     '<dl>' + lines + '</dl>' +
     '<div class="tags">' + (p.tags || []).map(function(t){return '<span class="tag">' + esc(t) + '</span>';}).join("") + '</div>' +
     '<div class="md-actions">' +
-      '<a class="md-btn go-link" href="' + p.url + '" target="_blank" rel="noopener">' + linkWord(p) + ' 공략 보기 ' + arrowSvg() + '</a>' +
+      '<a class="md-btn go-link" href="' + pLink + '" target="_blank" rel="noopener">' + pLinkWord + ' 공략 보기 ' + arrowSvg() + '</a>' +
       (p.check ? '<button class="md-btn mark" type="button" data-check="' + p.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
         checkSvg() + (done ? " 발견 완료" : " 발견 체크") + '</button>' : '') +
     '</div>' +
