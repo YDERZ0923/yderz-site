@@ -47,6 +47,18 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 - **쓰나미 조루쏘**: 피콕 베이 남쪽 피콕 이스테이트 저택 차고 — 지도 `x 68.70 / y 68.20`(%). `standout-vehicle-068 Granforma Tsunami Zorrusso`(479.3/595.6) 기준이며, `Peacock Estate Stunt Jump`(66.69/67.88)에서 동쪽으로 약 16게임 단위.
 - 두 핀 모두 `?pin=bourbon-windsor` / `?pin=zorusso` 딥링크와 `POSTS`의 `h6`·`h7`(히든 차량 카드)로 연결했고, 상세 카드의 링크 문구는 blog.naver.com이 아닌 URL이면 **웹 공략 보기**로 나옵니다. 가이드 쪽 CTA도 `/gta6/?pin=…`로 바꿔 왕복이 됩니다.
 
+## 2026-12-08 랜디 위시리스트 웹 가이드 + 핀 4개
+
+- 가이드: `/gta6/guides/randy-wishlist/` — 16대 무손상 지급액 표, 상태 보너스 수리 동선, ¡달레 맘바! 4단계 해금, 트랙스·딜리버리 데이. 이미지는 `gta6/guides/assets/randy-wishlist-1~8.webp`(직접 플레이 5 + 자체 카드 3).
+- 원고 출처: `downloads/gta6-randy-wishlist/post.txt`(16대 목록) + `drive/03-16cars.png`(지급액 카드). 블로그 11-26 글(17대)과 위치 표기가 갈리는 차량은 새 글 기준을 따랐습니다.
+- 핀 좌표 근거(모두 `map-leonida-ingame.jpg` 3000×4182 기준 %):
+  - **랜디 전시장**(`randy-wishlist`) `x 57.00 / y 49.70`: Open GTA 6 Map의 `Fence Randy`(429.7/485.3 → 56.97/49.49)와 `Under the Bridge: Leonida Auto World`(430.2/488.9 → 57.09/50.11)가 0.2% 안에서 일치. 이 일대가 **Balsero**(한국어 표기 ‘발세로’)로, 블로그의 “발세로 리오나이다 오토 월드”와 같은 곳입니다. 인게임 강도 화면(`randy-wishlist-4.webp`)의 마커도 이 구역입니다.
+  - **맘바 GT**(`randy-mamba`) `x 80.40 / y 41.95`: `Declasse Mamba GT (Randy's request)`(528.3/441.3)와 `Leaf Links Golf Club`(81.87/41.73) 사이 — 리프 링크스 저택가.
+  - **베이사이드 딜러십**(`randy-bayside`) `x 72.37 / y 46.33`: `Status Auto Imports`(494.8/466.6). 윈저 드롭·주빌리·이탈리 RSX·덥스타가 모여 나오는 전시장.
+  - **사우스사이드 전시장**(`randy-southside`) `x 64.30 / y 63.50`: `Pfister Growler`(460.4/566.7)·`Bravado Banshee`(461.0/568.3) 요청 스폰 지점(육각 전시장).
+- 핀 단위로 상세 카드를 덮어쓸 수 있게 `PINS` 항목에 `title`·`loc`·`warn`·`url`·`kind`를 선택 필드로 추가했습니다(없으면 `POSTS` 값 사용). 랜디 핀은 모두 `h8` 카드를 공유하고 상세 링크는 웹 가이드로 갑니다.
+- 가이드 목록(`/gta6/guides/`)·허브 상단 ‘웹 공략 가이드 9편’·`sitemap.xml`에 함께 등록했습니다.
+
 ## 배포 상태 (2026-12-08)
 
 | 항목 | 값 |
@@ -124,7 +136,7 @@ cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱�
 ### 딥링크·진행률
 
 - **딥링크**: `index.html?pin=bulletproof-car` 처럼 YDERZ 핀 `slug`(또는 `p1` 같은 `id`)를 붙이면 지도 탭이 열리고 해당 핀으로 부드럽게 이동한 뒤 상세 카드가 열립니다.
-  - 사용 가능한 슬러그: `bulletproof-car`(방탄차) · `sentinel-85`(85' 센티넬) · `humvee`(군용 험비) · `drain-plunger`(뚫어뻥) · `ch1-key-lento` · `ch2-port-gellhorn` · `ch3-vice-city` · `hidden-mission` · `money-glitch`
+  - 사용 가능한 슬러그: `bulletproof-car`(방탄차) · `bourbon-windsor`(버번 윈저) · `zorusso`(쓰나미 조루쏘) · `sentinel-85`(85' 센티넬) · `humvee`(군용 험비) · `drain-plunger`(뚫어뻥) · `randy-wishlist`(랜디 전시장) · `randy-mamba`(맘바 GT) · `randy-bayside` · `randy-southside` · `ch1-key-lento` · `ch2-port-gellhorn` · `ch3-vice-city` · `hidden-mission` · `money-glitch`
 - **핀 상세 이동**: 카드 하단 `◀ 이전 / 다음 ▶`으로 현재 보이는 YDERZ 핀 순서대로 이동합니다(지도 확대율 유지).
 - 진행률은 방문자 브라우저의 `localStorage`에만 저장됩니다(서버 없음). 초기화는 상단 `초기화` 버튼(두 번 누르기).
 
