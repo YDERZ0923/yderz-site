@@ -245,6 +245,12 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .pin.c-vehicle .pin-body{background:linear-gradient(150deg,#ff2f7d,#fb923c)}
 .pin.c-story .pin-body{background:linear-gradient(150deg,#18c8b4,#38e1c4)}
 .pin.c-tip .pin-body{background:linear-gradient(150deg,#ffc46b,#ffe0a8)}
+.pin.g-randy{width:26px;height:34px}
+.pin.g-randy .pin-body{width:26px;height:26px;background:linear-gradient(150deg,#7c3aed,#22d3ee)}
+.pin.g-randy .pin-body span{font-size:11px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.pin.g-randy .pin-label{font-size:10px}
+.chip.cr{background:rgba(124,58,237,.16);border-color:rgba(124,58,237,.45)}
+.chip.cr .n{color:#a78bfa}
 .pin::after{
   content:"";position:absolute;left:50%;bottom:-4px;width:10px;height:4px;border-radius:50%;
   background:rgba(0,0,0,.45);transform:translateX(-50%);
@@ -705,6 +711,7 @@ footer .footnav a{font-size:11.5px}
         <button class="chip cv" type="button" data-mf="vehicle" aria-pressed="true">🚗 차량·장비 <span class="n" data-mfc="vehicle">0</span></button>
         <button class="chip cs" type="button" data-mf="story" aria-pressed="true">🎯 스토리 <span class="n" data-mfc="story">0</span></button>
         <button class="chip ct" type="button" data-mf="tip" aria-pressed="true">🔫 팁·무기 <span class="n" data-mfc="tip">0</span></button>
+        <button class="chip cr" type="button" data-mfg="randy" aria-pressed="true" title="랜디의 위시리스트 17대만 켜고 끕니다">🏁 랜디 17대 <span class="n" data-mfgc="randy">0</span></button>
       </div>
 
       <!-- Open GTA 6 Map (CC BY 4.0) 수집품·활동·장소 핀 -->
@@ -1016,12 +1023,40 @@ var PINS = [
   {id:"p11", slug:"zorusso", post:"h7", cat:"vehicle", x:68.70, y:68.20, label:"쓰나미 조루쏘"},
   {id:"p12", slug:"randy-wishlist", post:"h8", cat:"vehicle", kind:"차량 목록", x:57.00, y:49.70, label:"랜디 전시장",
    title:"랜디의 위시리스트 — 리오나이다 오토 월드", loc:"발세로 리오나이다 오토 월드 · 전시장 옆 정비 구역 안쪽 차고 (반납)", warn:"16대를 모두 여기로 가져옵니다. 반납 전에 북쪽 주유소나 페이 앤 스프레이에서 수리하면 상태 보너스를 지킬 수 있습니다.", url:"/gta6/guides/randy-wishlist/"},
-  {id:"p13", slug:"randy-mamba", post:"h8", cat:"vehicle", kind:"미션", x:80.40, y:41.95, label:"맘바 GT · 리프 링크스",
-   title:"¡달레 맘바! — 리프 링크스 저택의 64년식 맘바 GT", loc:"리프 링크스 저택 · 담을 넘어 오른쪽, 본채 소파 뒤 그릇에 열쇠", warn:"클래식 차량이라 키 클로너가 통하지 않습니다. 경비를 건드리지 말고 스냅 건으로 문을 열어 열쇠부터 챙기세요.", url:"/gta6/guides/randy-wishlist/"},
-  {id:"p14", slug:"randy-bayside", post:"h8", cat:"vehicle", kind:"차량 스폰", x:72.37, y:46.33, label:"베이사이드 딜러십",
-   title:"랜디 위시리스트 — 베이사이드 딜러십 4대", loc:"베이사이드 스테이터스 오토 임포츠 전시장 (윈저 드롭·주빌리·이탈리 RSX·덥스타)", warn:"전시장 하나에서 네 대가 나옵니다. 먼저 훑고 부촌으로 넘어가면 이동 시간이 크게 줄어듭니다.", url:"/gta6/guides/randy-wishlist/"},
-  {id:"p15", slug:"randy-southside", post:"h8", cat:"vehicle", kind:"차량 스폰", x:64.30, y:63.50, label:"사우스사이드 전시장",
-   title:"랜디 위시리스트 — 사우스사이드 육각 전시장 2대", loc:"사우스사이드 엘 호벤 블러바드 육각 전시장 (그라울러·밴시)", warn:"전시장 앞과 가운데에 두 대가 서는 자리입니다. 비어 있으면 저장 후 재시작하거나 시간대를 바꿔 보세요.", url:"/gta6/guides/randy-wishlist/"}
+  {id:"r1", slug:"randy-zorrusso", post:"h8", cat:"vehicle", grp:"randy", n:1, kind:"랜디 1/17", x:91.39, y:53.41, label:"조루쏘",
+   title:"그랑포르마 조루쏘 — 오션 비치 해서웨이 아파트", loc:"오션 비치 해서웨이 아파트 지상 주차장 1층 — 챕터 3 조루쏘 배달 미션에서 바로 넘깁니다", warn:"미션 지급 차량이라 목록 카드에는 뜨지 않습니다. 흠집 없이 넘기면 상태 보너스 $10,000이 붙습니다.", rows:[["무손상 지급액","$21,225 + 보너스 $10,000"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r2", slug:"randy-vitello", post:"h8", cat:"vehicle", grp:"randy", n:2, kind:"랜디 2/17", x:81.28, y:34.03, label:"비텔로",
+   title:"페가시 비텔로 — 웨이닝 샌즈 플라밍고 파크웨이 저택", loc:"웨이닝 샌즈 남동쪽 끝 저택 차고 (플라밍고 파크웨이) — 집 오른쪽 차고", warn:"저택 안 차고에 서 있습니다. 앞 대문으로 빼내 전시장까지 오면 됩니다.", rows:[["무손상 지급액","$17,150"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r3", slug:"randy-infernus", post:"h8", cat:"vehicle", grp:"randy", n:3, kind:"랜디 3/17", x:70.20, y:49.81, label:"인퍼너스",
+   title:"페가시 인퍼너스 — 크로스타운 경찰서 주차장 7층", loc:"크로스타운 경찰 압류 주차장 7층 — 남쪽 계단 옆문 암호 5270", warn:"경찰 구역입니다. 7층 계단 옆에 차가 있으니 아래로 내려와 빠져나와야 합니다. 고급 추적기 차량입니다.", rows:[["무손상 지급액","$15,600"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r4", slug:"randy-windsor-drop", post:"h8", cat:"vehicle", grp:"randy", n:4, kind:"랜디 4/17", x:72.79, y:46.03, label:"윈저 드롭",
+   title:"버킹엄 윈저 드롭 — 베이사이드 스테이터스 오토 임포츠 (북동 코너)", loc:"베이사이드 다이내믹스 피트니스 서쪽 전시장 안 북동 코너 — 안쪽에 두 대가 서 있습니다", warn:"전시장 안이라 동쪽 벽을 뚫고 나오면 빠릅니다. 상태 보너스 $7,500이 붙는 차입니다.", rows:[["무손상 지급액","$7,100 + 보너스 $7,500"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r5", slug:"randy-toros", post:"h8", cat:"vehicle", grp:"randy", n:5, kind:"랜디 5/17", x:76.45, y:59.55, label:"토로스",
+   title:"페가시 토로스 — 테퀘스타 페가시 레지던스", loc:"테퀘스타 리트리트 페가시 레지던스 앞 도로 (차고 옆)", warn:"해외 공략 중에는 사우스사이드 육각 전시장 가운데를 꼽는 곳도 있습니다. 여기 비어 있으면 그쪽도 확인하세요. 상태 보너스 $7,500.", rows:[["무손상 지급액","$13,250 + 보너스 $7,500"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r6", slug:"randy-tempesta", post:"h8", cat:"vehicle", grp:"randy", n:6, kind:"랜디 6/17", x:90.99, y:48.36, label:"템페스타",
+   title:"페가시 템페스타 — 에덴 그로브 마리나 호텔", loc:"에덴 그로브 마리나 호텔 앞 도로 (오션 비치)", warn:"고급 추적기 차량입니다. 출발 전에 목적지를 전시장으로 찍고 신호등 적은 큰길로 도세요.", rows:[["무손상 지급액","$16,300"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r7", slug:"randy-paragon", post:"h8", cat:"vehicle", grp:"randy", n:7, kind:"랜디 7/17", x:90.53, y:51.83, label:"파라곤",
+   title:"애스콧 파라곤 — 오션 비치 쇼어드라이브 더 바나나 홀", loc:"오션 비치 쇼어드라이브 더 바나나 홀 앞 도로", warn:"같은 차가 베이사이드 전시장 남쪽 코너에도 나온다는 공략이 있습니다. 여기 없으면 그쪽을 보세요. 고급 추적기 차량입니다.", rows:[["무손상 지급액","$14,755"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r8", slug:"randy-jugular", post:"h8", cat:"vehicle", grp:"randy", n:8, kind:"랜디 8/17", x:66.09, y:37.87, label:"저귤라",
+   title:"오셀럿 저귤라 — 벨빌 저택 차고", loc:"벨빌 퓨어스 북쪽 주택가 막다른 길 차고 · 애틀랜틱 애비뉴 바이트 앞", warn:"차고가 잠겨 있으면 차로 밀어 열거나 애틀랜틱 애비뉴 바이트 앞 스폰을 이용하세요. 일반 추적기 차량입니다.", rows:[["무손상 지급액","$9,650"],["추적기","일반"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r9", slug:"randy-jubilee", post:"h8", cat:"vehicle", grp:"randy", n:9, kind:"랜디 9/17", x:72.30, y:46.28, label:"주빌리",
+   title:"버킹엄 주빌리 — 베이사이드 딜러십 카운터 뒤", loc:"스테이터스 오토 임포츠 전시장 안 카운터 뒤 — 정문으로 조심히 빼냅니다", warn:"정문이 좁습니다. 벽에 닿지 않게 천천히 나가세요. 고급 추적기 차량입니다.", rows:[["무손상 지급액","$15,650"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r10", slug:"randy-itali-rsx", post:"h8", cat:"vehicle", grp:"randy", n:10, kind:"랜디 10/17", x:72.67, y:46.78, label:"이탈리 RSX",
+   title:"그로티 이탈리 RSX — 베이사이드 딜러십 남쪽 코너", loc:"스테이터스 오토 임포츠 전시장 안 남쪽 코너 — 파라곤과 같은 자리입니다", warn:"전시장 동쪽 벽을 뚫고 나오면 빠릅니다. 고급 추적기 차량입니다.", rows:[["무손상 지급액","$16,600"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r11", slug:"randy-growler", post:"h8", cat:"vehicle", grp:"randy", n:11, kind:"랜디 11/17", x:64.42, y:63.92, label:"그라울러",
+   title:"피스터 그라울러 — 사우스사이드 육각 전시장 (북쪽)", loc:"사우스사이드 북동쪽 육각 전시장 3동 중 북쪽 건물 안과 주변", warn:"안에 차가 없으면 저장한 뒤 재시작하면 두 대가 새로 뜹니다.", rows:[["무손상 지급액","$12,100"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r12", slug:"randy-gauntlet", post:"h8", cat:"vehicle", grp:"randy", n:12, kind:"랜디 12/17", x:24.27, y:53.55, label:"건틀렛",
+   title:"브라바도 건틀렛 헬파이어 — 카프리 호텔 실내 주차장", loc:"카프리 헤어 바이 클레어 남서쪽 호텔의 지붕 있는 주차 구역", warn:"지붕 있는 주차 구역에 항상 한 대가 있습니다. 일반 추적기 차량입니다.", rows:[["무손상 지급액","$9,200"],["추적기","일반"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r13", slug:"randy-furia", post:"h8", cat:"vehicle", grp:"randy", n:13, kind:"랜디 13/17", x:80.12, y:47.07, label:"퓨리아",
+   title:"피치아 퓨리아 — 베스푸치 섬 중앙길 위쪽 둘째 집", loc:"베스푸치 섬 중앙 도로에서 두 집 위쪽 집 진입로 — 같은 진입로에 주빌리가 서기도 합니다", warn:"경비가 있는 저택가입니다. 고급 추적기 차량입니다.", rows:[["무손상 지급액","$20,200"],["추적기","고급"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r14", slug:"randy-dubsta", post:"h8", cat:"vehicle", grp:"randy", n:14, kind:"랜디 14/17", x:72.02, y:46.51, label:"덥스타",
+   title:"베네팩터 덥스타 — 베이사이드 딜러십 입구 왼쪽", loc:"스테이터스 오토 임포츠 입구 왼쪽 바깥 주차 자리 (보통 두 대)", warn:"전시장 안이 아니라 밖에 서 있습니다. 반납 차고 진입은 서행하세요.", rows:[["무손상 지급액","$5,650"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r15", slug:"randy-banshee", post:"h8", cat:"vehicle", grp:"randy", n:15, kind:"랜디 15/17", x:64.31, y:63.55, label:"밴시",
+   title:"브라바도 밴시 — 사우스사이드 가운데 육각 전시장", loc:"사우스사이드 육각 전시장 3동 가운데 건물 안", warn:"이 차를 훔치면 도전과제 Capitol Offense가 열립니다.", rows:[["무손상 지급액","$3,150"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r16", slug:"randy-baller-std", post:"h8", cat:"vehicle", grp:"randy", n:16, kind:"랜디 16/17", x:84.94, y:46.46, label:"볼러 ST-D",
+   title:"갈리밴터 볼러 ST-D — 카사노바 섬 진입로", loc:"카사노바 섬 중앙 도로에서 두 집 위쪽 집 진입로 (리알토 코즈웨이 다리 건너)", warn:"다리만 건너면 바로입니다. 값이 가장 큰 축이라 상태 보너스를 꼭 챙기세요.", rows:[["무손상 지급액","$20,200"],["추적기","—"]], url:"/gta6/guides/randy-wishlist/#cars"},
+  {id:"r17", slug:"randy-mamba", post:"h8", cat:"vehicle", grp:"randy", n:17, kind:"랜디 17/17", x:80.28, y:42.03, label:"맘바 GT",
+   title:"디클라스 맘바 GT — 리프 링크스 저택 (¡달레 맘바!)", loc:"리프 링크스 저택 · 담을 넘어 오른쪽, 본채 소파 뒤 그릇에 열쇠", warn:"클래식 차량이라 키 클로너가 통하지 않습니다. 스냅 건으로 문을 열고 열쇠부터 챙기세요. 넘기면 고급 추적기가 해금됩니다.", rows:[["무손상 지급액","미션 지급 (¡달레 맘바!)"],["추적기","고급 (해금 후)"]], url:"/gta6/guides/randy-wishlist/#cars"}
 ];
 
 /* ============================================================
@@ -1292,7 +1327,7 @@ function openDataPin(i, opts){
 var STORE_PREFIX = "gta6.v1.";
 var CHECK_IDS = POSTS.filter(function(p){return p.check;}).map(function(p){return p.id;});
 var state = {tab:"all", ch:"all", region:"all", type:"all", q:"", hideFound:false,
-             pinCat:{vehicle:true, story:true, tip:true}, selectedPin:null};
+             pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true}, selectedPin:null};
 var view = {scale:1, x:0, y:0};
 
 function loadDone(){
@@ -1517,6 +1552,7 @@ function renderSections(){
   지도 — 핀 렌더
 ============================================================ */
 function pinVisible(pin){
+  if(pin.grp && !state.grp[pin.grp]) return false;
   if(!state.pinCat[pin.cat]) return false;
   var p = item(pin.post);
   return p ? matches(p) : true;
@@ -1525,10 +1561,10 @@ function renderPins(){
   var layer = document.getElementById("pinLayer");
   layer.innerHTML = PINS.filter(pinVisible).map(function(pin){
     var p = item(pin.post);
-    var done = !!DONE[pin.post];
+    var done = !!DONE[pin.grp ? pin.id : pin.post];
     var pressed = state.selectedPin === pin.id;
-    var icon = pin.cat === "vehicle" ? "🚗" : (pin.cat === "story" ? "🎯" : "🎯");
-    return '<button class="pin c-' + pin.cat + (done ? " done" : "") + '" type="button" data-pin="' + pin.id + '"' +
+    var icon = pin.grp === "randy" ? String(pin.n) : (pin.cat === "vehicle" ? "🚗" : "🎯");
+    return '<button class="pin c-' + pin.cat + (pin.grp ? " g-" + pin.grp : "") + (done ? " done" : "") + '" type="button" data-pin="' + pin.id + '"' +
       ' aria-pressed="' + (pressed ? "true" : "false") + '" aria-label="' + esc(pin.title || p.title) + ' · ' + esc(pin.label) + '"' +
       ' style="left:' + pin.x + '%;top:' + pin.y + '%">' +
       '<span class="pin-body"><span>' + icon + '</span></span>' +
@@ -1542,6 +1578,8 @@ function renderPins(){
     var el = document.querySelector('[data-mfc="' + k + '"]');
     if(el) el.textContent = cnt[k];
   });
+  var rl = document.querySelector('[data-mfgc="randy"]');
+  if(rl) rl.textContent = PINS.filter(function(p){ return p.grp === "randy"; }).length;
 }
 
 /* 핀 상세 */
@@ -1555,7 +1593,8 @@ function renderDetail(){
     return;
   }
   var p = item(pin.post);
-  var done = !!DONE[p.id];
+  var chkKey = pin.grp ? pin.id : p.id;
+  var done = !!DONE[chkKey];
   var pTitle = pin.title || p.title;
   var pLoc = pin.loc || p.loc;
   var pWarn = pin.warn || p.warn;
@@ -1566,6 +1605,7 @@ function renderDetail(){
   if(pLoc) lines += '<div class="spec-row"><dt>위치</dt><dd><strong>' + esc(pLoc) + '</strong></dd></div>';
   if(pWarn) lines += '<div class="spec-row"><dt>주의</dt><dd>' + esc(pWarn) + '</dd></div>';
   if(p.reward) lines += '<div class="spec-row"><dt>보상</dt><dd>' + esc(p.reward) + '</dd></div>';
+  if(pin.rows && pin.rows.length){ pin.rows.forEach(function(r){ lines += '<div class="spec-row"><dt>' + esc(r[0]) + '</dt><dd><strong>' + esc(r[1]) + '</strong></dd></div>'; }); }
   if(!pLoc && p.sum) lines += '<div class="spec-row"><dt>요약</dt><dd>' + esc(p.sum) + '</dd></div>';
 
   box.innerHTML =
@@ -1580,7 +1620,7 @@ function renderDetail(){
     '<div class="tags">' + (p.tags || []).map(function(t){return '<span class="tag">' + esc(t) + '</span>';}).join("") + '</div>' +
     '<div class="md-actions">' +
       '<a class="md-btn go-link" href="' + pLink + '" target="_blank" rel="noopener">' + pLinkWord + ' 공략 보기 ' + arrowSvg() + '</a>' +
-      (p.check ? '<button class="md-btn mark" type="button" data-check="' + p.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+      ((p.check || pin.grp) ? '<button class="md-btn mark" type="button" data-check="' + chkKey + '" aria-pressed="' + (done ? "true" : "false") + '">' +
         checkSvg() + (done ? " 발견 완료" : " 발견 체크") + '</button>' : '') +
     '</div>' +
     pinNavHtml(pin);
@@ -1599,7 +1639,7 @@ function pinNavHtml(pin){
   var prev = list[(i - 1 + list.length) % list.length];
   var next = list[(i + 1) % list.length];
   function btn(p, dir){
-    var lbl = item(p.post) ? item(p.post).title : p.label;
+    var lbl = p.title || (item(p.post) ? item(p.post).title : p.label);
     return '<button type="button" data-nav="' + dir + '" data-nav-pin="' + p.id + '" aria-label="' +
       (dir === "prev" ? "이전 핀" : "다음 핀") + ': ' + esc(lbl) + '" title="' + esc(lbl) + '">' +
       (dir === "prev" ? '<span class="nv-arrow">◀</span> 이전' : '다음 <span class="nv-arrow">▶</span>') +
@@ -1839,9 +1879,11 @@ function setPinUrl(pin){
     history.replaceState(null, "", BASE_URL + "?pin=" + encodeURIComponent(pin.slug || pin.id));
   }catch(err){}
 }
+var PIN_ALIAS = {"randy-bayside":"randy-windsor-drop", "randy-southside":"randy-banshee"};
 function findPin(key){
   if(!key) return null;
   key = String(key).toLowerCase();
+  if(PIN_ALIAS[key]) key = PIN_ALIAS[key];
   for(var i=0;i<PINS.length;i++){
     if((PINS[i].slug || "").toLowerCase() === key || PINS[i].id.toLowerCase() === key) return PINS[i];
   }
@@ -1905,6 +1947,16 @@ document.getElementById("tabs").addEventListener("click", function(e){
 
 /* 지도 필터 (YDERZ 핀) */
 document.querySelector(".map-filters").addEventListener("click", function(e){
+  var gbtn = e.target.closest("[data-mfg]");
+  if(gbtn){
+    var g = gbtn.getAttribute("data-mfg");
+    state.grp[g] = !state.grp[g];
+    gbtn.setAttribute("aria-pressed", state.grp[g] ? "true" : "false");
+    var cur = state.selectedPin ? PINS.filter(function(p){ return p.id === state.selectedPin; })[0] : null;
+    if(cur && cur.grp && !state.grp[cur.grp]){ state.selectedPin = null; renderDetail(); }
+    renderPins();
+    return;
+  }
   var btn = e.target.closest("[data-mf]");
   if(!btn) return;
   var cat = btn.getAttribute("data-mf");
@@ -2077,7 +2129,7 @@ applyView();
   renderPins();
   renderCounts();
   window.setTimeout(function(){
-    openPin(pin.id, {fly:true, scale:2.7, ms:520, url:false});
+    openPin(pin.id, {fly:true, scale: pin.grp === "randy" ? 4.0 : 2.7, ms:520, url:false});
     var sec = document.getElementById("map");
     if(sec){
       var top = sec.getBoundingClientRect().top + window.pageYOffset - 70;

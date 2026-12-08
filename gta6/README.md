@@ -68,6 +68,36 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 - 핀 단위로 상세 카드를 덮어쓸 수 있게 `PINS` 항목에 `title`·`loc`·`warn`·`url`·`kind`를 선택 필드로 추가했습니다(없으면 `POSTS` 값 사용). 랜디 핀은 모두 `h8` 카드를 공유하고 상세 링크는 웹 가이드로 갑니다.
 - 가이드 목록(`/gta6/guides/`)·허브 상단 ‘웹 공략 가이드 9편’·`sitemap.xml`에 함께 등록했습니다.
 
+## 2026-12-08 랜디 위시리스트 17대 개별 핀
+
+- **17대(보드 16대 + 맘바 GT)를 각각 개별 핀으로** 지도에 올렸습니다. 기존에는 묶음 핀 2개(`randy-bayside`·`randy-southside`)였는데, 차마다 위치·지급액이 달라 개별 핀으로 나눴습니다. `?pin=randy-bayside`는 4번 윈저 드롭, `?pin=randy-southside`는 15번 밴시로 넘어갑니다(`PIN_ALIAS`).
+- 핀 본체에는 **번호 배지(1~17)** 가 들어가고, 상세 카드에 **위치 · 무손상 지급액 · 추적기 · 가이드 링크(가이드 표 `#cars`)** 가 뜨니다. 확인 체크는 차마다 따로 저장됩니다(`gta6.v1.r1` … `r17`).
+- 지도 위 **`🏁 랜디 17대`** 칩으로 17대만 켜고 끌 수 있습니다(기본 켜짐). 딥링크로 열면 4배까지 바로 줌인해 전시장에 모인 핀도 구분됩니다.
+- 가이드 표(`/gta6/guides/randy-wishlist/`) 16행 각각에 **`지도 보기`** 링크(`/gta6/?pin=randy-…`)를 달았고, 표 아래에 맘바 GT(`randy-mamba`) 지도 링크를 넣었습니다.
+- 좌표 근거 — 게임 격자(`gta6-map-source/locations.json`)를 `downloads/gta6-map-video/xform.py`의 `game_to_pct()`로 변환했습니다. 같은 전시장에 모인 베이사이드 4대는 서로 눌리지 않게 ±0.3~0.45%만큼 미세 오프셋을 줬습니다.
+
+| # | 차량 | 딥링크 slug | 게임 x / y | 지도 % x / y | 데이터 원본 |
+| --- | --- | --- | --- | --- | --- |
+|  1 | 그랑포르마 조루쏘 | `randy-zorrusso` | 575.30 / 508.40 | 91.39 / 53.41 | vehicle-request-013 Granforma Zorrusso (Randy's request) |
+|  2 | 페가시 비텔로 | `randy-vitello` | 532.50 / 394.10 | 81.28 / 34.03 | vehicle-request-006 Pegassi Vitello (Randy's request) |
+|  3 | 페가시 인퍼너스 | `randy-infernus` | 485.66 / 487.19 | 70.20 / 49.81 | parking-garage-007 Vice-Dale Police Parking (크로스타운 경찰 압류 주차장) |
+|  4 | 버킹엄 윈저 드롭 | `randy-windsor-drop` | 494.81 / 466.62 | 72.79 / 46.03 | car-dealership-001 Status Auto Imports + 북동 코너 오프셋 |
+|  5 | 페가시 토로스 | `randy-toros` | 512.10 / 544.60 | 76.45 / 59.55 | garage-013 Pegassi Residences Garage |
+|  6 | 페가시 템페스타 | `randy-tempesta` | 573.60 / 478.60 | 90.99 / 48.36 | bar-059 Eden Grove (에덴 그로브 마리나 호텔) |
+|  7 | 애스콧 파라곤 | `randy-paragon` | 572.90 / 496.70 | 90.53 / 51.83 | bar-053 The Banana Hole (오션 비치 쇼어드라이브) |
+|  8 | 오셀럿 저귤라 | `randy-jugular` | 468.28 / 416.72 | 66.09 / 37.87 | vehicle-spawn-082 Ocelot Jugular (벨빌) |
+|  9 | 버킹엄 주빌리 | `randy-jubilee` | 494.34 / 466.25 | 72.30 / 46.28 | vehicle-spawn-165 Buckingham Jubilee (딜러십 내부) |
+| 10 | 그로티 이탈리 RSX | `randy-itali-rsx` | 494.81 / 466.62 | 72.67 / 46.78 | car-dealership-001 Status Auto Imports + 남쪽 코너 오프셋 |
+| 11 | 피스터 그라울러 | `randy-growler` | 461.22 / 570.40 | 64.42 / 63.92 | car-dealership-002 Übermacht Showroom (북쪽 육각) |
+| 12 | 브라바도 건틀렛 헬파이어 | `randy-gauntlet` | 291.40 / 509.20 | 24.27 / 53.55 | hidden-package-102 (카프리 호텔 정원)·random-event-716 (호텔 투숙객) |
+| 13 | 피치아 퓨리아 | `randy-furia` | 527.60 / 471.00 | 80.12 / 47.07 | vehicle-spawn-084 (베스푸치 저택 진입로) |
+| 14 | 베네팩터 덥스타 | `randy-dubsta` | 494.81 / 466.62 | 72.02 / 46.51 | car-dealership-001 Status Auto Imports + 입구 왼쪽 오프셋 |
+| 15 | 브라바도 밴시 | `randy-banshee` | 460.75 / 568.22 | 64.31 / 63.55 | car-dealership-004 Sunrise Premium Autos (가운데 육각) |
+| 16 | 갈리밴터 볼러 ST-D | `randy-baller-std` | 548.00 / 467.40 | 84.94 / 46.46 | under-the-bridge-113 Casanova Island Bridge 서쪽 섬 진입로 |
+| 17 | 디클라스 맘바 GT | `randy-mamba` | 528.28 / 441.25 | 80.28 / 42.03 | vehicle-request-023 Declasse Mamba GT (Randy's request) |
+
+- 해외 공략과 위치가 갈리는 차: **토로스**(테퀘스타 페가시 레지던스 / PowerPyx는 사우스사이드 육각 전시장), **파라곤**(오션 비치 더 바나나 홀 / PowerPyx는 베이사이드 딜러십). 가이드 표 문구를 기준으로 찍고, 핀 주의사항에 다른 스폰을 적어 두었습니다.
+
 ## 배포 상태 (2026-12-08)
 
 | 항목 | 값 |
