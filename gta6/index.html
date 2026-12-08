@@ -1604,7 +1604,7 @@ function renderDetail(){
   var lines = "";
   if(pLoc) lines += '<div class="spec-row"><dt>위치</dt><dd><strong>' + esc(pLoc) + '</strong></dd></div>';
   if(pWarn) lines += '<div class="spec-row"><dt>주의</dt><dd>' + esc(pWarn) + '</dd></div>';
-  if(p.reward) lines += '<div class="spec-row"><dt>보상</dt><dd>' + esc(p.reward) + '</dd></div>';
+  if(p.reward && !pin.grp) lines += '<div class="spec-row"><dt>보상</dt><dd>' + esc(p.reward) + '</dd></div>';
   if(pin.rows && pin.rows.length){ pin.rows.forEach(function(r){ lines += '<div class="spec-row"><dt>' + esc(r[0]) + '</dt><dd><strong>' + esc(r[1]) + '</strong></dd></div>'; }); }
   if(!pLoc && p.sum) lines += '<div class="spec-row"><dt>요약</dt><dd>' + esc(p.sum) + '</dd></div>';
 
