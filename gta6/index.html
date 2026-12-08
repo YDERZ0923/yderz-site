@@ -530,14 +530,25 @@ footer .foot-cc a{font-weight:700}
 .site-nav a:hover{color:var(--ink);border-color:var(--pink)}
 .site-nav a[aria-current="page"]{color:#04211d;background:var(--cyan);border-color:transparent}
 
-/* 웹 공략 가이드 바로가기 */
-.guides-strip{margin:18px 0 0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:14px}
-.guides-strip .gs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.guides-strip h2{margin:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
-.guides-strip h2::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--pink),var(--violet))}
-.guides-strip .more{font-size:12px;font-weight:800;color:var(--cyan)}
+/* 웹 공략 가이드 바로가기 — 기본 접힘 아코디언 */
+.guides-strip{margin:18px 0 0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:10px 14px}
+.guides-strip .gs-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guides-strip h2{margin:0;flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.guides-strip h2::before{content:"";flex:0 0 auto;width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--pink),var(--violet))}
+.guides-strip .gs-toggle{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:8px 0;font:inherit;font-weight:800;color:var(--ink);text-align:left;background:none;border:0;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.guides-strip .gs-toggle:hover .gs-t{color:var(--cyan)}
+.guides-strip .gs-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.guides-strip .gs-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guides-strip .gs-toggle .ar{flex:0 0 auto;font-size:10px;line-height:1;color:var(--ink-mute);transition:transform .25s,color .25s}
+.guides-strip .gs-toggle[aria-expanded="true"] .ar{transform:rotate(180deg);color:var(--cyan)}
+.guides-strip .more{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--cyan)}
 .guides-strip .more:hover{text-decoration:underline;text-underline-offset:3px}
+.guides-strip .gs-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1)}
+.guides-strip.is-open .gs-body{grid-template-rows:1fr}
+.guides-strip .gs-inner{overflow:hidden;min-height:0}
+.guides-strip .gs-inner>ul{margin-top:10px}
 .guides-strip ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.guides-strip .gs-body{transition:none}.guides-strip .gs-toggle .ar{transition:none}}
 @media (min-width:700px){.guides-strip ul{grid-template-columns:1fr 1fr}}
 .guides-strip li a{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-dim);padding:7px 9px;border-radius:9px;border:1px solid transparent;background:var(--line-soft)}
 .guides-strip li a:hover{color:var(--ink);border-color:var(--cyan-soft);background:var(--card-hi)}
@@ -680,12 +691,19 @@ footer .footnav a{font-size:11.5px}
       </div>
     </div>
 
-    <!-- 웹 전용 원본 공략 8편 바로가기 -->
-    <section class="guides-strip" aria-labelledby="gsTitle">
+    <!-- 웹 전용 원본 공략 9편 — 기본 접힌 아코디언 (탭하면 목록 펼침) -->
+    <section class="guides-strip" id="guides" aria-labelledby="gsTitle">
       <div class="gs-head">
-        <h2 id="gsTitle">웹 공략 가이드 9편</h2>
+        <h2 id="gsTitle">
+          <button class="gs-toggle" type="button" id="gsToggle" aria-expanded="false" aria-controls="gsBody">
+            <span class="gs-t">웹 공략 가이드 9편</span>
+            <span class="ar" aria-hidden="true">▾</span>
+          </button>
+        </h2>
         <a class="more" href="/gta6/guides/">전체 보기 →</a>
       </div>
+      <div class="gs-body" id="gsBody">
+      <div class="gs-inner">
       <ul>
         <li><a href="/gta6/guides/bulletproof-car/"><span class="n">01</span><span class="t">방탄차 — 데빌즈 로프 건틀릿</span><span class="r">엠브로시아</span></a></li>
         <li><a href="/gta6/guides/bourbon-windsor/"><span class="n">02</span><span class="t">방탄차 — 버번 윈저</span><span class="r">스톡야드</span></a></li>
@@ -697,7 +715,10 @@ footer .footnav a{font-size:11.5px}
         <li><a href="/gta6/guides/drain-plunger/"><span class="n">08</span><span class="t">뚫어뻥 — 배관 작업</span><span class="r">키 렌토</span></a></li>
         <li><a href="/gta6/guides/randy-wishlist/"><span class="n">09</span><span class="t">랜디 위시리스트 — 16대 위치·지급액</span><span class="r">바이스 시티</span></a></li>
       </ul>
+      </div>
+      </div>
     </section>
+    <noscript><style>.guides-strip .gs-body{grid-template-rows:1fr}.guides-strip .gs-toggle .ar{display:none}</style></noscript>
 
     <!-- ============================================================
          인터랙티브 지도 (MapGenie / Zelda Dungeon 스타일)
@@ -1999,6 +2020,22 @@ document.getElementById("catToggle").addEventListener("click", function(){
   panel.classList.toggle("hide", !open);
   this.setAttribute("aria-expanded", open ? "true" : "false");
 });
+/* 웹 공략 가이드 9편 — 기본 접힌 아코디언 */
+(function(){
+  var strip = document.getElementById("guides");
+  var btn = document.getElementById("gsToggle");
+  var body = document.getElementById("gsBody");
+  if(!strip || !btn || !body) return;
+  function setOpen(open){
+    strip.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if("inert" in body) body.inert = !open;
+  }
+  setOpen(false);
+  btn.addEventListener("click", function(){ setOpen(!strip.classList.contains("is-open")); });
+  /* /gta6/#guides 로 들어오면 펼친 채로 보여 줍니다 */
+  if(location.hash === "#guides") setOpen(true);
+})();
 document.getElementById("mdAll").addEventListener("click", function(){
   MD_CATS.forEach(function(c, ci){ md.on[ci] = true; });
   syncCatChips(); drawData();
