@@ -14,7 +14,7 @@
 <meta name="author" content="YDERZ (와이더즈)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yderz.com/gta6/">
-<meta name="theme-color" content="#07040e">
+<meta name="theme-color" content="#07080c">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YDERZ (와이더즈)">
@@ -45,22 +45,28 @@
 
 <style>
 /* ============================================================
-   디자인 토큰 — Vice City 네온 / 다크 기본, 라이트 모드는 클린 대비
+   디자인 토큰 — yderz.com 다크 톤 통일 (2026-12-08)
+   루트 랜딩 · /gta6/guides/ 와 같은 토큰을 쓰고,
+   GTA 6 바이스시티 네온(핑크·선셋·민트·퍼플)은 포인트로만 얹습니다.
+   ※ OS 라이트 모드에서도 항상 다크로 보이도록 라이트 팔레트는 두지 않습니다.
 ============================================================ */
 :root{
-  --bg:#07040e;
-  --bg-2:#0e0820;
-  --ink:#f4eefe;
-  --ink-dim:#b9afd2;
-  --ink-mute:#8a7fa6;
+  color-scheme: dark;
+  --bg:#07080c;
+  --bg-2:#0b0d13;
+  --ink:#f2f5fa;
+  --ink-dim:#a7b0c0;
+  --ink-mute:#79839a;
   --line:rgba(255,255,255,.10);
   --line-soft:rgba(255,255,255,.06);
-  --card:rgba(255,255,255,.045);
-  --card-hi:rgba(255,255,255,.075);
+  --card:#11141c;
+  --card-hi:#171b25;
+  --surface-2:#151a27;
   --pink:#ff2f7d;
   --pink-soft:rgba(255,47,125,.16);
-  --cyan:#2ff0dc;
-  --cyan-soft:rgba(47,240,220,.14);
+  --sunset:#fb923c;
+  --cyan:#38e1c4;
+  --cyan-soft:rgba(56,225,196,.14);
   --amber:#ffc46b;
   --violet:#9a6bff;
   --shadow:0 18px 44px rgba(0,0,0,.45);
@@ -69,34 +75,15 @@
   --r-sm:10px;
   --maxw:1120px;
 }
-@media (prefers-color-scheme: light){
-  :root{
-    --bg:#f7f5fc;
-    --bg-2:#ffffff;
-    --ink:#171129;
-    --ink-dim:#4c4368;
-    --ink-mute:#736a8d;
-    --line:rgba(23,17,41,.12);
-    --line-soft:rgba(23,17,41,.07);
-    --card:#ffffff;
-    --card-hi:#f3effc;
-    --pink:#e01b64;
-    --pink-soft:rgba(224,27,100,.10);
-    --cyan:#0a9e92;
-    --cyan-soft:rgba(10,158,146,.12);
-    --amber:#b26a00;
-    --violet:#6b3fd4;
-    --shadow:0 14px 34px rgba(38,20,70,.10);
-  }
-}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
   background:
-    radial-gradient(1100px 520px at 12% -8%, rgba(255,47,125,.16), transparent 62%),
-    radial-gradient(900px 460px at 88% 2%, rgba(47,240,220,.10), transparent 60%),
+    radial-gradient(1000px 520px at 12% -8%, rgba(255,47,125,.15), transparent 62%),
+    radial-gradient(760px 420px at 58% -16%, rgba(154,107,255,.10), transparent 60%),
+    radial-gradient(880px 480px at 92% 0%, rgba(56,225,196,.09), transparent 62%),
     linear-gradient(180deg, var(--bg), var(--bg-2) 64%, var(--bg));
   color:var(--ink);
   font-family:"Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -127,7 +114,7 @@ input{font:inherit}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .brand-mark{
   width:38px;height:38px;flex:0 0 38px;border-radius:11px;
-  background:linear-gradient(150deg, var(--pink), #ff7a4d 46%, var(--violet));
+  background:linear-gradient(150deg, var(--pink), var(--sunset) 46%, var(--violet));
   display:grid;place-items:center;
   box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 8px 20px rgba(255,47,125,.34);
   font-family:"Black Han Sans","Arial Black",sans-serif;
@@ -161,7 +148,7 @@ input{font:inherit}
 .bar{grid-row:2;grid-column:1 / -1;height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-soft)}
 .bar span{
   display:block;height:100%;width:0%;border-radius:99px;
-  background:linear-gradient(90deg, var(--pink), #ff8a5c 45%, var(--cyan));
+  background:linear-gradient(90deg, var(--pink), var(--sunset) 45%, var(--cyan));
   box-shadow:0 0 14px rgba(255,47,125,.5);
   transition:width .38s cubic-bezier(.2,.8,.2,1);
 }
@@ -178,31 +165,27 @@ input{font:inherit}
   display:flex;align-items:center;gap:6px;transition:.16s;white-space:nowrap;
 }
 .tab .cnt{font-size:11px;font-weight:700;color:var(--ink-mute);background:var(--line-soft);border-radius:99px;padding:0 6px;min-width:18px;text-align:center}
-.tab[aria-pressed="true"]{color:#0a0413;background:linear-gradient(120deg, var(--cyan), #9cf7ee);border-color:transparent;box-shadow:0 6px 18px rgba(47,240,220,.24)}
+.tab[aria-pressed="true"]{color:#04211d;background:linear-gradient(120deg, var(--cyan), #9cf7ee);border-color:transparent;box-shadow:0 6px 18px rgba(56,225,196,.22)}
 .tab[aria-pressed="true"] .cnt{background:rgba(0,0,0,.16);color:#08221f}
 
 /* ============================== 히어로 */
-.hero{position:relative;margin:8px 0 4px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero{position:relative;margin:8px 0 4px;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(255,47,125,.22);box-shadow:var(--shadow),0 0 46px -18px rgba(255,47,125,.55)}
 .hero-art{position:relative;aspect-ratio:16/7}
 .hero-art svg{width:100%;height:100%}
 .hero-copy{position:absolute;inset:auto 0 0 0;padding:16px 18px 18px;background:linear-gradient(180deg, transparent, rgba(4,2,10,.86) 62%)}
-@media (prefers-color-scheme: light){.hero-copy{background:linear-gradient(180deg, transparent, rgba(255,255,255,.94) 62%)}}
 .hero-kicker{
   display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);
   border:1px solid var(--cyan-soft);background:rgba(4,2,10,.4);
   border-radius:99px;padding:3px 9px;margin-bottom:7px;
 }
-@media (prefers-color-scheme: light){.hero-kicker{background:var(--cyan-soft)}}
 .hero-title{
   font-family:"Black Han Sans","Arial Black",sans-serif;font-weight:400;
   font-size:clamp(22px,5.4vw,38px);line-height:1.12;margin:0 0 4px;
   letter-spacing:-.02em;text-shadow:0 4px 22px rgba(0,0,0,.55);
 }
-@media (prefers-color-scheme: light){.hero-title{text-shadow:none}}
 .hero-title em{font-style:normal;color:var(--pink)}
 .hero-sub{font-size:13px;color:rgba(255,255,255,.82);margin:0;max-width:52ch}
-@media (prefers-color-scheme: light){.hero-sub{color:var(--ink-dim)}}
 
 /* ============================== 섹션 공통 */
 section.block{padding:26px 0 6px;scroll-margin-top:150px}
@@ -232,7 +215,6 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 #map .map-wrap{display:grid;gap:12px}
 @media (min-width:900px){#map .map-wrap{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);align-items:start}}
 .map-box{position:relative;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#050a10;box-shadow:var(--shadow)}
-@media (prefers-color-scheme: light){.map-box{background:#dce8f2}}
 .map-stage{position:relative;width:100%;padding-top:139.7083%;overflow:hidden;cursor:grab;touch-action:pan-y;background:#0a2b30}
 /* 139.7083% = map-leonida.jpg 3353 / 2400 — 어떤 브라우저에서도 같은 비율 유지 */
 .map-stage.zoomed{touch-action:none}
@@ -261,9 +243,9 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
   position:relative;
 }
 .pin .pin-body span{transform:rotate(45deg);font-size:12px;line-height:1}
-.pin.c-vehicle .pin-body{background:linear-gradient(150deg,#ff2f7d,#ff6a4d)}
-.pin.c-story .pin-body{background:linear-gradient(150deg,#18c8b4,#2ff0dc)}
-.pin.c-tip .pin-body{background:linear-gradient(150deg,#ffb02e,#ffd98a)}
+.pin.c-vehicle .pin-body{background:linear-gradient(150deg,#ff2f7d,#fb923c)}
+.pin.c-story .pin-body{background:linear-gradient(150deg,#18c8b4,#38e1c4)}
+.pin.c-tip .pin-body{background:linear-gradient(150deg,#ffc46b,#ffe0a8)}
 .pin::after{
   content:"";position:absolute;left:50%;bottom:-4px;width:10px;height:4px;border-radius:50%;
   background:rgba(0,0,0,.45);transform:translateX(-50%);
@@ -290,7 +272,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 #pinCanvas{position:absolute;inset:0;pointer-events:none;z-index:2}
 
 /* 데이터 필터 패널 */
-.mf-block{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:10px 10px 8px;margin-bottom:10px}
+.mf-block{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);padding:10px 10px 8px;margin-bottom:10px}
 .mf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;row-gap:2px;flex-wrap:wrap;margin-bottom:6px}
 .mf-head b{font-size:12.5px;letter-spacing:-.01em}
 .mf-head .mf-src{font-size:10px;font-weight:700;color:var(--ink-mute);letter-spacing:.02em}
@@ -354,16 +336,16 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 }
 .map-legend .lg{display:inline-flex;align-items:center;gap:5px}
 .map-legend i{width:9px;height:9px;border-radius:50%;display:block}
-.map-legend i.v{background:linear-gradient(150deg,#ff2f7d,#ff6a4d)}
-.map-legend i.s{background:linear-gradient(150deg,#18c8b4,#2ff0dc)}
-.map-legend i.t{background:linear-gradient(150deg,#ffb02e,#ffd98a)}
+.map-legend i.v{background:linear-gradient(150deg,#ff2f7d,#fb923c)}
+.map-legend i.s{background:linear-gradient(150deg,#18c8b4,#38e1c4)}
+.map-legend i.t{background:linear-gradient(150deg,#ffc46b,#ffe0a8)}
 .map-legend .lgp{margin-left:auto;color:var(--ink-mute)}
 
 /* 지도 필터 */
 .map-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .map-filters .chip{border-style:solid}
 .map-filters .chip.cv[aria-pressed="true"]{border-color:#ff2f7d;background:rgba(255,47,125,.16)}
-.map-filters .chip.cs[aria-pressed="true"]{border-color:#2ff0dc;background:rgba(47,240,220,.16)}
+.map-filters .chip.cs[aria-pressed="true"]{border-color:var(--cyan);background:var(--cyan-soft)}
 .map-filters .chip.ct[aria-pressed="true"]{border-color:#ffc46b;background:rgba(255,196,107,.16)}
 
 /* 핀 상세 패널 */
@@ -373,9 +355,9 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 }
 .map-detail .md-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .md-kind{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px}
-.md-kind.vehicle{color:#fff;background:linear-gradient(120deg,#ff2f7d,#ff6a4d)}
-.md-kind.story{color:#04211d;background:linear-gradient(120deg,#18c8b4,#2ff0dc)}
-.md-kind.tip{color:#291a00;background:linear-gradient(120deg,#ffb02e,#ffd98a)}
+.md-kind.vehicle{color:#fff;background:linear-gradient(120deg,#ff2f7d,#fb923c)}
+.md-kind.story{color:#04211d;background:linear-gradient(120deg,#18c8b4,#38e1c4)}
+.md-kind.tip{color:#291a00;background:linear-gradient(120deg,#ffc46b,#ffe0a8)}
 .map-detail h3{font-size:16px;line-height:1.35;margin:0;letter-spacing:-.02em}
 .map-detail .md-region{font-size:11.5px;font-weight:700;color:var(--cyan);display:inline-flex;align-items:center;gap:4px}
 .map-detail .md-region svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
@@ -423,7 +405,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .md-btn.go-link{background:var(--cyan-soft);border-color:transparent;color:var(--cyan)}
 .md-btn.go-link:hover{background:var(--cyan);color:#04211d}
 .md-btn.mark{background:var(--line-soft);color:var(--ink-dim)}
-.md-btn.mark[aria-pressed="true"]{background:linear-gradient(120deg,#18c8b4,#2ff0dc);color:#04211d;border-color:transparent}
+.md-btn.mark[aria-pressed="true"]{background:linear-gradient(120deg,#18c8b4,#38e1c4);color:#04211d;border-color:transparent}
 .md-empty{font-size:12.5px;color:var(--ink-mute);text-align:center;padding:26px 8px}
 
 /* ============================== 스토리 리스트 */
@@ -448,12 +430,9 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .row-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
 .badge{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--ink-dim);background:var(--line-soft)}
 .badge.ch1{color:#ffd7e6;background:rgba(255,47,125,.18);border-color:rgba(255,47,125,.35)}
-.badge.ch2{color:#d5fff9;background:rgba(47,240,220,.16);border-color:rgba(47,240,220,.32)}
+.badge.ch2{color:#d5fff9;background:rgba(56,225,196,.16);border-color:rgba(56,225,196,.32)}
 .badge.ch3{color:#e4d9ff;background:rgba(154,107,255,.18);border-color:rgba(154,107,255,.36)}
 .badge.ch4{color:#ffe6bf;background:rgba(255,196,107,.16);border-color:rgba(255,196,107,.34)}
-@media (prefers-color-scheme: light){
-  .badge.ch1{color:#a50f45}.badge.ch2{color:#08706a}.badge.ch3{color:#4c23ad}.badge.ch4{color:#8a5200}
-}
 .ep{font-size:11px;font-weight:800;color:var(--ink-mute);font-variant-numeric:tabular-nums}
 .row-title{font-size:15px;font-weight:700;line-height:1.38;margin:0 0 3px;letter-spacing:-.015em}
 .row-sum{font-size:12.5px;color:var(--ink-dim);line-height:1.55;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -487,8 +466,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .card .diff{margin-left:auto;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink-dim)}
 .card .diff.d-중{border-color:rgba(255,196,107,.4);color:var(--amber)}
 .card .diff.d-상{border-color:rgba(255,47,125,.45);color:var(--pink)}
-.card .diff.d-하{border-color:rgba(47,240,220,.35);color:var(--cyan)}
-@media (prefers-color-scheme: light){.card .diff.d-중{color:#8a5200}.card .diff.d-하{color:#08706a}}
+.card .diff.d-하{border-color:rgba(56,225,196,.40);color:var(--cyan)}
 .card h3{font-size:15px;font-weight:800;margin:0;line-height:1.35;letter-spacing:-.02em}
 .card .region{font-size:11px;font-weight:700;color:var(--cyan);display:inline-flex;align-items:center;gap:4px}
 .card .region svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
@@ -510,14 +488,8 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .about p:last-child{margin:0}
 .about a{color:var(--cyan);font-weight:700}
 
-/* 광고 자리 */
-.ad-slot{
-  margin:18px 0 0;min-height:96px;border:1px dashed var(--line);border-radius:var(--r-md);
-  display:grid;place-items:center;text-align:center;font-size:11px;letter-spacing:.08em;
-  color:var(--ink-mute);text-transform:uppercase;
-  background:repeating-linear-gradient(45deg, transparent, transparent 9px, var(--line-soft) 9px, var(--line-soft) 18px);
-}
-.ad-slot span{padding:4px 10px;background:var(--bg-2);border-radius:6px}
+/* 광고 자리 — 애드센스 승인 전이라 화면에는 아무것도 두지 않습니다.
+   승인 후 본문 공략 흐름에 맞춰 실제 광고 단위를 넣습니다. */
 
 footer{
   margin:34px 0 0;padding:20px 0 calc(28px + env(safe-area-inset-bottom));
@@ -575,8 +547,9 @@ footer .footnav a{font-size:11.5px}
   애드센스 배치 가이드 (주석)
   1) 이 페이지 <head> 안에 애드센스 로더 스크립트를 붙입니다.
      주소는 pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX
-  2) 광고 자리(아래 "광고 자리 A/C")의 주석을 풀고 data-ad-client / data-ad-slot 을 실제 값으로 바꿉니다.
-  3) 권장 위치: (A) 히어로 아래, (C) 페이지 맨 아래. 옛 B 자리는 스토리 목록 뒤입니다.
+  2) 광고 슬롯은 승인 전이라 화면에서 제거한 상태입니다(2026-12-08). 승인 후
+     히어로 아래·페이지 맨 아래에 실제 광고 단위로 다시 넣습니다.
+  3) 권장 위치: 히어로 아래, 페이지 맨 아래. 스토리 목록 뒤 B 자리는 선택입니다.
      지도 바로 위·아래에는 넣지 않습니다. 핀을 누르려다 오클릭이 나고 정책상 위험합니다.
   4) 본인·서버 브라우저에서 광고를 클릭하지 않습니다(무효 클릭 정지 위험).
 ============================================================ -->
@@ -652,8 +625,8 @@ footer .footnav a{font-size:11.5px}
               <stop offset="100%" stop-color="#ffb15c" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="grid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2ff0dc" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#2ff0dc" stop-opacity=".55"/>
+              <stop offset="0%" stop-color="#38e1c4" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#38e1c4" stop-opacity=".55"/>
             </linearGradient>
           </defs>
           <rect width="1200" height="360" fill="url(#sky)"/>
@@ -699,8 +672,6 @@ footer .footnav a{font-size:11.5px}
         <p class="hero-sub">챕터1~3 스토리 13편, 히든 차량 4종, 수집품·활동 8,555핀을 지도에. 진행률은 이 기기에 저장됩니다.</p>
       </div>
     </div>
-
-    <div class="ad-slot"><span>광고 자리 A</span></div>
 
     <!-- 웹 전용 원본 공략 6편 바로가기 -->
     <section class="guides-strip" aria-labelledby="gsTitle">
@@ -841,8 +812,6 @@ footer .footnav a{font-size:11.5px}
       <div class="cards" id="tipCards"></div>
       <div class="empty hide" id="tipEmpty"><b>해당하는 팁이 없어요</b>검색어를 지워 보세요.</div>
     </section>
-
-    <div class="ad-slot"><span>광고 자리 C</span></div>
 
     <div class="about">
       <h2>이 페이지에 대해</h2>
