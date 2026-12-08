@@ -35,6 +35,13 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 - **출처 표기**: 이제 지도 바탕도 Open GTA 6 Map 데이터이므로 범례·푸터에 `지도 바탕·핀 © Open GTA 6 Map (CC BY 4.0) · 원작 © Rockstar Games`로 적었습니다. **CC BY 4.0 표기는 지우지 마세요.**
 - **롤백**: `index.html`의 `id="mapImg"` `src`를 `map-leonida-ingame.jpg`, `width/height`를 `3000/4182`로 되돌리면 2026-12-08 촬영본 지도로 복귀.
 
+## 2026-12-09 웹 공략 가이드 9편 — 기본 접힌 아코디언
+
+- **이유**: 허브 상단의 ‘웹 공략 가이드 9편’ 목록이 항상 펼쳐져 있어 모바일에서 지도까지 스크롤이 길었습니다.
+- **방식**: 제목 줄(`h2 > button#gsToggle` + 우측 `전체 보기 →`)만 남기고 목록은 `.gs-body` 안에 접어 둡니다. `grid-template-rows: 0fr → 1fr` 전환(.3초)으로 펼치고, `aria-expanded`·`aria-controls`·`inert`로 접근성 상태를 맞췄습니다. 접힌 높이는 14px 패딩 포함 약 62px.
+- **유지**: 다크+바이스시티 네온 토큰(`--pink`/`--cyan`/`--card`)과 데스크톱 2열 그리드는 그대로이고, 상·하단 내비게이션의 `웹 공략 가이드` 링크(`/gta6/guides/`)도 변경 없습니다. `/gta6/#guides`로 들어오면 펼친 채로 열립니다. `<noscript>`에서는 목록을 펼쳐서 보여 줍니다.
+- **되돌리기**: `gta6/index.html`의 `.guides-strip` CSS 블록과 `gsToggle` JS 20줄을 지우고 목록을 `section` 바로 아래로 옮기면 이전 모습으로 복귀.
+
 ## 2026-12-08 지도 교체 — 인게임 지도 합성
 
 - **원본**: 사용자가 직접 촬영한 인게임 지도 영상 두 편
