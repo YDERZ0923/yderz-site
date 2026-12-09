@@ -962,14 +962,10 @@ function openDataPin(i, opts){
   저장 — 체크 항목별로 키 하나 (덮어쓰기 사고 방지)
 ============================================================ */
 var STORE_PREFIX = "gta6.v1.";
-/* 진행 상태는 이 페이지에 실제로 보이는 것만 센다 — 카드(차량·팁)와 지도 핀.
-   스토리 글은 공략 가이드로 넘어갔으므로, 지도에 핀이 걸린 글만 남긴다. */
-var PIN_POSTS = {};
-PINS.forEach(function(p){ PIN_POSTS[p.post] = true; });
-var CHECK_IDS = POSTS.filter(function(p){
-  return p.check && (p.tab !== "story" || PIN_POSTS[p.id]);
-}).map(function(p){return p.id;});
-var state = {region:"all", type:"all", q:"", hideFound:false,
+/* 진행 상태는 이 페이지에 실제로 보이는 체크 항목 — 메인 미션·차량·팁 카드.
+   스토리 글은 지도 아래 '메인 미션' 접힘 목록으로 다시 들어왔으므로 함께 센다. */
+var CHECK_IDS = POSTS.filter(function(p){ return p.check; }).map(function(p){return p.id;});
+var state = {ch:"all", region:"all", type:"all", q:"", hideFound:false,
              pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true, bulletproof:true}, solo:null, selectedPin:null};
 var view = {scale:1, x:0, y:0};
 
@@ -1031,6 +1027,15 @@ function chipHtml(label, value, active, n, attr){
   return '<button class="chip" type="button" ' + attr + '="' + esc(value) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
          esc(label) + (n !== null ? ' <span class="n">' + n + '</span>' : '') + '</button>';
 }
+function renderChapterChips(){
+  var m = {};
+  POSTS.forEach(function(p){ if(p.tab === "story" && !isSubMission(p)) m[p.ch] = (m[p.ch] || 0) + 1; });
+  var total = POSTS.filter(function(p){ return p.tab === "story" && !isSubMission(p); }).length;
+  var html = chipHtml("전체", "all", state.ch === "all", total, "data-ch");
+  ["1","2","3","4"].forEach(function(c){ html += chipHtml("챕터" + c, c, state.ch === c, m[c] || 0, "data-ch"); });
+  var el = document.getElementById("chChips");
+  if(el) el.innerHTML = html;
+}
 function renderRegionChips(){
   var m = countBy("region");
   var all = POSTS.filter(function(p){return p.tab === "vehicle";});
@@ -1055,6 +1060,55 @@ function renderTypeChips(){
 /* ============================================================
   스토리 / 카드 렌더
 ============================================================ */
+
+/* 선택 임무·히든 미션은 '히든 미션' 접힘으로 따로 모읍니다 */
+function isSubMission(p){ return p.tab === "story" && /^s-/.test(p.id); }
+function isHiddenTip(p){ return p.tab === "tip" && p.kind === "히든미션"; }
+/* 무기·장비 글은 '무기' 접힘으로 */
+function isWeaponPost(p){ return p.tab === "tip" && (p.kind === "무기" || p.kind === "장비"); }
+
+function storyRowHtml(p){
+  var done = !!DONE[p.id];
+  var ep = p.epLabel || ((typeof p.ep === "number") ? "EP " + p.ep : p.ep);
+  return '<article class="row' + (done ? " done" : "") + '" data-card="' + p.id + '">' +
+    '<button class="check" type="button" aria-pressed="' + (done ? "true" : "false") + '" data-check="' + p.id + '" aria-label="' + esc(p.title) + ' 완료 표시">' + checkSvg() + '</button>' +
+    '<div class="row-main">' +
+      '<div class="row-top"><span class="badge ch' + p.ch + '">챕터 ' + p.ch + '</span><span class="ep">' + esc(ep) + '</span></div>' +
+      '<h3 class="row-title">' + esc(p.title) + '</h3>' +
+      '<p class="row-sum">' + esc(p.sum) + '</p>' +
+      '<div class="row-foot">' +
+        '<div class="tags">' + p.tags.map(function(t){return '<span class="tag">' + esc(t) + '</span>';}).join("") + '</div>' +
+        '<a class="go" href="' + p.url + '" target="_blank" rel="noopener">상세 공략 ' + arrowSvg() + '</a>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderStory(){
+  var list = POSTS.filter(function(p){
+    if(p.tab !== "story") return false;
+    if(isSubMission(p)) return false;
+    if(state.ch !== "all" && p.ch !== state.ch) return false;
+    return matches(p);
+  });
+  var box = document.getElementById("storyList");
+  if(!box) return list.length;
+  box.innerHTML = list.map(storyRowHtml).join("");
+  document.getElementById("storyEmpty").classList.toggle("hide", list.length > 0);
+  return list.length;
+}
+
+/* 히든 미션 — 선택 임무·부가 미션 행 + 히든미션 글 카드 */
+function renderSub(){
+  var subs = POSTS.filter(function(p){ return isSubMission(p) && matches(p); });
+  var hs = POSTS.filter(function(p){ return isHiddenTip(p) && matches(p); });
+  var box = document.getElementById("subList");
+  if(!box) return subs.length + hs.length;
+  box.innerHTML = subs.map(storyRowHtml).join("");
+  document.getElementById("hiddenTipCards").innerHTML = hs.map(tipCardHtml).join("");
+  document.getElementById("subEmpty").classList.toggle("hide", (subs.length + hs.length) > 0);
+  return subs.length + hs.length;
+}
 
 /* 블로그 글이면 '블로그', 자체 웹 가이드면 '웹'으로 표기 */
 function linkWord(p){
@@ -1115,10 +1169,17 @@ function tipCardHtml(p){
   '</article>';
 }
 function renderTips(){
-  var list = POSTS.filter(function(p){ return p.tab === "tip" && matches(p); });
-  document.getElementById("tipCards").innerHTML = list.map(tipCardHtml).join("");
-  document.getElementById("tipEmpty").classList.toggle("hide", list.length > 0);
-  return list.length;
+  var all = POSTS.filter(function(p){ return p.tab === "tip" && matches(p); });
+  var weapons = all.filter(isWeaponPost);
+  var tips = all.filter(function(p){ return !isWeaponPost(p) && !isHiddenTip(p); });
+  var wbox = document.getElementById("weaponCards");
+  if(wbox){
+    wbox.innerHTML = weapons.map(tipCardHtml).join("");
+    document.getElementById("weaponEmpty").classList.toggle("hide", weapons.length > 0);
+  }
+  document.getElementById("tipCards").innerHTML = tips.map(tipCardHtml).join("");
+  document.getElementById("tipEmpty").classList.toggle("hide", tips.length > 0);
+  return tips.length;
 }
 
 /* ============================================================
@@ -1134,13 +1195,24 @@ function renderDash(){
 }
 function renderCounts(){
   var story = POSTS.filter(function(p){return p.tab === "story";}).length;
+  var mainN = POSTS.filter(function(p){return p.tab === "story" && !isSubMission(p);}).length;
+  var subN = POSTS.filter(function(p){return isSubMission(p) || isHiddenTip(p);}).length;
   var veh = POSTS.filter(function(p){return p.tab === "vehicle";}).length;
-  var tip = POSTS.filter(function(p){return p.tab === "tip";}).length;
+  var tipAll = POSTS.filter(function(p){return p.tab === "tip";});
+  var weaponN = tipAll.filter(isWeaponPost).length;
+  var tipN = tipAll.filter(function(p){ return !isWeaponPost(p) && !isHiddenTip(p); }).length;
+  var tip = tipN;
   var map = {all: POSTS.length, story: story, vehicle: veh, tip: tip, map: PINS.length};
   Object.keys(map).forEach(function(k){
     var el = document.querySelector('[data-cnt="' + k + '"]');
     if(el) el.textContent = map[k];
   });
+  var storyEl = document.getElementById("storyCount");
+  if(storyEl) storyEl.textContent = mainN + "편";
+  var subEl = document.getElementById("subCount");
+  if(subEl) subEl.textContent = subN + "개";
+  var wEl = document.getElementById("weaponCount");
+  if(wEl) wEl.textContent = weaponN + "편";
   document.getElementById("hiddenCount").textContent = veh + "개";
   document.getElementById("tipCount").textContent = tip + "편";
   document.getElementById("mapCount").textContent = mdNum(PINS.length + MD_PINS.length) + "핀";
@@ -1893,6 +1965,10 @@ document.addEventListener("click", function(e){
 });
 
 /* 칩 */
+document.getElementById("chChips").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-ch]"); if(!btn) return;
+  state.ch = btn.getAttribute("data-ch"); renderChapterChips(); renderStory();
+});
 document.getElementById("regionChips").addEventListener("click", function(e){
   var btn = e.target.closest("[data-region]"); if(!btn) return;
   state.region = btn.getAttribute("data-region"); renderRegionChips(); renderHidden();
@@ -1907,6 +1983,25 @@ document.getElementById("hideFound").addEventListener("click", function(){
   renderHidden();
 });
 
+/* 무기 픽업 지도 레이어 — 무기 접힘에서 바로 켜고 지도로 */
+function weaponCatIndex(){
+  var idx = -1;
+  MD_CATS.forEach(function(c, i){ if(c.k === "weapon") idx = i; });
+  return idx;
+}
+document.getElementById("weaponLayer").addEventListener("click", function(){
+  var ci = weaponCatIndex();
+  if(ci < 0) return;
+  md.on[ci] = !md.on[ci];
+  this.setAttribute("aria-pressed", md.on[ci] ? "true" : "false");
+  this.textContent = md.on[ci] ? "✕ 무기 픽업 표시 끄기" : (this.getAttribute("data-base") || "🗺️ 지도에 무기 픽업 표시");
+  syncCatChips(); drawData();
+  if(md.on[ci]){
+    var sec = document.getElementById("map");
+    if(sec) window.scrollTo({top: sec.getBoundingClientRect().top + window.pageYOffset - 70, behavior: "smooth"});
+  }
+});
+
 /* 검색 */
 var qEl = document.getElementById("q");
 var qBox = document.getElementById("searchBox");
@@ -1914,14 +2009,43 @@ qEl.addEventListener("input", function(){
   state.q = qEl.value.trim();
   qBox.classList.toggle("has-value", state.q.length > 0);
   if(state.solo){ state.solo = null; syncFilterChips(); }
-  renderHidden(); renderTips(); renderPins();
+  renderStory(); renderSub(); renderHidden(); renderTips(); renderPins();
   renderMdResults(); updateMdCount(); drawData();
+  autoOpenSections(state.q.length > 0);
 });
 document.getElementById("qClear").addEventListener("click", function(){
   qEl.value = ""; state.q = ""; qBox.classList.remove("has-value");
-  renderHidden(); renderTips(); renderPins();
+  renderStory(); renderSub(); renderHidden(); renderTips(); renderPins();
   renderMdResults(); updateMdCount(); drawData(); qEl.focus();
+  autoOpenSections(false);
 });
+
+/* ============================================================
+  지도 아래 드롭다운 (메인 미션 · 히든 차량 · 무기/팁) — 기본 접힘
+  검색어가 있거나 #story·#hidden·#tips 로 들어오면 자동으로 펼친다.
+============================================================ */
+var AUTO_SECS = ["storyAcc", "subAcc", "hiddenAcc", "weaponAcc", "tipsAcc"];
+function autoOpenSections(on){
+  AUTO_SECS.forEach(function(id){
+    var d = document.getElementById(id);
+    if(!d) return;
+    if(on){
+      if(!d.open){ d.open = true; d.setAttribute("data-auto-open", "1"); }
+    } else if(d.getAttribute("data-auto-open")){
+      d.open = false; d.removeAttribute("data-auto-open");
+    }
+  });
+}
+(function hashOpen(){
+  var h = location.hash.replace("#", "");
+  var map = {story:"storyAcc", sub:"subAcc", hidden:"hiddenAcc", weapon:"weaponAcc", tips:"tipsAcc",
+             "main-mission":"storyAcc", "hidden-mission":"subAcc"};
+  var id = map[h];
+  if(!id) return;
+  var d = document.getElementById(id);
+  if(!d) return;
+  d.open = true; d.removeAttribute("data-auto-open");
+})();
 
 /* 초기화 — 두 번 눌러 확인 */
 var resetBtn = document.getElementById("resetBtn");
@@ -1946,6 +2070,7 @@ resetBtn.addEventListener("click", function(){
 });
 
 /* 시작 */
+renderChapterChips();
 renderRegionChips();
 renderTypeChips();
 renderGroupChips();
@@ -1953,6 +2078,15 @@ renderCatChips();
 renderQuickChips();
 updateMdCount();
 renderCounts();
+var wCat = MD_CATS.filter(function(c){ return c.k === "weapon"; })[0];
+var wBtn = document.getElementById("weaponLayer");
+if(wCat && wBtn){
+  var wLbl = "🗺️ 지도에 " + wCat.n + " " + mdNum(wCat.t) + "곳 표시";
+  wBtn.setAttribute("data-base", wLbl);
+  wBtn.textContent = wLbl;
+}
+renderStory();
+renderSub();
 renderHidden();
 renderTips();
 renderDash();

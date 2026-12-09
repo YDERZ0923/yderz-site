@@ -201,6 +201,25 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .sec-desc{font-size:12.5px;color:var(--ink-mute);margin:2px 0 14px}
 .sec-desc b{color:var(--ink-dim)}
 
+/* 섹션 접기 — 지도 아래 목록(메인 미션·히든 미션·차량·무기·팁)은 기본 접힘 */
+.sacc{border:1px solid var(--line-soft);background:var(--card);border-radius:var(--r-md);overflow:hidden;transition:border-color .16s}
+.sacc>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 16px;min-height:52px}
+.sacc>summary::-webkit-details-marker{display:none}
+.sacc>summary:hover{background:var(--card-hi)}
+.sacc>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.sacc>summary .sec-title{margin:0;font-size:18px}
+.sacc>summary .tog{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--ink-mute)}
+.sacc>summary .tog::before{content:"펼치기"}
+.sacc[open]>summary .tog::before{content:"접기"}
+.sacc>summary::after{content:"▾";margin-left:9px;font-size:11px;color:var(--ink-dim);transition:transform .2s}
+.sacc[open]{border-color:var(--line)}
+.sacc[open]>summary{border-bottom:1px solid var(--line-soft)}
+.sacc[open]>summary::after{transform:rotate(180deg);color:var(--cyan)}
+.sacc-body{padding:14px 16px 18px}
+.sacc-body .subh{margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
+.sacc-body .subh:not(:first-child){margin-top:16px}
+.sacc-body .empty{margin-top:10px}
+
 /* 칩 (MapGenie 스타일 필터) */
 .chips-row{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .chips-row .chips-label{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);padding-top:2px}
@@ -783,45 +802,114 @@ footer .footnav a{font-size:11.5px}
       </div>
     </section>
 
-    <!-- ============================ 히든 차량 -->
-    <section class="block" id="hidden">
-      <div class="sec-head">
-        <h2 class="sec-title">히든 차량 · 장비 <span class="badge" id="hiddenCount">7</span></h2>
-      </div>
-      <p class="sec-desc">위치·보상·주의사항만 짧게. <b>지역</b>과 <b>종류</b>로 걸러 보세요.</p>
+    <!-- ============================ 메인 미션 (기본 접힘) -->
+    <section class="block" id="story">
+      <details class="sacc" id="storyAcc">
+        <summary>
+          <h2 class="sec-title">🎯 메인 미션 <span class="badge" id="storyCount">91편</span></h2>
+          <span class="tog" aria-hidden="true"></span>
+        </summary>
+        <div class="sacc-body">
+          <p class="sec-desc">챕터 1~4 메인 미션 순서대로. <b>왼쪽 네모를 누르면 완료</b>로 바뀌고 진행률에 반영됩니다.</p>
 
-      <div class="chips-row">
-        <span class="chips-label">지역</span>
-        <div class="chips-inner" id="regionChips"></div>
-      </div>
-      <div class="chips-row">
-        <span class="chips-label">종류</span>
-        <div class="chips-inner" id="typeChips"></div>
-      </div>
-      <div class="chips-row" style="margin-bottom:10px">
-        <span class="chips-label">보기</span>
-        <div class="chips-inner">
-          <button class="chip toggle" type="button" id="hideFound" aria-pressed="false">완료한 항목 숨기기</button>
+          <div class="chips-row" style="margin-bottom:10px">
+            <span class="chips-label">챕터</span>
+            <div class="chips-inner" id="chChips"></div>
+          </div>
+
+          <div class="story" id="storyList"></div>
+          <div class="empty hide" id="storyEmpty"><b>해당하는 공략이 없어요</b>챕터 필터를 바꾸거나 검색어를 지워 보세요.</div>
         </div>
-      </div>
-
-      <div class="cards" id="hiddenCards"></div>
-      <div class="empty hide" id="hiddenEmpty"><b>조건에 맞는 항목이 없어요</b>지역·종류 필터를 풀어 보세요.</div>
+      </details>
     </section>
 
-    <!-- ============================ 무기·팁 -->
+    <!-- ============================ 히든 미션 (기본 접힘) -->
+    <section class="block" id="sub">
+      <details class="sacc" id="subAcc">
+        <summary>
+          <h2 class="sec-title">🕵️ 히든 미션 <span class="badge" id="subCount">7개</span></h2>
+          <span class="tog" aria-hidden="true"></span>
+        </summary>
+        <div class="sacc-body">
+          <p class="sec-desc">챕터 2 <b>선택 임무 5개</b>와 <b>놓치면 다시 못 깨는 히든미션</b>. 분기점은 <a href="/gta6/guides/missables/">⚠️ 놓치면 못 하는 미션</a>에서 한 번에 봅니다.</p>
+
+          <p class="subh">선택 임무 · 부가 미션</p>
+          <div class="story" id="subList"></div>
+
+          <p class="subh">히든미션 글</p>
+          <div class="cards" id="hiddenTipCards"></div>
+
+          <div class="empty hide" id="subEmpty"><b>해당하는 히든 미션이 없어요</b>검색어를 지워 보세요.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================ 히든 차량 (기본 접힘) -->
+    <section class="block" id="hidden">
+      <details class="sacc" id="hiddenAcc">
+        <summary>
+          <h2 class="sec-title">🚗 히든 차량 · 장비 <span class="badge" id="hiddenCount">8개</span></h2>
+          <span class="tog" aria-hidden="true"></span>
+        </summary>
+        <div class="sacc-body">
+          <p class="sec-desc">위치·보상·주의사항만 짧게. <b>지역</b>과 <b>종류</b>로 걸러 보세요.</p>
+
+          <div class="chips-row">
+            <span class="chips-label">지역</span>
+            <div class="chips-inner" id="regionChips"></div>
+          </div>
+          <div class="chips-row">
+            <span class="chips-label">종류</span>
+            <div class="chips-inner" id="typeChips"></div>
+          </div>
+          <div class="chips-row" style="margin-bottom:10px">
+            <span class="chips-label">보기</span>
+            <div class="chips-inner">
+              <button class="chip toggle" type="button" id="hideFound" aria-pressed="false">완료한 항목 숨기기</button>
+            </div>
+          </div>
+
+          <div class="cards" id="hiddenCards"></div>
+          <div class="empty hide" id="hiddenEmpty"><b>조건에 맞는 항목이 없어요</b>지역·종류 필터를 풀어 보세요.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================ 무기 (기본 접힘) -->
+    <section class="block" id="weapon">
+      <details class="sacc" id="weaponAcc">
+        <summary>
+          <h2 class="sec-title">🔫 무기 <span class="badge" id="weaponCount">1편</span></h2>
+          <span class="tog" aria-hidden="true"></span>
+        </summary>
+        <div class="sacc-body">
+          <p class="sec-desc">무기·장비 관련 글. 인게임 <b>무기 픽업 333곳</b>은 지도 레이어로 바로 켜서 봅니다.</p>
+
+          <button class="chip" type="button" id="weaponLayer" aria-pressed="false" style="margin-bottom:12px">🗺️ 지도에 무기 픽업 표시</button>
+          <div class="cards" id="weaponCards"></div>
+          <div class="empty hide" id="weaponEmpty"><b>해당하는 무기 글이 없어요</b>검색어를 지워 보세요.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================ 팁 (기본 접힘) -->
     <section class="block" id="tips">
-      <div class="sec-head">
-        <h2 class="sec-title">무기 · 팁 <span class="badge" id="tipCount">8</span></h2>
-      </div>
-      <p class="sec-desc">놓치면 영구 손실되는 히든미션, 돈벌이, 패치·소식까지.</p>
-      <div class="cards" id="tipCards"></div>
-      <div class="empty hide" id="tipEmpty"><b>해당하는 팁이 없어요</b>검색어를 지워 보세요.</div>
+      <details class="sacc" id="tipsAcc">
+        <summary>
+          <h2 class="sec-title">💡 팁 <span class="badge" id="tipCount">5편</span></h2>
+          <span class="tog" aria-hidden="true"></span>
+        </summary>
+        <div class="sacc-body">
+          <p class="sec-desc">돈벌이, 패치·소식까지 — 플레이에 바로 쓰는 팁.</p>
+          <div class="cards" id="tipCards"></div>
+          <div class="empty hide" id="tipEmpty"><b>해당하는 팁이 없어요</b>검색어를 지워 보세요.</div>
+        </div>
+      </details>
     </section>
 
     <div class="about">
       <h2>이 페이지에 대해</h2>
-      <p>YDERZ(와이더즈)가 직접 플레이하고 해외 공략과 교차 확인해 쓴 GTA 6 한국어판 지도입니다. 위치를 먼저 찾을 때는 이 페이지에서, 미션 순서와 해금 조건·놓치면 소멸 목록은 <a href="/gta6/guides/" style="color:var(--cyan);font-weight:700">공략 가이드</a>에서 봅니다.</p>
+      <p>YDERZ(와이더즈)가 직접 플레이하고 해외 공략과 교차 확인해 쓴 GTA 6 한국어판 지도입니다. 위치를 먼저 찾을 때는 이 페이지 지도에서, 미션 순서는 지도 아래 <b>메인 미션·히든 미션</b> 접힌 목록에서, 해금 조건·놓치면 소멸 목록은 <a href="/gta6/guides/" style="color:var(--cyan);font-weight:700">공략 가이드</a>에서 봅니다.</p>
       <p>지도 배경은 Open GTA 6 Map(CC BY 4.0)의 지형·도로·건물 벡터 데이터를 YDERZ가 직접 촬영한 인게임 레오니다 지도 영상의 좌표계에 맞춰 HUD 없이 다시 그린 지도입니다(원작 지도 © Rockstar Games). 같은 벡터를 브라우저에서 직접 그려 내므로, 확대하면 건물·골목 단위까지 계단 현상 없이 선명하게 볼 수 있습니다(최대 80배). 인게임 화면에 원래 떠 있던 차고·상점·미션 아이콘과 수배 구역 표시, 지역명 글자는 걷어내고 순수 지형·도로만 남겨, YDERZ 핀과 겹쳐 보이지 않게 했습니다. 여기에 YDERZ 검증 핀 150개와 <b>Open GTA 6 Map</b>의 수집품·활동·장소 핀 8,555개를 함께 올렸고, 카테고리 이름은 한국어로 옮겼습니다. 핀은 근사 위치이니 정확한 좌표·동선은 각 글의 지도 이미지를 봐 주세요. 진행률 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
       <p>문의: <a href="/contact/">yderz.com/contact</a> · <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a> · <a href="https://blog.naver.com/yderz" target="_blank" rel="noopener">blog.naver.com/yderz</a></p>
       <p style="font-size:11.5px;color:var(--ink-mute)">GTA 6 및 관련 상표는 Rockstar Games의 자산이며, 이 페이지는 팬 공략 사이트입니다.</p>
