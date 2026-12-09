@@ -1062,7 +1062,7 @@ function renderTypeChips(){
 ============================================================ */
 
 /* 선택 임무·히든 미션은 '히든 미션' 접힘으로 따로 모읍니다 */
-function isSubMission(p){ return p.tab === "story" && /^s-/.test(p.id); }
+function isSubMission(p){ return p.tab === "story" && (/^s-/.test(p.id) || p.ep === "외전"); }
 function isHiddenTip(p){ return p.tab === "tip" && p.kind === "히든미션"; }
 /* 무기·장비 글은 '무기' 접힘으로 */
 function isWeaponPost(p){ return p.tab === "tip" && (p.kind === "무기" || p.kind === "장비"); }
