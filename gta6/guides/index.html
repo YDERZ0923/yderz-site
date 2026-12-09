@@ -85,6 +85,13 @@ p.ch-link b{color:var(--ink-dim)}
 
 .tbl-wrap th{white-space:nowrap}
 .tbl-wrap td{word-break:keep-all;overflow-wrap:anywhere}
+/* 데스크톱 — 미션 이름이 세 줄로 끊기지 않게 최소 폭을 주고, 배지는 이름 앞에 붙여 씁니다 */
+@media (min-width:641px){
+  .tbl-wrap table.mt td:nth-child(2){min-width:158px}
+  .tbl-wrap table.mt td:nth-child(2) .mb{
+    display:inline-block;margin:0 5px 0 0;vertical-align:1.5px;white-space:nowrap;
+  }
+}
 
 /* ── 모바일(640px 이하) — 5열 표를 카드 행으로 ──
    /gta6/guides/story/ 와 같은 방식. 데스크톱은 5열 표 그대로. */
