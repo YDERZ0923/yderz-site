@@ -1598,7 +1598,7 @@ function drawVecScene(tx, ty, s){
     }
   }
   /* 얕은 여울·석호 — 물빛을 살짝 밝힌다 */
-  c.fillStyle = "rgba(44,118,114,.10)";
+  c.fillStyle = "rgba(44,118,114,.06)";
   for(var shi = 0; shi < P.shallow.length; shi++){
     var she = P.shallow[shi];
     if(she[2] < bx0 || she[0] > bx1 || she[3] < by0 || she[1] > by1) continue;
@@ -1629,6 +1629,26 @@ function drawVecScene(tx, ty, s){
   }
   c.stroke();
   vecPolyLayer(c, P.land, VC.land, bx0, by0, bx1, by1, 0.4 / fx / VU);
+
+  /* 해안 모래 테두리 — 1배 지도와 같은 결. 육지 안쪽에만 칠한다 */
+  c.save();
+  c.beginPath();
+  for(var li = 0; li < P.land.length; li++){
+    var le = P.land[li];
+    if(le[2] < bx0 || le[0] > bx1 || le[3] < by0 || le[1] > by1) continue;
+    for(var lr = 4; lr < le.length; lr++){
+      var lg = le[lr];
+      c.moveTo(lg[0] * VU, lg[1] * VU);
+      for(var lk = 2; lk < lg.length; lk += 2) c.lineTo(lg[lk] * VU, lg[lk + 1] * VU);
+      c.closePath();
+    }
+  }
+  c.clip("evenodd");
+  c.strokeStyle = "rgba(228,209,168,.55)";
+  c.lineWidth = 2.6 / fx;
+  c.lineJoin = "round";
+  c.stroke();
+  c.restore();
 
   vecPolyLayer(c, P.sand, VC.sand, bx0, by0, bx1, by1, 0.35 / fx / VU);
   vecPolyLayer(c, P.park, VC.park, bx0, by0, bx1, by1, 0.35 / fx / VU);
