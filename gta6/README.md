@@ -1,6 +1,18 @@
-# GTA 6 공략 허브 — 배포 안내
+# GTA 6 공략 지도 — 배포 안내
 
 YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 한 장 + 지도 이미지 2장이면 그대로 배포됩니다.
+
+## 2026-12-09 두 축으로 정리 — 공략 지도 + 공략 가이드
+
+- **왜**: 사용자가 “난잡하다 지금”이라며 `/gta6/`에 미션 목록까지 겹쳐 있는 것을 지적하고, **“둘로만 쪼개자”**고 확정.
+- **역할 분리**:
+  - `/gta6/` = **공략 지도** — 인터랙티브 지도(핀·필터 칩) + 히든 차량·무기 팁 카드 + 핵심 바로가기 4개(공략 가이드 90편 · 놓치면 못 하는 미션 · 위치·차량 9편 · 랜디 17대).
+  - `/gta6/guides/` = **공략 가이드** — 챕터 1~4 메인 미션 90편 + 선택 임무 5편 + 위치·차량 9편을 한 페이지에서 아코디언으로.
+- **허브에서 걷어낸 것**: 스토리 90편 카드 그리드(#story), 공략 가이드 100편 중첩 아코디언(.guides-strip), 상단 탭(전체/스토리/차량/팁/지도). `hub.js`에서 `renderStory`·`renderChapterChips`·`renderSections`와 탭 핸들러를 지웠고, 진행률(`발견 N/총`)은 화면에 남은 카드·핀만 센다.
+- **가이드로 옮긴 것**: `/gta6/guides/story/`의 검증본(`⚠️ 놓치면 소멸` 앰버 줄 + `🚧 마감선` + 모바일 640px 이하 카드형 `table.mt`)을 `/gta6/guides/` 챕터 1~4 아코디언에 그대로 옮겼습니다. 표 머리글은 `해금 조건`(챕터 4는 `선행 조건`), `필수` 배지는 소음이 커서 뺐습니다. 챕터 2 선택 임무 5개는 별도 표를 없애고 커피타임 뒤 앰버 줄로만 남기고, `#ch2-side` 앵커는 안내 문단이 받습니다.
+- **남긴 것**: `/gta6/guides/story/` URL은 404 방지를 위해 내용 그대로 두고 상단에 “공략 가이드로 통합했습니다” 배너만 넣었습니다. 개별 미션·차량 URL, `/gta6/guides/missables/` 체크리스트도 그대로.
+- **내비게이션**: 전 페이지 상단 메뉴·브레드크럼·푸터의 `공략 허브` → **`공략 지도`**, `웹 공략 가이드` → **`공략 가이드`**(120개 파일 일괄 치환). 푸터의 `메인 미션 공략`은 `/gta6/guides/#ch1-missions`로 연결.
+- **검증(2026-12-09)**: `https://yderz.com/gta6/`·`/gta6/guides/`·`/gta6/guides/story/` 모두 200, `sitemap.xml` 119개 URL 정상, 내부 링크·앵커 누락 0(전 사이트 자체 검사). 캐처: `documents/yderz-two-pillars-2026-12-09/`.
 
 ## 폴더 구성
 
@@ -61,7 +73,7 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 - **진행률 키**: 새 그룹 핀도 `DONE` 키는 카드와 같은 `h1`·`h6`·`h7`을 쓰므로, 카드에서 누른 발견 체크가 핀에도 그대로 유지됩니다.
 - **되돌리기**: `.chip.cb` 버튼·`#soloPanel`·`renderSolo`/`syncFilterChips`/`state.solo` 관련 줄과 `.pin.g-bulletproof` CSS를 지우고 `p1`·`p10`·`p11`의 `grp:"bulletproof"`를 빼면 이전 상태로 복귀.
 
-## 2026-12-09 웹 공략 가이드 9편 — 기본 접힌 아코디언
+## 2026-12-09 공략 가이드 목록 — 기본 접힌 아코디언 (같은 날 두 축 정리로 허브에서는 제거)
 
 - **이유**: 허브 상단의 ‘웹 공략 가이드 9편’ 목록이 항상 펼쳐져 있어 모바일에서 지도까지 스크롤이 길었습니다.
 - **방식**: 제목 줄(`h2 > button#gsToggle` + 우측 `전체 보기 →`)만 남기고 목록은 `.gs-body` 안에 접어 둡니다. `grid-template-rows: 0fr → 1fr` 전환(.3초)으로 펼치고, `aria-expanded`·`aria-controls`·`inert`로 접근성 상태를 맞췄습니다. 접힌 높이는 14px 패딩 포함 약 62px.
@@ -135,10 +147,10 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 
 | 항목 | 값 |
 | --- | --- |
-| 저장소 | `YDERZ0923/yderz-site` (Public) — 루트는 YDERZ 허브 랜딩, 이 공략 허브는 **`/gta6/`** |
+| 저장소 | `YDERZ0923/yderz-site` (Public) — 루트는 YDERZ 허브 랜딩, 이 공략 지도는 **`/gta6/`** |
 | 배포 | GitHub Pages · Branch `main` / `/` (root) |
 | 도메인 | `yderz.com` (루트) — 레포 루트의 `CNAME` 파일이 커스텀 도메인을 고정 |
-| 공략 허브 주소 | `https://yderz.com/gta6/` (파일은 레포의 **`gta6/`** 폴더) |
+| 공략 지도 주소 | `https://yderz.com/gta6/` (파일은 레포의 **`gta6/`** 폴더) · 공략 가이드는 `https://yderz.com/gta6/guides/` |
 | DNS | Squarespace Domains에 GitHub Pages 사전 설정(A `185.199.108~111.153`, AAAA `2606:50c0:8000~8003::153`, `www` CNAME `yderz0923.github.io`) |
 | 이메일 | 같은 도메인의 Google Workspace `MX`·`SPF`·`DKIM` 은 그대로 유지 |
 
@@ -164,7 +176,7 @@ cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱�
 
 ## SEO
 
-- `<title>`: GTA 6 공략 허브 (시안)
+- `<title>`: GTA 6 공략 지도 — 방탄차·랜디 17대·수집품 8,555핀 인터랙티브 지도
 - `description`: 스토리 13편·히든 차량·지도 핀·진행률 문구 포함
 - `og:title` / `og:description` / `og:url` / `twitter:card` / JSON-LD(`CollectionPage`) 포함
 - 배포 후 네이버 서치어드바이저·구글 서치콘솔에 사이트맵(`/sitemap.xml`)을 제출하면 좋습니다. 필요하면 `sitemap.xml`·`robots.txt`를 이 폴더에 추가하세요.
