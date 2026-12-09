@@ -789,6 +789,51 @@ function updateMdCount(){
 }
 
 /* ============================================================
+  지도 지명 — 화면 좌표에 고정 크기로 그린다(확대해도 글자가 커지지 않음)
+  좌표는 Open GTA 6 Map(CC BY 4.0) places.json의 게임 좌표를
+  퍼센트 공간으로 변환한 값. 배율 7 이상에서는 사라진다.
+============================================================ */
+var MAP_LABELS = [
+  ["바이스 시티", 74.51, 50.24, "city"],
+  ["포트 겔혼", 27.68, 31.61, "city"],
+  ["엠브로시아", 53.68, 31.78, "city"],
+  ["햄릿", 55.01, 70.74, "city"],
+  ["키 렌토", 58.70, 85.97, "city"],
+  ["바이스 비치", 87.45, 49.49, "town"],
+  ["왓슨 베이", 40.23, 72.25, "town"],
+  ["카프리", 23.78, 53.14, "town"],
+  ["웨이닝 샌즈", 74.32, 32.89, "town"],
+  ["글라리아나 키", 81.46, 61.65, "town"],
+  ["그라스리버스", 56.69, 78.27, "region"],
+  ["레오니다 호수", 61.84, 28.94, "water"],
+  ["레오니다 해협", 57.16, 96.41, "water"]
+];
+function drawMapLabels(ctx, W, H, tx, ty, s){
+  if(s > 7.2) return;
+  var fade = s <= 3.2 ? 1 : Math.max(0, (7.2 - s) / 4);
+  var small = W < 520;
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "rgba(6,22,18,.62)";
+  ctx.shadowBlur = small ? 2.5 : 3.5;
+  for(var i = 0; i < MAP_LABELS.length; i++){
+    var L = MAP_LABELS[i], kind = L[3];
+    var x = tx + (L[1] / 100) * W * s, y = ty + (L[2] / 100) * H * s;
+    if(x < -90 || y < -40 || x > W + 90 || y > H + 40) continue;
+    var size = kind === "city" ? (small ? 11.5 : 13) : (kind === "town" ? 11 : 10);
+    var weight = kind === "city" ? "600 " : "500 ";
+    ctx.font = weight + size + "px -apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif";
+    ctx.letterSpacing = (kind === "city") ? "0.02em" : (kind === "water" ? "0.10em" : "0.14em");
+    if(kind === "water") ctx.fillStyle = "rgba(190,232,225," + (0.80 * fade).toFixed(3) + ")";
+    else if(kind === "region") ctx.fillStyle = "rgba(238,236,214," + (0.72 * fade).toFixed(3) + ")";
+    else ctx.fillStyle = "rgba(255,252,243," + (0.88 * fade).toFixed(3) + ")";
+    ctx.fillText(L[0], x, y);
+  }
+  ctx.restore();
+}
+
+/* ============================================================
   지도 캔버스 — 수천 핀을 가볍게 그리기
 ============================================================ */
 var mdCanvas = document.getElementById("pinCanvas");
@@ -809,6 +854,7 @@ function drawDataAt(tx, ty, s){
   var ctx = mdCtx;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  drawMapLabels(ctx, W, H, tx, ty, s);
   /* 방탄차 3대만 보기 중에는 수집품·활동 점도 비켜 둔다 */
   if(state.solo){ md.hits = []; return; }
 
@@ -1437,23 +1483,27 @@ var VEC_MIN = 2.6;                       /* 이 배율 이상에서 벡터 배�
 var vDrawn = {tx: 0, ty: 0, s: 0};
 var vTimer = 0;
 var VC = {
-  sea: "#0e1b2b", shallow: "#1a4b52", land: "#6ea07d", sand: "#cdba96",
-  park: "#709860", urban: "#acbcb2", paved: "#9ca8a0", building: "#929c92",
-  coast: "#5c7e60",
+  /* 2026-12-09 새 1배 지도(map-leonida-low.jpg)와 같은 팔레트 */
+  sea: "#0b1b29",
+  seaBands: ["#2a6c68", "#235f60", "#1c5259", "#16424d", "#102d3a"],
+  land: "#6d9463", sand: "#e4d1a8", park: "#4a764e", urban: "#b8b5aa",
+  paved: "#c7c3b8", bedroom: "#a4a39b", building: "#a4a39b",
+  coast: "#12343c",
   road: {
-    street: {c: "#bcc4bc", w: 0.62, m: 1.10, cap: 10},
-    minor:  {c: "#ccd6ce", w: 0.85, m: 1.35, cap: 13},
-    main:   {c: "#d4e0da", w: 1.35, m: 1.58, cap: 17},
-    highway:{c: "#e6f4f0", w: 2.10, m: 2.17, cap: 22}
+    street: {c: "#e2dfd5", w: 1.00, cap: 7,  case: null},
+    minor:  {c: "#eee9dd", w: 1.45, cap: 11, case: null},
+    main:   {c: "#f8f2e2", w: 1.95, cap: 15, case: "#d9d1bc"},
+    highway:{c: "#ffeab4", w: 2.85, cap: 20, case: "#d9c085"}
   }
 };
 var VU = 0.05;                           /* 저장 단위(1/20px) → 3000px 공간 */
+var VUS = 0.1;                           /* 수심 밴드 저장 단위(1/10px) */
 
 function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js";
+  sc.src = "map-vector.js?v=20261209map";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
@@ -1481,6 +1531,20 @@ function vecPolyLayer(c, list, color, bx0, by0, bx1, by1, minSpan){
       c.closePath();
     }
     c.fill("evenodd");
+  }
+}
+
+function vecSeaLayer(c, list, color, u, bx0, by0, bx1, by1){
+  c.fillStyle = color;
+  for(var i = 0; i < list.length; i++){
+    var e = list[i];
+    if(e[2] < bx0 || e[0] > bx1 || e[3] < by0 || e[1] > by1) continue;
+    var ring = e[4];
+    c.beginPath();
+    c.moveTo(ring[0] * u, ring[1] * u);
+    for(var k = 2; k < ring.length; k += 2) c.lineTo(ring[k] * u, ring[k + 1] * u);
+    c.closePath();
+    c.fill();
   }
 }
 
@@ -1524,7 +1588,29 @@ function drawVecScene(tx, ty, s){
   var bx0 = x0 / VU - 4, bx1 = x1 / VU + 4, by0 = y0 / VU - 4, by1 = y1 / VU + 4;
   var P = VEC.poly, R = VEC.road;
 
-  vecPolyLayer(c, P.shallow, VC.shallow, bx0, by0, bx1, by1, 0.4 / fx / VU);
+  /* 수심 밴드 — 1배 지도와 같은 단계색(먼 바다 → 연안) */
+  if(VEC.sea){
+    var SB = VEC.sea;
+    var sbx0 = x0 / VUS - 8, sbx1 = x1 / VUS + 8, sby0 = y0 / VUS - 8, sby1 = y1 / VUS + 8;
+    for(var si = VC.seaBands.length - 1; si >= 0; si--){
+      var band = SB["s" + (si + 1)];
+      if(band) vecSeaLayer(c, band, VC.seaBands[si], VUS, sbx0, sby0, sbx1, sby1);
+    }
+  }
+  /* 얕은 여울·석호 — 물빛을 살짝 밝힌다 */
+  c.fillStyle = "rgba(44,118,114,.10)";
+  for(var shi = 0; shi < P.shallow.length; shi++){
+    var she = P.shallow[shi];
+    if(she[2] < bx0 || she[0] > bx1 || she[3] < by0 || she[1] > by1) continue;
+    c.beginPath();
+    for(var shr = 4; shr < she.length; shr++){
+      var shg = she[shr];
+      c.moveTo(shg[0] * VU, shg[1] * VU);
+      for(var shk = 2; shk < shg.length; shk += 2) c.lineTo(shg[shk] * VU, shg[shk + 1] * VU);
+      c.closePath();
+    }
+    c.fill("evenodd");
+  }
   /* 해안선 — land 조각마다 생기는 이음매가 보이지 않도록, 외곽 스트로크를
      land 채우기 아래에 깔아 바깥쪽 테두리만 남긴다 */
   c.strokeStyle = VC.coast;
@@ -1573,9 +1659,16 @@ function drawVecScene(tx, ty, s){
   var kinds = ["street", "minor", "main", "highway"];
   for(var q = 0; q < kinds.length; q++){
     var kk = kinds[q], spec = VC.road[kk];
-    var wpx = Math.max(spec.w, spec.m) * fx;
-    if(wpx > spec.cap) wpx = spec.cap;
-    vecRoadLayer(c, R[kk], spec.c, wpx, bx0, by0, bx1, by1, fx);
+    if(!spec.case) continue;
+    var cpx = spec.w * fx + 2.4;
+    if(cpx > spec.cap + 2.4) cpx = spec.cap + 2.4;
+    vecRoadLayer(c, R[kk], spec.case, cpx, bx0, by0, bx1, by1, fx);
+  }
+  for(var q2 = 0; q2 < kinds.length; q2++){
+    var kk2 = kinds[q2], sp2 = VC.road[kk2];
+    var wpx = sp2.w * fx;
+    if(wpx > sp2.cap) wpx = sp2.cap;
+    vecRoadLayer(c, R[kk2], sp2.c, wpx, bx0, by0, bx1, by1, fx);
   }
 
   vDrawn.tx = tx; vDrawn.ty = ty; vDrawn.s = s;
