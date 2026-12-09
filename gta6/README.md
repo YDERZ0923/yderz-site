@@ -38,7 +38,7 @@ YDERZ(와이더즈) GTA 6 공략 모음 정적 페이지입니다. `index.html` 
 | --- | --- |
 | `index.html` | 페이지 전체(HTML·CSS·JS 한 파일). 외부 CDN 없음. 수집품·활동 핀 데이터도 이 안에 내장 |
 | `map-leonida-low.jpg` | 지도 배경(저배율) — 2026-12-09 YDERZ가 Open GTA 6 Map 벡터로 새로 그린 **2400×3346**(q86, 1.44MB). 배율 2.6 미만에서만 쓰고, 그 위는 벡터 레이어가 대신 그립니다 |
-| `map-vector.js` | 지도 벡터 데이터 — Open GTA 6 Map(CC BY 4.0) land·surface·roads + 수심 밴드(sea.s1~s5)를 3000×4182 퍼센트 공간으로 변환한 4.2MB(압축 약 1.5MB). 확대 시 브라우저가 직접 그립니다 |
+| `map-vector.js` | 지도 벡터 데이터 — Open GTA 6 Map(CC BY 4.0) land·surface·roads + 수심 밴드(sea.s1~s5)를 3000×4182 퍼센트 공간으로 변환한 4.6MB(압축 약 1.6MB). 확대 시 브라우저가 직접 그립니다 |
 | `map-leonida-clean.jpg` | 지도 배경 원본 — **HUD 없는 순수 지도**(Open GTA 6 Map 벡터를 촬영본 좌표계에 맞춰 렌더, 3600×5018). 2026-12-09 교체 |
 | `map-leonida-ingame.jpg` | (이전) 직접 촬영 영상 합성 지도 3000×4182 — 게임 POI 아이콘·빨간 수배구역·한글 지명이 찍혀 있어 롤백용으로만 남김 |
 | `map-leonida.jpg` | (이전) Rockstar 공식 포스터 지도 2400×3353 — 롤백용으로만 남겨 둠 |
