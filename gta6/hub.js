@@ -1503,7 +1503,7 @@ function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js?v=20261209map6";
+  sc.src = "map-vector.js?v=20261209map8";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
@@ -1595,6 +1595,20 @@ function drawVecScene(tx, ty, s){
   var bx0 = x0 / VU - 4, bx1 = x1 / VU + 4, by0 = y0 / VU - 4, by1 = y1 / VU + 4;
   var P = VEC.poly, R = VEC.road;
 
+  /* 전체 수면을 연안색으로 한 번 깔아 둔다 — 가는 수로 끝이나 조각 틈이
+     바탕 바다색으로 꺼져 보이지 않게 (밴드가 위에서 다시 칠한다) */
+  if(VEC.water && VEC.water.length){
+    var WF = VEC.water[0];
+    c.fillStyle = VC.seaBands[0];
+    c.beginPath();
+    for(var wr = 4; wr < WF.length; wr++){
+      var wg = WF[wr];
+      c.moveTo(wg[0] * VU, wg[1] * VU);
+      for(var wk = 2; wk < wg.length; wk += 2) c.lineTo(wg[wk] * VU, wg[wk + 1] * VU);
+      c.closePath();
+    }
+    c.fill("evenodd");
+  }
   /* 육지 안쪽 물(호수·운하)을 연안색으로 먼저 깔아, 밴드가 못 덮는 틈이
      바탕 바다색으로 보이지 않게 한다 */
   if(VEC.pond){
@@ -1638,6 +1652,7 @@ function drawVecScene(tx, ty, s){
      land 채우기 아래에 깔아 바깥쪽 테두리만 남긴다 */
   c.strokeStyle = "rgba(16,46,54,.32)";
   c.lineWidth = 2 / fx;                 /* 화면 2px 고정 — 확대해도 해안선이 두꺼워지지 않게 */
+  c.save();
   c.lineJoin = "round";
   c.beginPath();
   for(var i = 0; i < P.land.length; i++){
@@ -1651,6 +1666,10 @@ function drawVecScene(tx, ty, s){
     }
   }
   c.stroke();
+  c.strokeStyle = VC.land;
+  c.lineWidth = 0.45;                   /* 육지 조각 사이 실오라기 틈만 메운다 */
+  c.stroke();
+  c.restore();
   vecPolyLayer(c, P.land, VC.land, bx0, by0, bx1, by1, 0.4 / fx / VU);
 
   /* 해안 모래 테두리 — 1배 지도와 같은 결. 육지 안쪽에만 칠한다 */
