@@ -1666,9 +1666,6 @@ function drawVecScene(tx, ty, s){
     }
   }
   c.stroke();
-  c.strokeStyle = VC.land;
-  c.lineWidth = 0.45;                   /* 육지 조각 사이 실오라기 틈만 메운다 */
-  c.stroke();
   c.restore();
   vecPolyLayer(c, P.land, VC.land, bx0, by0, bx1, by1, 0.4 / fx / VU);
 
