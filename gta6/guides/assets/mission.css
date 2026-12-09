@@ -1,0 +1,14 @@
+/* 챕터3 미션별 페이지 — 이전·다음 미션 이동 */
+.pager{display:grid;gap:9px;margin:16px 0 0;padding:0}
+@media (min-width:620px){.pager{grid-template-columns:1fr 1fr}}
+@media (min-width:620px){.pager.one{grid-template-columns:1fr}}
+.pager a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:13px 15px}
+.pager a:hover{background:var(--card-hi);border-color:rgba(56,225,196,.36)}
+.pager a span{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink-mute);text-transform:uppercase}
+.pager a b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.pager a.next{text-align:right;align-items:flex-end}
+.ch3list{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.ch3list li{margin:0}
+.ch3list a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink-dim);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 10px;white-space:nowrap}
+.ch3list a:hover{color:var(--ink);border-color:rgba(56,225,196,.40);background:var(--card-hi)}
+.ch3list a .n{color:var(--ink-mute);font-size:10.5px;font-variant-numeric:tabular-nums}
