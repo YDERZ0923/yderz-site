@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GTA 6 공략 가이드 — 미션 90편·선택 임무 5편·위치 공략 9편 | YDERZ</title>
-<meta name="description" content="yderz.com의 GTA 6 원본 공략 목록. 프롤로그·챕터 1 22편, 챕터 2 메인 11편과 선택 임무 5편, 챕터 3 30편과 챕터 4 27편을 1미션 1페이지로, 방탄차·군용 험비·85 센티넬·히든미션 같은 위치 공략 9편을 함께 정리했습니다. 챕터별로 접어서 봅니다.">
+<title>GTA 6 공략 가이드 — 미션 90편·선택 임무 5편·놓치면 소멸·위치 9편 | YDERZ</title>
+<meta name="description" content="GTA 6 챕터 1~4 메인 미션 90편을 순서·해금 조건·보상과 함께 한 페이지에. 진행 중간중간 ⚠️ 놓치면 소멸 항목과 마감선(관광 사기 전·체크아웃 전·카르텔 습격 전·석양 전)을 표에 넣었고, 방탄차 3종·군용 험비·85 센티넬·랜디 17대 같은 위치·차량 공략 9편도 함께 정리했습니다. 챕터별로 접어서 봅니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yderz.com/gta6/guides/">
 <meta name="theme-color" content="#07080c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YDERZ (와이더즈)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="GTA 6 공략 가이드 — 미션 90편·선택 임무 5편·위치 9편">
-<meta property="og:description" content="프롤로그·챕터1 22편, 챕터2 메인 11편과 선택 임무 5편, 챕터3 30편·챕터4 27편을 미션별 페이지로. 위치·차량 공략 9편까지 챕터별로 접어서 봅니다.">
+<meta property="og:title" content="GTA 6 공략 가이드 — 미션 90편·놓치면 소멸·위치 9편">
+<meta property="og:description" content="챕터 1~4 메인 미션 90편의 순서·해금 조건·보상에 ⚠️ 놓치면 소멸 항목과 마감선을 진행 순서대로. 위치·차량 공략 9편까지 한곳에.">
 <meta property="og:url" content="https://yderz.com/gta6/guides/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GTA 6 공략 가이드 — 미션 90편·선택 임무 5편·위치 9편">
-<meta name="twitter:description" content="챕터 1~4 메인 미션 90편, 챕터 2 선택 임무 5편, 위치·차량 공략 9편. 챕터별 아코디언 목록.">
+<meta name="twitter:title" content="GTA 6 공략 가이드 — 미션 90편·놓치면 소멸·위치 9편">
+<meta name="twitter:description" content="챕터 1~4 메인 미션 90편, 챕터 2 선택 임무 5편, 위치·차량 공략 9편. 놓치면 소멸 마감선까지 표에 넣었습니다.">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/yderz-icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/yderz-icon-192.png">
@@ -37,15 +37,69 @@
 .gacc .acc-body .tbl-wrap{margin-top:6px}
 .gacc .acc-body .cards{margin-top:6px}
 
-/* ── 모바일(640px 이하) — 챕터 1~4 미션 표를 카드 행으로 ──
-   /gta6/guides/story/ 와 같은 방식. 데스크톱은 위의 5열 표 그대로. */
+/* ── 상단 점프 칩 ── */
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;padding:0;list-style:none}
+.jump li{margin:0}
+.jump a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;color:var(--ink-dim);
+  border:1px solid var(--line);background:var(--card);border-radius:99px;
+  padding:6px 11px;white-space:nowrap;
+}
+.jump a:hover{color:var(--ink);border-color:rgba(56,225,196,.40);background:var(--card-hi)}
+.jump a .n{color:var(--ink-mute);font-size:10.5px;font-variant-numeric:tabular-nums}
+.jump a.miss{color:var(--pink);border-color:rgba(255,47,125,.38);background:rgba(255,47,125,.08)}
+
+/* ── 놓치면 소멸 배지·앰버 행·마감선 (/gta6/guides/story/ 와 같은 규칙) ── */
+.mb{
+  display:block;width:fit-content;max-width:100%;
+  font-size:10px;font-weight:800;letter-spacing:.02em;
+  border-radius:6px;padding:1px 6px;margin:0 0 3px;
+  border:1px solid transparent;vertical-align:middle;
+  white-space:normal;word-break:keep-all;line-height:1.45;
+}
+.mb.miss{color:var(--pink);border-color:rgba(255,47,125,.45);background:rgba(255,47,125,.12)}
+p.legend{margin:14px 0 18px;font-size:12.5px;color:var(--ink-mute);line-height:1.9}
+p.legend .mb{display:inline-block;white-space:nowrap;margin:0 4px 0 0}
+.nw{white-space:nowrap}
+
+tr.opt-row td{background:rgba(255,196,107,.045);border-color:rgba(255,196,107,.16)}
+tr.opt-row td.opt-no{color:var(--amber);font-weight:800;font-size:11.5px;white-space:nowrap;letter-spacing:.02em}
+tr.opt-row td a{color:var(--amber);font-weight:700}
+tr.opt-row td a:hover{color:#ffe0b0}
+tr.opt-row td:last-child{color:var(--ink-mute)}
+
+.deadline-band{
+  margin:16px 0 20px;padding:12px 14px;
+  background:rgba(255,47,125,.09);
+  border:1px solid rgba(255,47,125,.42);border-left:3px solid var(--pink);
+  border-radius:10px;
+}
+.deadline-band .k{display:block;color:#ff8fb5;font-weight:800;font-size:12.5px}
+.deadline-band p{margin:4px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-dim)}
+.deadline-band b{color:var(--ink)}
+
+p.ch-link{margin:-6px 0 22px;font-size:12.5px;color:var(--ink-mute);line-height:1.7}
+p.ch-link a{color:var(--pink);font-weight:700}
+p.ch-link b{color:var(--ink-dim)}
+
+.tbl-wrap th{white-space:nowrap}
+.tbl-wrap td{word-break:keep-all;overflow-wrap:anywhere}
+
+/* ── 모바일(640px 이하) — 5열 표를 카드 행으로 ──
+   /gta6/guides/story/ 와 같은 방식. 데스크톱은 5열 표 그대로. */
 @media (max-width:640px){
-  .tbl-wrap table.mt{display:block;width:100%;min-width:0;border-collapse:separate;border-spacing:0;font-size:13px}
+  .tbl-wrap{overflow-x:visible}
+  .tbl-wrap th,.tbl-wrap td{padding:7px 7px}
+  .tbl-wrap table.mt{
+    display:block;width:100%;min-width:0;
+    border-collapse:separate;border-spacing:0;font-size:13px;
+  }
   .mt thead{display:none}
   .mt tbody{display:block}
   .mt tbody tr{
     display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-    grid-template-areas:"no name play" "key key key" "rew rew rew";
+    grid-template-areas:"no name play" "cond cond cond" "rew rew rew";
     align-items:baseline;column-gap:8px;row-gap:4px;
     margin:0 0 8px;padding:10px 12px 11px;
     background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -61,30 +115,48 @@
   }
   .mt td:nth-child(2){grid-area:name;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
   .mt td:nth-child(2)>a{font-size:14px;font-weight:800;line-height:1.45}
+  .mt td:nth-child(2) .mb{
+    display:inline-block;white-space:nowrap;
+    margin:0 5px 0 0;font-size:9.5px;line-height:1.55;vertical-align:1.5px;
+  }
   .mt td:nth-child(3){
     grid-area:play;text-align:right;white-space:nowrap;
     font-size:11px;color:var(--ink-mute);line-height:1.9;
   }
 
-  /* 2~3행 — 핵심 · 보상 (가로 전체 폭) */
+  /* 2~3행 — 해금 조건 · 보상 (가로 전체 폭) */
   .mt td:nth-child(4),.mt td:nth-child(5){
     font-size:12.5px;line-height:1.55;color:var(--ink-dim);
     word-break:keep-all;overflow-wrap:anywhere;
   }
-  .mt td:nth-child(4){grid-area:key}
+  .mt td:nth-child(4){grid-area:cond}
   .mt td:nth-child(5){grid-area:rew}
   .mt td:nth-child(4)::before,.mt td:nth-child(5)::before{
     display:inline-block;margin:0 6px 0 0;padding:0 5px;
     font-size:9.5px;font-weight:800;line-height:1.65;color:var(--ink-mute);
     border:1px solid var(--line);border-radius:4px;vertical-align:1.5px;
   }
-  .mt td:nth-child(4)::before{content:"핵심"}
+  .mt td:nth-child(4)::before{content:"조건"}
   .mt td:nth-child(5)::before{content:"보상"}
+  .mt.mt-pre td:nth-child(4)::before{content:"선행"}
+
+  /* 놓치면 소멸 행 — 앰버 톤 테두리와 왼쪽 라인을 카드에서도 유지 */
+  .mt tbody tr.opt-row{
+    background:rgba(255,196,107,.05);
+    border-color:rgba(255,196,107,.22);
+    border-left:3px solid rgba(255,196,107,.55);
+  }
+  .mt tr.opt-row td{background:none;border:0}
+  .mt tr.opt-row td:nth-child(1){line-height:1.9}
+
+  /* 플레이 인물이 없는 보충 항목은 빈 대시를 숨긴다 */
+  .mt td.np{display:none}
 }
 @media (max-width:380px){
   .mt tbody tr{padding:9px 10px 10px;column-gap:6px}
   .mt td:nth-child(2)>a{font-size:13.5px}
   .mt td:nth-child(3){font-size:10.5px}
+  .tbl-wrap th,.tbl-wrap td{padding:6px 5px}
 }
 </style>
 </head>
@@ -96,7 +168,7 @@
       <span><b>와이더즈</b><small>GTA 6 공략 · 리뷰</small></span>
     </a>
     <nav class="navlinks" aria-label="사이트 메뉴">
-      <a href="/gta6/">공략 허브</a>
+      <a href="/gta6/">공략 지도</a>
       <a href="/gta6/guides/" aria-current="page">공략 가이드</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
@@ -108,158 +180,212 @@
 
 <div class="crumb">
   <a href="/">홈</a><span class="sep">/</span>
-  <a href="/gta6/">GTA 6 공략 허브</a><span class="sep">/</span>
-  <span>웹 공략 가이드</span>
+  <a href="/gta6/">GTA 6 공략 지도</a><span class="sep">/</span>
+  <span>공략 가이드</span>
 </div>
 
-<span class="kicker">원본 공략 · 미션 90편 + 선택 임무 5편 + 위치 9편</span>
-<h1>GTA 6 <em>공략집</em> —<br>스토리와 위치를 한곳에</h1>
+<span class="kicker">원본 공략 · 메인 90편 + 선택 5편 + 위치 9편</span>
+<h1>GTA 6 <em>공략 가이드</em> —<br>미션 90편과 위치 9편을 한곳에</h1>
 <p class="lead">
   블로그 본문을 그대로 옮기지 않고, 지도 핀과 바로 이어지도록 웹용으로 다시 정리한 공략입니다.
-  스토리는 <b>미션 순서 → 해금 조건 → 단계별 진행</b>, 위치 공략은 <b>위치 → 선행 조건 → 순서 → 성공 확인 → 실패 시 복구</b> 순서로 같은 틀을 씁니다.
-  양이 많아져서 <b>챕터별로 접었다 펼 수 있게</b> 묶었습니다. 목록은 접혀 있어도 검색에는 그대로 잡힙니다.
+  챕터 1~4 메인 미션 90편을 <b>순서 → 해금 조건 → 보상</b>으로 한 표에 담고,
+  그 사이에 <b>⚠️ 놓치면 소멸</b> 항목과 <b>마감선</b>을 진행 순서 그대로 넣었습니다.
+  위치·차량 공략 9편도 이 페이지에서 봅니다. 목록은 접혀 있어도 검색에는 그대로 잡힙니다.
 </p>
 
-<div class="cta-row">
-  <a class="btn primary" href="/gta6/guides/story/">메인 미션 공략 목차 <span class="ar">↗</span></a>
-  <a class="btn" href="/gta6/?pin=bulletproof-car">방탄차 핀부터 보기</a>
-</div>
+<ul class="jump">
+  <li><a href="#ch1-missions"><span class="n">01</span>프롤로그 · 챕터 1 <b>22편</b></a></li>
+  <li><a href="#ch2-missions"><span class="n">02</span>챕터 2 <b>11편</b></a></li>
+  <li><a href="#ch3-missions"><span class="n">03</span>챕터 3 <b>30편</b></a></li>
+  <li><a href="#ch4-missions"><span class="n">04</span>챕터 4 <b>27편</b></a></li>
+  <li><a href="#loc-guides"><span class="n">05</span>위치·차량 <b>9편</b></a></li>
+  <li><a class="miss" href="/gta6/guides/missables/">⚠️ 놓치면 소멸 체크리스트</a></li>
+</ul>
 
-<div class="cards" style="margin:16px 0 22px">
-  <a class="gcard" href="/gta6/guides/missables/">
-    <span class="k">분기점 · 먼저 볼 글</span>
-    <b>놓치면 못 하는 미션 — 챕터 1~5 체크리스트</b>
-    <span class="d">관광 사기·체크아웃·카르텔 습격·석양·보호 구금. 시작 전에 저장하고 챙길 것 36개를 챕터별로 모았습니다.</span>
-    <span class="foot"><i>챕터 1~5</i><i>36항목</i><i>2026-12-09</i></span>
-  </a>
-  <a class="gcard" href="/gta6/guides/story/">
-    <span class="k">목차 · 스토리</span>
-    <b>메인 미션 90편 순서와 해금 조건</b>
-    <span class="d">프롤로그부터 챕터 4까지 미션 순서·해금 조건·보상·분기를 한 표에 정리했습니다.</span>
-    <span class="foot"><i>챕터 1~4</i><i>90편</i><i>2026-12-09</i></span>
-  </a>
-</div>
+<p class="legend">
+  <span class="mb miss">⚠️ 놓치면 소멸</span> 메인 진행은 막지 않지만 마감이 지나면 영구히 사라지는 사이드 의뢰·수집품입니다. 해금되는 위치에 넣었습니다.
+  <b>선택</b>은 자유롭게 하는 사이드, <b>—</b>는 그 미션 안에서만 얻는 물건입니다.
+</p>
 
-<details class="gacc" id="ch1-missions">
+<details class="gacc" id="ch1-missions" open>
   <summary><span class="n">01</span>프롤로그 &amp; 챕터 1 <span class="cnt">22편</span></summary>
   <div class="acc-body">
     <p>프롤로그와 챕터 1 「Just Like Paradise」의 메인 미션 22개입니다. 미션마다 위치 → 선행 조건 → 단계별 순서 → 성공 확인 → 실패 복구 → 이전·다음 미션까지 같은 틀입니다.</p>
-    <p class="fig-note" style="margin:0 0 10px">해금 조건·분기·되돌릴 수 없는 지점은 <a href="/gta6/guides/story/" style="color:var(--cyan);font-weight:700">메인 미션 공략 목차</a>에 한 표로 정리했습니다.</p>
-    <div class="tbl-wrap">
-      <table class="mt">
-        <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>핵심</th><th>보상</th></tr></thead>
-        <tbody>
-      <tr><td>1</td><td><a href="/gta6/guides/prologue/" style="color:var(--cyan);font-weight:700">프롤로그</a></td><td>루시아</td><td>수감실 → 상담실 → 강도 회상 → 체포</td><td>없음</td></tr>
-      <tr><td>2</td><td><a href="/gta6/guides/gone-fishing/" style="color:var(--cyan);font-weight:700">낚으러 가기</a></td><td>제이슨</td><td>패키지 3개 → 무혈 잠입 → 현금 트레일러</td><td>집 해금</td></tr>
-      <tr><td>3</td><td><a href="/gta6/guides/gear-up/" style="color:var(--cyan);font-weight:700">무장 준비</a></td><td>제이슨</td><td>앤드루 → 장총 $350·$450 → 가게 앞 매복</td><td>장총 1정</td></tr>
-      <tr><td>4</td><td><a href="/gta6/guides/just-a-scratch/" style="color:var(--cyan);font-weight:700">가벼운 흠집</a></td><td>제이슨</td><td>조이 → 순정 엔진 복원 → 리스프레이</td><td>조이 견인</td></tr>
-      <tr><td>5</td><td><a href="/gta6/guides/lab-fees/" style="color:var(--cyan);font-weight:700">제조실 비용</a></td><td>제이슨</td><td>점원 설득 → 0420 → 보관함 7700</td><td>$600</td></tr>
-      <tr><td>6</td><td><a href="/gta6/guides/unwanted-attention/" style="color:var(--cyan);font-weight:700">관심은 꺼 줘</a></td><td>제이슨</td><td>압류장 왼쪽 담장 → 피닉스 → 도색</td><td>$150</td></tr>
-      <tr><td>7</td><td><a href="/gta6/guides/pipework/" style="color:var(--cyan);font-weight:700">배관 작업</a></td><td>제이슨</td><td>화장실 뚫어뻥 → R3 연타 → R2 렌치</td><td>마시조 시가</td></tr>
-      <tr><td>8</td><td><a href="/gta6/guides/hey-arnold/" style="color:var(--cyan);font-weight:700">안녕 아놀드!</a></td><td>제이슨</td><td>풀 바 → 차 추격 → 다리 점프 → 선택</td><td>다음 미션</td></tr>
-      <tr><td>9</td><td><a href="/gta6/guides/island-dreams/" style="color:var(--cyan);font-weight:700">아일랜드 드림즈</a></td><td>제이슨</td><td>스쿠버 → 금속 탐지기 → 보물 3개 → 상어</td><td>$400</td></tr>
-      <tr><td>10</td><td><a href="/gta6/guides/feng-shui/" style="color:var(--cyan);font-weight:700">풍수지리</a></td><td>제이슨</td><td>맥주 → 가구 4개 → 게임 두 판</td><td>출소 준비</td></tr>
-      <tr><td>11</td><td><a href="/gta6/guides/coming-home/" style="color:var(--cyan);font-weight:700">귀가</a></td><td>제이슨</td><td>준비 5종 → 교도소 → 맥주 두 병 → 싸움</td><td>관계 3/4</td></tr>
-      <tr><td>12</td><td><a href="/gta6/guides/buck-me/" style="color:var(--cyan);font-weight:700">벅미</a></td><td>루시아</td><td>플리카 → 벅미 → 가족 저축 $100</td><td>계좌</td></tr>
-      <tr><td>13</td><td><a href="/gta6/guides/clean-up-after-donnie/" style="color:var(--cyan);font-weight:700">도니 뒤처리</a></td><td>제이슨</td><td>낚시 부두 → 보트 → 코카인 → 트레일러</td><td>$600</td></tr>
-      <tr><td>14</td><td><a href="/gta6/guides/down-to-earth/" style="color:var(--cyan);font-weight:700">대지를 향해</a></td><td>제이슨·루시아</td><td>보트 세척 → 밥캣 베이 → 투하 3회</td><td>$500</td></tr>
-      <tr><td>15</td><td><a href="/gta6/guides/clear-skies/" style="color:var(--cyan);font-weight:700">맑은 하늘</a></td><td>제이슨</td><td>피트 호위 → 활주로 → 도니 구출</td><td>$1,400</td></tr>
-      <tr><td>16</td><td><a href="/gta6/guides/day-release/" style="color:var(--cyan);font-weight:700">연수 휴가</a></td><td>둘 다</td><td>요트 → 드레스 → 나인원나인</td><td>드레스</td></tr>
-      <tr><td>17</td><td><a href="/gta6/guides/swamped/" style="color:var(--cyan);font-weight:700">수렁</a></td><td>제이슨</td><td>빅 파인 → 헬기 → 에어보트 → 로리</td><td>$1,000</td></tr>
-      <tr><td>18</td><td><a href="/gta6/guides/don-gone/" style="color:var(--cyan);font-weight:700">사라진 도니</a></td><td>제이슨</td><td>소지품 6개 → H&amp;L .38 → 차 파괴</td><td>고유 리볼버</td></tr>
-      <tr><td>19</td><td><a href="/gta6/guides/recalibration/" style="color:var(--cyan);font-weight:700">추스르기</a></td><td>제이슨</td><td>6팩 → 낚시 → 구이 3개</td><td>튜토리얼</td></tr>
-      <tr><td>20</td><td><a href="/gta6/guides/tourist-trap/" style="color:var(--cyan);font-weight:700">관광 사기</a></td><td>제이슨→루시아</td><td>사물함 17번 → 제이슨 부상 → 보트</td><td>분기점</td></tr>
-      <tr><td>21</td><td><a href="/gta6/guides/home-sweet-home/" style="color:var(--cyan);font-weight:700">행복한 우리집</a></td><td>루시아</td><td>침입자 2명 → 토마스 사진 → 앤디 재킷</td><td>재킷</td></tr>
-      <tr><td>22</td><td><a href="/gta6/guides/discharge-time/" style="color:var(--cyan);font-weight:700">퇴원 시간</a></td><td>루시아→제이슨</td><td>203호 → 휠체어 → 구급차 추격</td><td>챕터 1 종료</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="fig-note" style="margin:0 0 10px">번호는 프롤로그 포함 22개 기준이고, <b>가벼운 흠집↔제조실 비용</b>·<b>벅미↔도니 뒤처리</b>·<b>맑은 하늘↔연수 휴가</b>는 두 미션이 함께 열려 순서를 바꿔도 됩니다.</p>
+<div class="tbl-wrap">
+<table class="mt">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>해금 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><a href="/gta6/guides/prologue/" style="color:var(--cyan);font-weight:700">프롤로그</a></td><td>루시아</td><td>새 게임 시작</td><td>없음</td></tr>
+    <tr><td>2</td><td><a href="/gta6/guides/gone-fishing/" style="color:var(--cyan);font-weight:700">낚으러 가기</a></td><td>제이슨</td><td>프롤로그 직후 자동</td><td>제이슨 하우스 해금</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">캠프 트레일러 현금</a></td><td class="np">—</td><td>낚으러 가기 — 빨간·흰 트레일러</td><td>수상 비행기를 타면 다시 못 들어갑니다 · 프로 평판 소폭 상승</td></tr>
+    <tr><td>3</td><td><a href="/gta6/guides/gear-up/" style="color:var(--cyan);font-weight:700">무장 준비</a></td><td>제이슨</td><td>낚으러 가기 완료 후 <b>4개 동시 해금</b></td><td>장총 1정 · 아뮤네이션</td></tr>
+    <tr><td>4</td><td><a href="/gta6/guides/just-a-scratch/" style="color:var(--cyan);font-weight:700">가벼운 흠집</a></td><td>제이슨</td><td>같은 4개</td><td>무료 수리·도색 · 조이 견인</td></tr>
+    <tr><td>5</td><td><a href="/gta6/guides/lab-fees/" style="color:var(--cyan);font-weight:700">제조실 비용</a></td><td>제이슨</td><td>같은 4개</td><td>$600(우편함)</td></tr>
+    <tr><td>6</td><td><a href="/gta6/guides/unwanted-attention/" style="color:var(--cyan);font-weight:700">관심은 꺼 줘</a></td><td>제이슨</td><td>같은 4개</td><td>$150 · 경찰 무전 스캐너</td></tr>
+    <tr><td>7</td><td><a href="/gta6/guides/pipework/" style="color:var(--cyan);font-weight:700">배관 작업</a></td><td>제이슨</td><td>3~6번 <b>모두</b> 완료</td><td>마시조 시가(직접 획득)</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">셜리의 럼 가져오기</a></td><td>제이슨</td><td>배관 작업 무렵 모래시계 아이콘으로 등장</td><td>지도에 뜨면 배관 작업보다 먼저. 관광 사기와 함께 사라집니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">스쿠터 훔치기</a></td><td>제이슨</td><td>같은 무렵 모래시계 아이콘</td><td>트로피·100%와 무관하지만 다시 뜨지 않습니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">마시조 시가 3개</a></td><td class="np">—</td><td>배관 작업 — 맨디의 집 앞 길바닥 상자</td><td>차에 타면 그대로 끝. 직접 주워야 획득합니다</td></tr>
+    <tr><td>8</td><td><a href="/gta6/guides/hey-arnold/" style="color:var(--cyan);font-weight:700">안녕 아놀드!</a></td><td>제이슨</td><td>배관 작업 후 브라이언 전화</td><td>없음 · 아일랜드 드림즈 해금</td></tr>
+    <tr><td>9</td><td><a href="/gta6/guides/island-dreams/" style="color:var(--cyan);font-weight:700">아일랜드 드림즈</a></td><td>제이슨</td><td>안녕 아놀드! 완료</td><td>$400 · 스쿠버·작살</td></tr>
+    <tr><td>10</td><td><a href="/gta6/guides/feng-shui/" style="color:var(--cyan);font-weight:700">풍수지리</a></td><td>제이슨</td><td>아일랜드 드림즈 완료</td><td>없음</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">집 수리 4곳</a></td><td>제이슨</td><td>집 해금 뒤 아무 때나 — 귀가 전에 끝내는 게 좋음</td><td>귀가 전에 다 해 두면 루시아 반응이 달라집니다</td></tr>
+    <tr><td>11</td><td><a href="/gta6/guides/coming-home/" style="color:var(--cyan);font-weight:700">귀가</a></td><td>제이슨<span class="nw">·루시아</span></td><td>풍수지리 후 루시아 전화</td><td>없음 · 관계도</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">제이슨의 집 · 창고 · 차</a></td><td>제이슨</td><td>귀가 무렵 정리 — 키 렌토의 거점·차고·창고</td><td>관광 사기 시작 시 영구 소멸. 창고 물건은 미리 처분하세요</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">집 안 책 · 잡지 5권</a></td><td>제이슨</td><td>집 안 곳곳 — Ashes of Glory · Lethal By Design · Orca · Off the Hook · Body Copy</td><td>다른 사본이 있지만 이 자리에서는 집이 사라지면 못 읽습니다</td></tr>
+    <tr><td>12</td><td><a href="/gta6/guides/buck-me/" style="color:var(--cyan);font-weight:700">벅미</a></td><td>제이슨</td><td>귀가 후 (도니 뒤처리와 순서 자유)</td><td>$100 · 벅미 앱</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">가족 저축 $5,000 채우기</a></td><td>제이슨</td><td>벅미 해금 뒤 ATM 입금 → 벅미 앱 → Buck Yourself → 가족 저축</td><td>관광 사기에서 살아남는 유일한 돈. 한 번 넣으면 출금 불가</td></tr>
+    <tr><td>13</td><td><a href="/gta6/guides/clean-up-after-donnie/" style="color:var(--cyan);font-weight:700">도니 뒤처리</a></td><td>제이슨</td><td>귀가 후</td><td>$600(우편함) · 장물 창구</td></tr>
+    <tr><td>14</td><td><a href="/gta6/guides/down-to-earth/" style="color:var(--cyan);font-weight:700">대지를 향해</a></td><td>제이슨<span class="nw">·루시아</span></td><td>벅미 + 도니 뒤처리 <b>모두</b></td><td>$500(벅미) · 포커스 해금</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">루시아 발코니 명상</a></td><td>제이슨<span class="nw">·루시아</span></td><td>대지를 향해 다음 날 아침, 루시아 제안 수락</td><td>1분이면 끝. 챕터 1에서만 나오고 100% 명상 18곳 중 1곳입니다</td></tr>
+    <tr><td>15</td><td><a href="/gta6/guides/clear-skies/" style="color:var(--cyan);font-weight:700">맑은 하늘</a></td><td>제이슨</td><td>대지를 향해 후 (오후에만 시작)</td><td>$1,400(자료 갈림)</td></tr>
+    <tr><td>16</td><td><a href="/gta6/guides/day-release/" style="color:var(--cyan);font-weight:700">연수 휴가</a></td><td>제이슨<span class="nw">·루시아</span></td><td>대지를 향해 후</td><td>없음 · 드레스 해금</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">퇴근 (오후 4시)</a></td><td>루시아</td><td>연수 휴가 다음 날, 오후 4시 전 커뮤니티 센터 (관계도 3단계 전화)</td><td>거절하거나 4시를 넘기면 끝. 모래시계가 뜨면 그 자리에서</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">종을 울려라!</a></td><td>제이슨</td><td>수렁 시작 전, 러스티 앵커의 칼</td><td>브라이언을 만나면 잠깁니다. 모래시계가 뜨면 바로</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">러스티 앵커 티셔츠 · 모자</a></td><td>제이슨</td><td>종을 울려라! 뒤 캘을 집에 데려다주면 문자로 도착</td><td>문자를 놓치면 받지 못합니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">무료 선글라스 2</a></td><td class="np">—</td><td>연수 휴가 — 요트 중간 갑판</td><td>파티가 바이스 시티로 넘어가면 사라집니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">도니의 트레일러 (장물 펜스)</a></td><td>제이슨</td><td>수렁까지 영업 — 잡화상은 그보다 먼저 닫힘</td><td>장물은 미리 처분하세요. 수렁 뒤에는 창구가 없습니다</td></tr>
+    <tr><td>17</td><td><a href="/gta6/guides/swamped/" style="color:var(--cyan);font-weight:700">수렁</a></td><td>제이슨</td><td>연수 휴가 + 맑은 하늘 + 집 장면</td><td>$1,000(자료 갈림)</td></tr>
+    <tr><td>18</td><td><a href="/gta6/guides/don-gone/" style="color:var(--cyan);font-weight:700">사라진 도니</a></td><td>제이슨</td><td>수렁 완료</td><td>도니의 H&amp;L .38</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">도니의 H&L .38</a></td><td class="np">—</td><td>사라진 도니 — 차 트렁크</td><td>차를 부수면 리볼버도 함께 사라집니다</td></tr>
+    <tr><td>19</td><td><a href="/gta6/guides/recalibration/" style="color:var(--cyan);font-weight:700">추스르기</a></td><td>제이슨</td><td>사라진 도니 후 루시아 전화</td><td>없음</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="deadline-band">
+  <span class="k">🚧 마감선 — 관광 사기 시작 전</span>
+  <p>관광 사기를 시작하면 <b>키 렌토의 집·창고·차, 들고 있던 현금, 집 안 수집품, 위의 선택 항목</b>이 영구 소멸합니다. 가족 저축 $5,000과 새 슬롯 수동 저장까지 마치고 시작하세요.</p>
+</div>
+<div class="tbl-wrap">
+<table class="mt">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>해금 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>20</td><td><a href="/gta6/guides/tourist-trap/" style="color:var(--cyan);font-weight:700">관광 사기</a></td><td>제이슨<span class="nw">→루시아</span></td><td>추스르기 완료</td><td>없음 · <b>되돌릴 수 없음</b></td></tr>
+    <tr><td>21</td><td><a href="/gta6/guides/home-sweet-home/" style="color:var(--cyan);font-weight:700">행복한 우리집</a></td><td>루시아</td><td>관광 사기 직후 자동</td><td>앤디 재킷(경로)</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">앤디의 재킷 · 토마스 사진</a></td><td class="np">—</td><td>행복한 우리집 — 앤디의 차로 탈출할 때, 문 옆 선반</td><td>이 장면을 지나면 회수할 수 없습니다</td></tr>
+    <tr><td>22</td><td><a href="/gta6/guides/discharge-time/" style="color:var(--cyan);font-weight:700">퇴원 시간</a></td><td>루시아<span class="nw">→제이슨</span></td><td>행복한 우리집 직후 자동</td><td>없음 · 챕터 1 종료</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="ch-link">표의 <b>선택</b> 행은 메인 22개 밖에서 챙기는 사이드, <b>—</b> 행은 그 미션 안에서만 얻는 물건입니다 · <a href="/gta6/guides/missables/#ch1">챕터 1 놓치면 소멸 체크리스트 ↗</a></p>
   </div>
 </details>
 
 <details class="gacc" id="ch2-missions">
   <summary><span class="n">02</span>챕터 2 — Paradise Lost <span class="cnt">메인 11편 · 선택 5편</span></summary>
   <div class="acc-body">
-    <p>포트 겔혼 모텔에서 시작하는 챕터 2의 <b>메인 미션 11개</b>입니다. 커피타임이 여는 <b>선택 임무 5개</b>는 메인 진행을 막지 않으므로 아래에 따로 나눠 두었습니다.</p>
-    <div class="tbl-wrap">
-      <table class="mt">
-        <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>핵심</th><th>보상</th></tr></thead>
-        <tbody>
-      <tr><td>23</td><td><a href="/gta6/guides/whats-in-the-bag/" style="color:var(--cyan);font-weight:700">가방에 뭐 들었어</a></td><td>루시아</td><td>조각상 뒤집기 → 밑면 쪽지</td><td>트로피</td></tr>
-      <tr><td>24</td><td><a href="/gta6/guides/ambulance-chaser/" style="color:var(--cyan);font-weight:700">구급차 추격전</a></td><td>루시아</td><td>헛간 ATV → 추격 → 기름통 소각</td><td>없음</td></tr>
-      <tr><td>25</td><td><a href="/gta6/guides/just-moved-in/" style="color:var(--cyan);font-weight:700">방금 이사 왔어</a></td><td>루시아</td><td>알파 주유소 → 물품 8개 → 6호실</td><td>관계 +1</td></tr>
-      <tr><td>26</td><td><a href="/gta6/guides/girls-trip/" style="color:var(--cyan);font-weight:700">여자들의 여행</a></td><td>루시아</td><td>비키 $50 → 딜라이츠 → 세차장</td><td>Professional</td></tr>
-      <tr><td>27</td><td><a href="/gta6/guides/moses/" style="color:var(--cyan);font-weight:700">모제스</a></td><td>루시아</td><td>WAiNK 스캔 → 슬림 짐 → 무료 등록</td><td>스쿠터 브로스</td></tr>
-      <tr><td>28</td><td><a href="/gta6/guides/daily-driver/" style="color:var(--cyan);font-weight:700">데일리 카</a></td><td>루시아</td><td>물탱크 잠입 → 크롤러 → 트럭 따돌리기</td><td>$1,750</td></tr>
-      <tr><td>29</td><td><a href="/gta6/guides/slam-dunk/" style="color:var(--cyan);font-weight:700">슬램 덩크</a></td><td>루시아</td><td>닥터 빌 → 부두 → 레이더 기지</td><td>KZ-59</td></tr>
-      <tr><td>30</td><td><a href="/gta6/guides/breakfast-run/" style="color:var(--cyan);font-weight:700">바쁜 아침</a></td><td>루시아·제이슨</td><td>행크 와플 → 연쇄 강도 → 도주</td><td>트로피 Trust</td></tr>
-      <tr><td>31</td><td><a href="/gta6/guides/coffee-break/" style="color:var(--cyan);font-weight:700">커피타임</a></td><td>둘 다</td><td>커피 → $15,000 목표 → 파트너 메뉴</td><td>캐릭터 전환</td></tr>
-      <tr><td>32</td><td><a href="/gta6/guides/afternoon-delight/" style="color:var(--cyan);font-weight:700">오후의 환희</a></td><td>둘 다</td><td>딜라이츠 금고 2008 → 바이커 추격</td><td>$10,000</td></tr>
-      <tr><td>33</td><td><a href="/gta6/guides/checking-out/" style="color:var(--cyan);font-weight:700">체크아웃</a></td><td>둘 다</td><td>모텔 총격전 → 바이크 → 차 점프</td><td>챕터 3</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fig-note">마지막 체크아웃은 메인 미션 전체와 <b>$15,000</b>이 필요합니다. 시작하면 모텔로 돌아올 수 없습니다.</p>
-
-    <h3 id="ch2-side" style="margin-top:24px">선택 임무 5개 — 커피타임 이후</h3>
-    <p>커피타임이 끝나면 지도에 일거리 네 개(압류·전당포·볼링장·머드 클럽)가 한꺼번에 뜹니다. 하나를 골라도 나머지는 사라지지 않고, 순서도 자유입니다. <b>손목을 비틀고 때리고 집기</b>는 스릴빌리를 끝낸 뒤 게임 안에서 몇 시간이 지나야 열립니다.</p>
-    <div class="tbl-wrap">
-      <table class="mt">
-        <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>핵심</th><th>보상</th></tr></thead>
-        <tbody>
-      <tr><td>S1</td><td><a href="/gta6/guides/impounded-vehicle/" style="color:var(--cyan);font-weight:700">압류 차량</a></td><td>제이슨·루시아</td><td>경찰서 옆 압류장 → 게이트 → 2성 수배 탈출</td><td>펜움브라 FF 회수</td></tr>
-      <tr><td>S2</td><td><a href="/gta6/guides/hit-avery-pawn/" style="color:var(--cyan);font-weight:700">에이버리 전당포 털기</a></td><td>제이슨·루시아</td><td>금고 번호(랜덤) 먼저 → 진열장 → 덩크 매각</td><td>장물·금고</td></tr>
-      <tr><td>S3</td><td><a href="/gta6/guides/hit-kingpin-bowling/" style="color:var(--cyan);font-weight:700">킹핀 볼링장 털기</a></td><td>제이슨·루시아</td><td>콜트 조직 → 금고 0300 → 시계·고유 샷건</td><td>$3,840·트로피</td></tr>
-      <tr><td>S4</td><td><a href="/gta6/guides/thrillbillies/" style="color:var(--cyan);font-weight:700">스릴빌리</a></td><td>제이슨·루시아</td><td>머치 옷 → 만체스·산체스 → 14명 2랩</td><td>최대 $2,500</td></tr>
-      <tr><td>S5</td><td><a href="/gta6/guides/twist-wrist-smash-grab/" style="color:var(--cyan);font-weight:700">손목을 비틀고 때리고 집기</a></td><td>제이슨·루시아</td><td>빌리 벤치 → 장갑차 뒷문 폭파 → 산길</td><td>$2,000·산체스</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fig-note">선택 임무는 메인 미션과 달리 순서·완료가 자유롭습니다. 셋을 다 하면 이주 자금 <b>$15,000</b>이 훨씬 빨리 모입니다(<a href="/gta6/guides/#ch2-missions" style="color:var(--cyan);font-weight:700">메인 11편 목록</a>).</p>
+    <p>포트 겔혼 모텔에서 시작하는 챕터 2의 <b>메인 미션 11개</b>입니다. 커피타임이 여는 <b>선택 임무 5개</b>는 메인 진행을 막지 않지만 <b>체크아웃</b>을 시작하면 함께 사라지므로, 아래 표에 커피타임 뒤 <b>앰버 줄</b>로 넣었습니다.</p>
+<div class="tbl-wrap">
+<table class="mt">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>해금 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>23</td><td><a href="/gta6/guides/whats-in-the-bag/" style="color:var(--cyan);font-weight:700">가방에 뭐 들었어</a></td><td>루시아</td><td>챕터 2 시작 (스탈릿 모텔)</td><td>Paradise Lost 트로피 · 자유 이동</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch2">스타렛 모텔 카드 3장 · 잡지 2종</a></td><td>루시아<span class="nw">·제이슨</span></td><td>모텔 사무실 화장실(비키)·냉장고(빅터)·세탁기(브라이슨), 방 안 잡지 2종</td><td>딜라이츠 댄서 카드. 체크아웃 뒤 모텔과 함께 사라집니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch2">침대 샷건 · 와이먼의 차</a></td><td>루시아<span class="nw">·제이슨</span></td><td>모텔 방 침대 위(거터볼 모렐랜드 850) · 주차장(도미네이터)</td><td>체크아웃 전에 챙기세요. 모텔 방 물건은 다시 못 들어갑니다</td></tr>
+    <tr><td>24</td><td><a href="/gta6/guides/ambulance-chaser/" style="color:var(--cyan);font-weight:700">구급차 추격전</a></td><td>루시아</td><td>모텔 밖 (슬램 덩크 전에)</td><td>없음 · 구급차 처리</td></tr>
+    <tr><td>25</td><td><a href="/gta6/guides/just-moved-in/" style="color:var(--cyan);font-weight:700">방금 이사 왔어</a></td><td>루시아</td><td>챕터 2 시작</td><td>관계 하트 1칸</td></tr>
+    <tr><td>26</td><td><a href="/gta6/guides/girls-trip/" style="color:var(--cyan);font-weight:700">여자들의 여행</a></td><td>루시아</td><td>방금 이사 왔어 완료</td><td>Professional 평판(진정시키기)</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch2">딜라이츠 공연</a></td><td>루시아</td><td>여자들의 여행 당일 저녁, 비키 무대</td><td>그날 한 번이라는 보고. 당구는 재개장 뒤 다시 가능합니다</td></tr>
+    <tr><td>27</td><td><a href="/gta6/guides/moses/" style="color:var(--cyan);font-weight:700">모제스</a></td><td>루시아</td><td>여자들의 여행 완료</td><td>슬림 짐 · 무료 등록 · 스쿠터 브로스</td></tr>
+    <tr><td>28</td><td><a href="/gta6/guides/daily-driver/" style="color:var(--cyan);font-weight:700">데일리 카</a></td><td>루시아</td><td>모제스 완료 후 문자</td><td>$1,250 + 무손상 $500 · 무료 차고</td></tr>
+    <tr><td>29</td><td><a href="/gta6/guides/slam-dunk/" style="color:var(--cyan);font-weight:700">슬램 덩크</a></td><td>루시아</td><td>데일리 카 완료</td><td>KZ-59 · 덩크의 장물 매각처</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch2">슬램 덩크 빌 현금</a></td><td>루시아</td><td>비행장 활주로, 시신에서 약 $1,000</td><td>레이더 기지 구간에서 놓치기 쉽습니다</td></tr>
+    <tr><td>30</td><td><a href="/gta6/guides/breakfast-run/" style="color:var(--cyan);font-weight:700">바쁜 아침</a></td><td>루시아<span class="nw">·제이슨</span></td><td>슬램 덩크 후 제이슨 전화</td><td>트로피 Trust · 개인 차량</td></tr>
+    <tr><td>31</td><td><a href="/gta6/guides/coffee-break/" style="color:var(--cyan);font-weight:700">커피타임</a></td><td>둘 다</td><td>바쁜 아침 직후 자동</td><td>캐릭터 전환 · 일거리 4개</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/impounded-vehicle/">압류 차량</a></td><td>제이슨<span class="nw">·루시아</span></td><td>커피타임 완료 후 지도 일거리 — 경찰서 옆 압류장</td><td>펜움브라 FF 회수 · 2성 수배 탈출</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/hit-avery-pawn/">에이버리 전당포 털기</a></td><td>제이슨<span class="nw">·루시아</span></td><td>같은 일거리 — 금고 번호는 랜덤</td><td>진열장 · 금고 · 덩크에게 매각</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/hit-kingpin-bowling/">킹핀 볼링장 털기</a></td><td>제이슨<span class="nw">·루시아</span></td><td>같은 일거리 — 콜트 조직</td><td>금고 0300 · $3,840 + 고유 샷건</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/thrillbillies/">스릴빌리</a></td><td>제이슨<span class="nw">·루시아</span></td><td>같은 일거리 — 와이먼이 권한 머드 클럽</td><td>최대 $2,500 · 머치 옷 필요</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/twist-wrist-smash-grab/">손목을 비틀고 때리고 집기</a></td><td>제이슨<span class="nw">·루시아</span></td><td>스릴빌리를 끝내고 게임 안에서 몇 시간 뒤</td><td>$2,000 · 산체스</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="deadline-band">
+  <span class="k">🚧 마감선 — 체크아웃 시작 전</span>
+  <p>체크아웃을 시작하면 <b>스타렛 모텔(침대·옷장·저장 지점)</b>과 모텔 카드·잡지·샷건, 위의 선택 임무가 함께 닫힙니다.</p>
+</div>
+<div class="tbl-wrap">
+<table class="mt">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>해금 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>32</td><td><a href="/gta6/guides/afternoon-delight/" style="color:var(--cyan);font-weight:700">오후의 환희</a></td><td>둘 다</td><td>남은 메인 미션 정리 후 빅키 전화</td><td>$10,000 (다음 날 벅미)</td></tr>
+    <tr><td>33</td><td><a href="/gta6/guides/checking-out/" style="color:var(--cyan);font-weight:700">체크아웃</a></td><td>둘 다</td><td>챕터 2 전체 + $15,000</td><td>챕터 3 진입</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ch-link">커피타임 뒤에 열리는 <b>선택 임무 5개</b>와 모텔 수집품을 순서 자리에 넣었습니다 · <a href="/gta6/guides/missables/#ch2">챕터 2 놓치면 소멸 체크리스트 ↗</a></p>
+    <h3 id="ch2-side" style="margin-top:22px">선택 임무 5개 — 커피타임 이후</h3>
+    <p>커피타임이 끝나면 지도에 일거리 네 개(압류·전당포·볼링장·머드 클럽)가 한꺼번에 뜹니다. 하나를 골라도 나머지는 사라지지 않고 순서도 자유입니다. <a href="/gta6/guides/impounded-vehicle/">압류 차량</a> · <a href="/gta6/guides/hit-avery-pawn/">에이버리 전당포 털기</a> · <a href="/gta6/guides/hit-kingpin-bowling/">킹핀 볼링장 털기</a> · <a href="/gta6/guides/thrillbillies/">스릴빌리</a> · <a href="/gta6/guides/twist-wrist-smash-grab/">손목을 비틀고 때리고 집기</a> — 해금 조건과 보상은 위 표의 앰버 줄에 그대로 있습니다.</p>
+    <p class="fig-note">마지막 <b>체크아웃</b>은 메인 미션 전체와 <b>$15,000</b>이 필요합니다. 시작하면 모텔로 돌아올 수 없으니 새 슬롯에 수동 저장을 남기세요.</p>
   </div>
 </details>
 
 <details class="gacc" id="ch3-missions">
   <summary><span class="n">03</span>챕터 3 <span class="cnt">30편</span></summary>
   <div class="acc-body">
-    <p>챕터 3은 12~21편에서 다룬 미션과 <b>카르텔 강도 완결 구간</b>을 합쳐 <b>30개</b>입니다. 실제 진행 순서대로 번호를 매겼습니다. 6번 <b>사우스 레오니다 부동산</b>은 미아의 연락 시점에 따라 다른 미션보다 먼저 또는 나중에 진행할 수 있어 고정 순번이 아니고, 19번 <b>라울의 다음 작업</b>은 지도 마커 없이 전화를 기다리는 대기 항목입니다. 9번 <b>야옹이 약 제조실</b>은 15곳을 부수면 다음 스토리가 열리는 반복 활동, 23번 <b>강도 계획</b>은 준비 임무 4개를 보여 주는 체크리스트입니다.</p>
-    <div class="tbl-wrap">
-      <table class="mt">
-        <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>핵심</th><th>보상</th></tr></thead>
-        <tbody>
-<tr><td>1</td><td><a href="/gta6/guides/welcome-to-vice-city/" style="color:var(--cyan);font-weight:700">웰컴 투 바이스 시티</a></td><td>둘 다</td><td>잭 오브 하츠 → 베이사이드 201호</td><td>트로피</td></tr>
-<tr><td>2</td><td><a href="/gta6/guides/dealers-choice/" style="color:var(--cyan);font-weight:700">딜러의 선택</a></td><td>제이슨</td><td>퓨어/컷 → 크로스타운 거래</td><td>$1,500</td></tr>
-<tr><td>3</td><td><a href="/gta6/guides/meet-the-heders/" style="color:var(--cyan);font-weight:700">헤더 부부의 안부</a></td><td>제이슨→루시아</td><td>루프톱 → 항구 컨테이너</td><td>절단기</td></tr>
-<tr><td>4</td><td><a href="/gta6/guides/dubious-provenance/" style="color:var(--cyan);font-weight:700">수상한 계보</a></td><td>둘 다</td><td>조각상 감정 → 씨샤크 추격</td><td>$2,500·허슬러</td></tr>
-<tr><td>5</td><td><a href="/gta6/guides/mami-knows-best/" style="color:var(--cyan);font-weight:700">엄마 말 들어</a></td><td>루시아</td><td>매물 청소 → 악어 → 굴착기</td><td>송금 목표</td></tr>
-<tr><td>6</td><td><a href="/gta6/guides/south-leonida-real-estate/" style="color:var(--cyan);font-weight:700">사우스 레오니다 부동산</a></td><td>루시아</td><td>미행 → 매물 투어 → 구출</td><td>$2,000(며칠 뒤)</td></tr>
-<tr><td>7</td><td><a href="/gta6/guides/tyrone/" style="color:var(--cyan);font-weight:700">타이론</a></td><td>제이슨</td><td>임페리얼 플라자 → 찰스 지목</td><td>없음</td></tr>
-<tr><td>8</td><td><a href="/gta6/guides/here-kitty-kitty/" style="color:var(--cyan);font-weight:700">이리 온, 야옹아</a></td><td>제이슨</td><td>209호 → 라 펄 캠프 추격</td><td>수거처 해금</td></tr>
-<tr><td>9</td><td><a href="/gta6/guides/kitty-litter-labs/" style="color:var(--cyan);font-weight:700">야옹이 약 제조실</a></td><td>첫 곳 제이슨</td><td>20곳 폭파 · 15곳에서 다음 해금</td><td>곳당 $2,000~2,500</td></tr>
-<tr><td>10</td><td><a href="/gta6/guides/spin-on-this/" style="color:var(--cyan);font-weight:700">스핀 온 디스</a></td><td>제이슨</td><td>모텔 지하 → 록키 차베스</td><td>$10,000·트로피</td></tr>
-<tr><td>11</td><td><a href="/gta6/guides/car-service/" style="color:var(--cyan);font-weight:700">자동차 서비스</a></td><td>루시아</td><td>솔턴 지붕 → 오토 월드</td><td>$3,000</td></tr>
-<tr><td>12</td><td><a href="/gta6/guides/top-billing/" style="color:var(--cyan);font-weight:700">톱스타</a></td><td>루시아·제이슨</td><td>록시 추격 → SW 17번가 전원 차단</td><td>없음</td></tr>
-<tr><td>13</td><td><a href="/gta6/guides/boobie-time/" style="color:var(--cyan);font-weight:700">부비 타임</a></td><td>제이슨</td><td>수금 2곳 → 씨샤크 추격</td><td>야스마니</td></tr>
-<tr><td>14</td><td><a href="/gta6/guides/first-impressions/" style="color:var(--cyan);font-weight:700">첫인상</a></td><td>둘 다</td><td>차고 2404 → 도개교 탈출</td><td>$3,000</td></tr>
-<tr><td>15</td><td><a href="/gta6/guides/caught-slipping/" style="color:var(--cyan);font-weight:700">방심의 대가</a></td><td>제이슨·루시아</td><td>아파트 도둑 → A726호</td><td>없음</td></tr>
-<tr><td>16</td><td><a href="/gta6/guides/crosstown-traffic/" style="color:var(--cyan);font-weight:700">크로스타운 트래픽</a></td><td>둘 다</td><td>열차·보트 협동 → 카림</td><td>$3,000</td></tr>
-<tr><td>17</td><td><a href="/gta6/guides/credit-check/" style="color:var(--cyan);font-weight:700">신용 조회</a></td><td>두 캐릭터</td><td>라울 아지트 → 플리카 3곳</td><td>$6,000</td></tr>
-<tr><td>18</td><td><a href="/gta6/guides/clonin-keys/" style="color:var(--cyan);font-weight:700">클로닌 키즈</a></td><td>둘 다</td><td>조루쏘 키 복제 → 랜디</td><td>$21,250</td></tr>
-<tr><td>19</td><td><a href="/gta6/guides/rauls-next-job/" style="color:var(--cyan);font-weight:700">라울의 다음 작업</a></td><td>전화 대기</td><td>연락 대기 → 은행 조사 열림</td><td>없음</td></tr>
-<tr><td>20</td><td><a href="/gta6/guides/sinfrontera-national-bank/" style="color:var(--cyan);font-weight:700">신프론테라 내셔널 뱅크</a></td><td>루시아</td><td>테케스타 로비 보안 조사 4곳</td><td>없음</td></tr>
-<tr><td>21</td><td><a href="/gta6/guides/security-expert/" style="color:var(--cyan);font-weight:700">보안 전문가</a></td><td>둘 중 하나</td><td>레이크 보너 → 니콜 박</td><td>니콜 합류</td></tr>
-<tr><td>22</td><td><a href="/gta6/guides/ride-or-die/" style="color:var(--cyan);font-weight:700">죽거나 달리거나</a></td><td>제이슨</td><td>에리스 → 슈첸 납품</td><td>없음</td></tr>
-<tr><td>23</td><td><a href="/gta6/guides/heist-planning/" style="color:var(--cyan);font-weight:700">강도 계획</a></td><td>플레이 없음</td><td>준비 임무 4개 → 카르텔 습격</td><td>없음</td></tr>
-<tr><td>24</td><td><a href="/gta6/guides/company-property/" style="color:var(--cyan);font-weight:700">회사 자산</a></td><td>둘 다</td><td>스키터스 → 비행장 화물</td><td>준비 수량(최대 3)</td></tr>
-<tr><td>25</td><td><a href="/gta6/guides/safe-word/" style="color:var(--cyan);font-weight:700">세이프 워드</a></td><td>둘 다</td><td>피콕 촬영장 → 금고 연습</td><td>$1,500·칼링가 .50</td></tr>
-<tr><td>26</td><td><a href="/gta6/guides/the-missing-link/" style="color:var(--cyan);font-weight:700">미싱 링크</a></td><td>루시아</td><td>슬로피 몰리스 → 몬티의 피스톨</td><td>수집품</td></tr>
-<tr><td>27</td><td><a href="/gta6/guides/cooties/" style="color:var(--cyan);font-weight:700">쿠티스</a></td><td>제이슨→루시아</td><td>뮤직비디오 → DWNPLY 추격</td><td>베이럭스 방망이</td></tr>
-<tr><td>28</td><td><a href="/gta6/guides/hidden-charges/" style="color:var(--cyan);font-weight:700">숨겨진 폭탄</a></td><td>둘 다</td><td>작전실 → 준비 3개 · 탈출</td><td>습격 타이머</td></tr>
-<tr><td>29</td><td><a href="/gta6/guides/bricked-up/" style="color:var(--cyan);font-weight:700">독 안에 든 쥐</a></td><td>둘 다</td><td>록리지 → 빨간 가방 → 탈출</td><td>$3,500</td></tr>
-<tr><td>30</td><td><a href="/gta6/guides/the-cartel-heist/" style="color:var(--cyan);font-weight:700">카르텔 습격</a></td><td>제이슨·루시아</td><td>은행 로비 → 금고 → 탈출 분기</td><td>$120,000</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p>바이스 시티로 이주한 두 사람이 부비 아이크의 빚을 일로 갚고, 라울의 시험을 거쳐 <b>카르텔 은행 습격</b>으로 끝내는 구간의 <b>30개</b>입니다. 사우스 레오니다 부동산은 미아의 연락 시점에 따라 순서가 달라지고, 야옹이 약 제조실은 15곳을 부수면 다음 스토리가 열리는 반복 활동, 강도 계획은 준비 임무 4개를 보여 주는 체크리스트입니다. 라울의 다음 작업은 지도 마커 없이 전화를 기다리는 대기 항목입니다.</p>
+<div class="tbl-wrap">
+<table class="mt">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>해금 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>34</td><td><a href="/gta6/guides/welcome-to-vice-city/" style="color:var(--cyan);font-weight:700">웰컴 투 바이스 시티</a></td><td>제이슨<span class="nw">·루시아</span></td><td>체크아웃 직후 자동</td><td>트로피 · 201호 세이프하우스</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch3">베이사이드 아파트 차고 · 노트북</a></td><td>제이슨<span class="nw">·루시아</span></td><td>201호 세이프하우스 입주 직후 — 차고 코드 92665</td><td>핑크 그로울러. 챕터 4에 이사하면 키패드가 코드를 받지 않습니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch3">베이사이드 잡지 2종</a></td><td>제이슨<span class="nw">·루시아</span></td><td>Passion B.C.(욕조) · Two Pricks in the Bush(TV 앞)</td><td>다른 사본이 있지만 아파트를 뜨면 이 자리에서는 끝</td></tr>
+    <tr><td>35</td><td><a href="/gta6/guides/dealers-choice/" style="color:var(--cyan);font-weight:700">딜러의 선택</a></td><td>제이슨</td><td>웰컴 투 바이스 시티 완료</td><td>$1,500 · 스트리트 레이스</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch3">야고 3차 레이스 (Race Against Yago)</a></td><td>제이슨</td><td>범퍼 투 범퍼 며칠 뒤 문자 — 모래시계</td><td>1위 $3,800. 놓치면 야고 이야기 결말도 못 봅니다</td></tr>
+    <tr><td>36</td><td><a href="/gta6/guides/meet-the-heders/" style="color:var(--cyan);font-weight:700">헤더 부부의 안부</a></td><td>제이슨<span class="nw">→루시아</span></td><td>딜러의 선택 후 게임 하루이틀</td><td>절단기</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">절단기</a></td><td class="np">—</td><td>헤더 부부의 안부 — 항구 컨테이너</td><td>이 미션에서만 얻습니다</td></tr>
+    <tr><td>37</td><td><a href="/gta6/guides/dubious-provenance/" style="color:var(--cyan);font-weight:700">수상한 계보</a></td><td>제이슨<span class="nw">·루시아</span></td><td>헤더 부부의 안부 완료</td><td>$2,500 · '32 허슬러</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch3">수상한 계보 2 · 3부</a></td><td>제이슨<span class="nw">·루시아</span></td><td>1부 완료 뒤 할리팩스 분기 — 조각상을 넘기면 사라짐</td><td>넘기면 메인 미션 <b>방심의 대가</b>까지 잠깁니다. 추가 수입도 함께</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">크로웩스 시계</a></td><td class="np">—</td><td>수상한 계보 — 조각상 감정 자리</td><td>그 자리에서만 얻습니다</td></tr>
+    <tr><td>38</td><td><a href="/gta6/guides/mami-knows-best/" style="color:var(--cyan);font-weight:700">엄마 말 들어</a></td><td>루시아</td><td>딜러의 선택 완료</td><td>현금 없음 · $5,000 송금 목표</td></tr>
+    <tr><td>39</td><td><a href="/gta6/guides/south-leonida-real-estate/" style="color:var(--cyan);font-weight:700">사우스 레오니다 부동산</a></td><td>루시아</td><td>엄마 말 들어 후 미아 연락(시점 자유)</td><td>$2,000(며칠 뒤)</td></tr>
+    <tr><td>40</td><td><a href="/gta6/guides/tyrone/" style="color:var(--cyan);font-weight:700">타이론</a></td><td>제이슨</td><td>딜러의 선택 + 수상한 계보 1부</td><td>없음</td></tr>
+    <tr><td>41</td><td><a href="/gta6/guides/here-kitty-kitty/" style="color:var(--cyan);font-weight:700">이리 온, 야옹아</a></td><td>제이슨</td><td>타이론 직후 자동</td><td>타이론 수거처 해금</td></tr>
+    <tr><td>42</td><td><a href="/gta6/guides/kitty-litter-labs/" style="color:var(--cyan);font-weight:700">야옹이 약 제조실</a></td><td>첫 곳 제이슨</td><td>이리 온, 야옹아 완료</td><td>곳당 $2,000~$2,500 · 15곳에서 다음 해금</td></tr>
+    <tr><td>43</td><td><a href="/gta6/guides/spin-on-this/" style="color:var(--cyan);font-weight:700">스핀 온 디스</a></td><td>제이슨</td><td>제조실 15곳 정리</td><td>$10,000 · 트로피</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">로키 차베스 명함</a></td><td class="np">—</td><td>스핀 온 디스 — 바이스데일 트레일러</td><td>지나가면 회수 불가</td></tr>
+    <tr><td>44</td><td><a href="/gta6/guides/car-service/" style="color:var(--cyan);font-weight:700">자동차 서비스</a></td><td>루시아</td><td>헤더 부부의 안부 후 하루</td><td>$3,000 · 랜디 해금</td></tr>
+    <tr><td>45</td><td><a href="/gta6/guides/top-billing/" style="color:var(--cyan);font-weight:700">톱스타</a></td><td>루시아<span class="nw">·제이슨</span></td><td>자동차 서비스 완료</td><td>없음</td></tr>
+    <tr><td>46</td><td><a href="/gta6/guides/boobie-time/" style="color:var(--cyan);font-weight:700">부비 타임</a></td><td>제이슨</td><td>톱스타 완료</td><td>야스마니 매입처</td></tr>
+    <tr><td>47</td><td><a href="/gta6/guides/first-impressions/" style="color:var(--cyan);font-weight:700">첫인상</a></td><td>둘 다</td><td>부비 타임 후 라울 연락</td><td>$3,000</td></tr>
+    <tr><td>48</td><td><a href="/gta6/guides/caught-slipping/" style="color:var(--cyan);font-weight:700">방심의 대가</a></td><td>제이슨<span class="nw">·루시아</span></td><td>베이사이드 아파트 문 앞(자동)</td><td>없음</td></tr>
+    <tr><td>49</td><td><a href="/gta6/guides/crosstown-traffic/" style="color:var(--cyan);font-weight:700">크로스타운 트래픽</a></td><td>둘 다</td><td>라울 연락</td><td>$3,000</td></tr>
+    <tr><td>50</td><td><a href="/gta6/guides/credit-check/" style="color:var(--cyan);font-weight:700">신용 조회</a></td><td>두 캐릭터</td><td>크로스타운 트래픽 완료</td><td>$6,000 · 염료 팩 교란 장치</td></tr>
+    <tr><td>51</td><td><a href="/gta6/guides/clonin-keys/" style="color:var(--cyan);font-weight:700">클로닌 키즈</a></td><td>둘 다</td><td>신용 조회 완료</td><td>$21,250 · 키 클로너</td></tr>
+    <tr><td>52</td><td><a href="/gta6/guides/rauls-next-job/" style="color:var(--cyan);font-weight:700">라울의 다음 작업</a></td><td>전화 대기</td><td>신용 조회 완료 → 라울 연락 대기</td><td>없음 · 은행 조사가 열림</td></tr>
+    <tr><td>53</td><td><a href="/gta6/guides/sinfrontera-national-bank/" style="color:var(--cyan);font-weight:700">신프론테라 내셔널 뱅크</a></td><td>루시아</td><td>라울의 다음 작업(통화)</td><td>없음</td></tr>
+    <tr><td>54</td><td><a href="/gta6/guides/security-expert/" style="color:var(--cyan);font-weight:700">보안 전문가</a></td><td>둘 중 하나</td><td>은행 조사 완료</td><td>니콜 박 합류</td></tr>
+    <tr><td>55</td><td><a href="/gta6/guides/ride-or-die/" style="color:var(--cyan);font-weight:700">죽거나 달리거나</a></td><td>제이슨</td><td>보안 전문가 후 드레콴 문자</td><td>없음</td></tr>
+    <tr><td>56</td><td><a href="/gta6/guides/heist-planning/" style="color:var(--cyan);font-weight:700">강도 계획</a></td><td>플레이 없음</td><td>보안 전문가 완료</td><td>준비 임무 4개 목록</td></tr>
+    <tr><td>57</td><td><a href="/gta6/guides/company-property/" style="color:var(--cyan);font-weight:700">회사 자산</a></td><td>둘 다</td><td>보안 전문가 완료</td><td>준비 수량(최대 3)</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">회사 자산 화물 전량</a></td><td class="np">—</td><td>회사 자산 — 트럭에 상자를 남기지 않기</td><td>숨겨진 폭탄의 준비 수량이 달라집니다</td></tr>
+    <tr><td>58</td><td><a href="/gta6/guides/safe-word/" style="color:var(--cyan);font-weight:700">세이프 워드</a></td><td>둘 다</td><td>회사 자산 완료</td><td>$1,500 · 칼링가 .50</td></tr>
+    <tr><td>59</td><td><a href="/gta6/guides/the-missing-link/" style="color:var(--cyan);font-weight:700">미싱 링크</a></td><td>루시아</td><td>회사 자산 완료(루시아 단독)</td><td>몬티의 피스톨</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">몬티의 피스톨</a></td><td class="np">—</td><td>미싱 링크 — 첫 교전 뒤 촬영실</td><td>촬영실을 나가면 회수 불가</td></tr>
+    <tr><td>60</td><td><a href="/gta6/guides/cooties/" style="color:var(--cyan);font-weight:700">쿠티스</a></td><td>제이슨<span class="nw">→루시아</span></td><td>죽거나 달리거나 후 며칠</td><td>베이럭스의 방망이</td></tr>
+    <tr><td>61</td><td><a href="/gta6/guides/hidden-charges/" style="color:var(--cyan);font-weight:700">숨겨진 폭탄</a></td><td>둘 다</td><td>회사 자산 + 쿠티스</td><td>습격 타이머 · 준비 3</td></tr>
+    <tr><td>62</td><td><a href="/gta6/guides/bricked-up/" style="color:var(--cyan);font-weight:700">독 안에 든 쥐</a></td><td>둘 다</td><td>숨겨진 폭탄 후 부비 연락</td><td>$3,500(빨간 가방)</td></tr>
+    <tr class="opt-row"><td class="opt-no">—</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch1">빨간 가방 $3,500</a></td><td class="np">—</td><td>독 안에 든 쥐 — 첫 방 탁자 옆</td><td>$3,500 + 프로 보너스</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="deadline-band">
+  <span class="k">🚧 마감선 — 카르텔 습격 시작 전</span>
+  <p>카르텔 습격을 시작하고 아파트로 돌아오면 <b>수상한 계보 2·3부, 야고 레이스, 베이사이드 차고·잡지</b>가 닫힙니다.</p>
+</div>
+<div class="tbl-wrap">
+<table class="mt">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>해금 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>63</td><td><a href="/gta6/guides/the-cartel-heist/" style="color:var(--cyan);font-weight:700">카르텔 습격</a></td><td>제이슨<span class="nw">·루시아</span></td><td>숨겨진 폭탄 + 남은 메인 미션</td><td>$120,000 · Break the Bank</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ch-link">야고 레이스와 수상한 계보 2·3부, 베이사이드 아파트 수집품을 순서 자리에 넣었습니다 · <a href="/gta6/guides/missables/#ch3">챕터 3 놓치면 소멸 체크리스트 ↗</a></p>
+
     <h3 id="ch3-blog" style="margin-top:22px">12~17편 블로그 원문</h3>
 <p>미션별 페이지로 나누기 전에 편 단위로 정리했던 블로그 글입니다. 두세 미션을 이어서 볼 때 그대로 쓸 수 있습니다. 16편(야옹이 약 제조실)은 블로그 대신 이 사이트의 <a href="/gta6/guides/kitty-litter-labs/" style="color:var(--cyan);font-weight:700">미션 페이지</a>로 정리했습니다.</p>
 <div class="cards">
@@ -329,55 +455,82 @@
 <details class="gacc" id="ch4-missions">
   <summary><span class="n">04</span>챕터 4 <span class="cnt">27편</span></summary>
   <div class="acc-body">
-    <p>챕터 4는 메인 <b>27편</b>을 오션 비치부터 <b>모든 것의 원점</b>까지 모두 올렸습니다. 번호는 <b>GTABase 100% 체크리스트 74~100번</b>을 편집 기준으로 쓴 순서이고, 실제 해금 조건과 다를 수 있어 각 페이지에 선행 조건을 따로 적었습니다. 목록과 실제 진행 순서가 어긋나는 곳이 몇 군데 있습니다 — 12번 <b>자금 투입</b>은 13번 <b>아마추어 쇼</b> 뒤에, 17번 <b>파워 플레이</b>는 18번 <b>애들 장난</b> 뒤에 열리는 경우가 많습니다. 5번 <b>파티 하드</b>와 6번 <b>쇠질</b>도 순서를 바꿀 수 있고, 2번 <b>또 다른 삶</b>은 1번 직후 자동으로 이어집니다. 25번 <b>뒷정리</b>는 찾아갈 핀이 없는 연락 대기 구간이고, 호텔 수영장의 <b>Pool Day</b>는 GTABase에서 선택 임무로 분류되어 2번 동선에만 넣었습니다.</p>
-    <div class="tbl-wrap">
-      <table class="mt">
-        <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>핵심</th><th>보상</th></tr></thead>
-        <tbody>
-<tr><td>1</td><td><a href="/gta6/guides/ocean-beach/" style="color:var(--cyan);font-weight:700">오션 비치</a></td><td>둘 다</td><td>베이사이드 아파트 → Y 호텔 701호</td><td>숙소·의상</td></tr>
-<tr><td>2</td><td><a href="/gta6/guides/another-life/" style="color:var(--cyan);font-weight:700">또 다른 삶</a></td><td>루시아</td><td>701호 회상 → 토마스 달래기</td><td>벅미 $2M 한도</td></tr>
-<tr><td>3</td><td><a href="/gta6/guides/company-cars/" style="color:var(--cyan);font-weight:700">법인 차량</a></td><td>공용</td><td>호텔 로비 산티노 → 전시장 롭</td><td>차량 2대</td></tr>
-<tr><td>4</td><td><a href="/gta6/guides/lawyer-up/" style="color:var(--cyan);font-weight:700">변호사 선임</a></td><td>공용</td><td>다운타운 에이브 사무실 상담</td><td>없음</td></tr>
-<tr><td>5</td><td><a href="/gta6/guides/party-hard/" style="color:var(--cyan);font-weight:700">파티 하드</a></td><td>공용</td><td>VCIA 공항 → 본사 옥상 헬기</td><td>수임료 $75,000 목표</td></tr>
-<tr><td>6</td><td><a href="/gta6/guides/heavy-lifting/" style="color:var(--cyan);font-weight:700">쇠질</a></td><td>공용</td><td>보관소 → 하우스보트 → 아약스 짐</td><td>해금 연쇄</td></tr>
-<tr><td>7</td><td><a href="/gta6/guides/photo-shoot/" style="color:var(--cyan);font-weight:700">사진/촬영</a></td><td>제이슨·루시아</td><td>다임즈 촬영 → 오토바이 추격</td><td>$6,000(PowerPyx)</td></tr>
-<tr><td>8</td><td><a href="/gta6/guides/making-gainz/" style="color:var(--cyan);font-weight:700">득근</a></td><td>루시아</td><td>작전실 → 아약스 짐 운동</td><td>여러 갈래 해금</td></tr>
-<tr><td>9</td><td><a href="/gta6/guides/blood-sweat-and-gear/" style="color:var(--cyan);font-weight:700">피와 땀과 장비</a></td><td>루시아</td><td>트라우마 플로어 → 코델</td><td>아마추어 쇼</td></tr>
-<tr><td>10</td><td><a href="/gta6/guides/too-much-baggage/" style="color:var(--cyan);font-weight:700">수하물 초과</a></td><td>제이슨</td><td>VCIA 견인차 → 트레일러 2대</td><td>공항 조사</td></tr>
-<tr><td>11</td><td><a href="/gta6/guides/watch-it/" style="color:var(--cyan);font-weight:700">잘 좀 보시계</a></td><td>제이슨</td><td>시계 거래 → 놀라 의상</td><td>드레콴 의상 비용</td></tr>
-<tr><td>12</td><td><a href="/gta6/guides/cash-injections/" style="color:var(--cyan);font-weight:700">자금 투입</a></td><td>루시아</td><td>머슬 비치 → 사라진 차</td><td>공항 준비 한 건</td></tr>
-<tr><td>13</td><td><a href="/gta6/guides/amateur-hour/" style="color:var(--cyan);font-weight:700">아마추어 쇼</a></td><td>루시아</td><td>캠핑카 추격 → 마지막 주차</td><td>네이트 연락</td></tr>
-<tr><td>14</td><td><a href="/gta6/guides/dirty-work/" style="color:var(--cyan);font-weight:700">더러운 작업</a></td><td>공용</td><td>모텔 촬영 → 수영장 대화</td><td>네이트 후속 연락</td></tr>
-<tr><td>15</td><td><a href="/gta6/guides/adventures-in-babysitting/" style="color:var(--cyan);font-weight:700">야행</a></td><td>제이슨</td><td>클럽 경호 → 옥상 헬기</td><td>라파 연락</td></tr>
-<tr><td>16</td><td><a href="/gta6/guides/fresh-evidence/" style="color:var(--cyan);font-weight:700">따끈따끈한 증거</a></td><td>제이슨</td><td>카드키 → 호랑이 → 보트</td><td>$10,000</td></tr>
-<tr><td>17</td><td><a href="/gta6/guides/power-play/" style="color:var(--cyan);font-weight:700">파워 플레이</a></td><td>루시아·제이슨</td><td>계획도 촬영 → 교통 콘</td><td>$40,000</td></tr>
-<tr><td>18</td><td><a href="/gta6/guides/childs-play/" style="color:var(--cyan);font-weight:700">애들 장난</a></td><td>공용</td><td>채석장 라파 구출</td><td>$30,000</td></tr>
-<tr><td>19</td><td><a href="/gta6/guides/headliners/" style="color:var(--cyan);font-weight:700">헤드라이너</a></td><td>공용</td><td>VIP 테이블 운영</td><td>최대 약 $50,000</td></tr>
-<tr><td>20</td><td><a href="/gta6/guides/close-surveillance/" style="color:var(--cyan);font-weight:700">밀착 감시</a></td><td>제이슨</td><td>드론 추적 → 밴 회수</td><td>프로페셔널 보너스</td></tr>
-<tr><td>21</td><td><a href="/gta6/guides/delivery-method/" style="color:var(--cyan);font-weight:700">배달 방식</a></td><td>제이슨</td><td>공항 잠입 → 드라이브 회수</td><td>공항 준비·보너스</td></tr>
-<tr><td>22</td><td><a href="/gta6/guides/team-building/" style="color:var(--cyan);font-weight:700">팀워크 다지기</a></td><td>루시아</td><td>창고 경기 → 리버뱅크</td><td>공항 준비 한 건</td></tr>
-<tr><td>23</td><td><a href="/gta6/guides/fully-catered/" style="color:var(--cyan);font-weight:700">케이터링 서비스</a></td><td>공용</td><td>기내식 트럭 → 가방 채우기</td><td>공항 습격 차량</td></tr>
-<tr><td>24</td><td><a href="/gta6/guides/vcia-takedown/" style="color:var(--cyan);font-weight:700">VCIA 테이크다운</a></td><td>공용</td><td>공항 습격 → 옥상 5분</td><td>$250,000</td></tr>
-<tr><td>25</td><td><a href="/gta6/guides/tie-up-loose-ends/" style="color:var(--cyan);font-weight:700">뒷정리</a></td><td>공용</td><td>연락 대기 → 발렌티나 재통화</td><td>호텔 메시지</td></tr>
-<tr><td>26</td><td><a href="/gta6/guides/sunset/" style="color:var(--cyan);font-weight:700">석양</a></td><td>공용</td><td>호텔 프런트 → 하우스보트</td><td>다음 미션 자동</td></tr>
-<tr><td>27</td><td><a href="/gta6/guides/starting-from-zero/" style="color:var(--cyan);font-weight:700">모든 것의 원점</a></td><td>공용</td><td>폐차장 → 펜트하우스</td><td>도전과제·챕터 5</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fig-note">보상 금액과 제한 시간은 출처마다 표기가 갈립니다. 사진/촬영의 <b>$6,000</b>은 PowerPyx 기준 값이고, 한국어 명칭은 인벤 표기(쇠질·득근)와 직역(피와 땀과 장비), 레오니다 노트 표기를 구분해 각 페이지에 적었습니다.</p>
+    <p>카르텔 습격 직후 <b>Y 호텔 701호</b>로 이사하는 장면에서 시작해 공항 습격과 <b>모든 것의 원점</b>까지 이어지는 메인 <b>27편</b>입니다. 번호는 GTABase 100% 체크리스트 74~100번을 편집 기준으로 쓴 순서라, 표의 <b>선행 조건</b>을 번호보다 먼저 보세요. 자금 투입은 아마추어 쇼 뒤에, 파워 플레이는 애들 장난 뒤에 열리는 경우가 많고, 파티 하드와 쇠질은 순서를 바꿀 수 있습니다.</p>
+<div class="tbl-wrap">
+<table class="mt mt-pre">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>선행 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>64</td><td><a href="/gta6/guides/ocean-beach/" style="color:var(--cyan);font-weight:700">오션 비치</a></td><td>제이슨<span class="nw">·루시아</span></td><td>카르텔 습격 완료 → 베이사이드 아파트</td><td>701호 숙소 · 새 의상</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch4">Pool Day</a></td><td>제이슨<span class="nw">·루시아</span></td><td>Y 호텔 수영장 — 초대 시점은 자유 (GTABase 선택 임무)</td><td>초대 문자가 오면 미루지 마세요. 석양 전까지입니다</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch4">에디 아코스타 파티</a></td><td>둘 중 한 명</td><td>초대 시점은 자유 — 한 명만 참석</td><td>석양 전까지. 지나가면 다시 초대되지 않습니다</td></tr>
+    <tr><td>65</td><td><a href="/gta6/guides/another-life/" style="color:var(--cyan);font-weight:700">또 다른 삶</a></td><td>루시아</td><td>오션 비치 직후 자동</td><td>벅미 블랙 한도 $2,000,000 · 도전과제</td></tr>
+    <tr><td>66</td><td><a href="/gta6/guides/company-cars/" style="color:var(--cyan);font-weight:700">법인 차량</a></td><td>공용</td><td>또 다른 삶 완료 · 호텔 로비 산티노</td><td>개인 차량 2대</td></tr>
+    <tr><td>67</td><td><a href="/gta6/guides/lawyer-up/" style="color:var(--cyan);font-weight:700">변호사 선임</a></td><td>공용</td><td>법인 차량 후 발렌티나 전화</td><td>없음 · 두 미션 연락</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch4">셰이나 데리러 가기</a></td><td>루시아</td><td>변호사 선임 이후 모래시계 — 햄릿 근처</td><td>장물로 최대 약 $6,500. 모래시계가 뜨면 그 자리에서</td></tr>
+    <tr><td>68</td><td><a href="/gta6/guides/party-hard/" style="color:var(--cyan);font-weight:700">파티 하드</a></td><td>공용</td><td>변호사 선임 후 발렌티나 연락</td><td>수임료 $75,000 목표</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch4">불량 기사! (Bad Driver!)</a></td><td class="np">—</td><td>파티 하드 이후 안드레아 연락 — 목표는 펠리페 찾기</td><td>죽이면 $20,000, 살리면 펠리페의 차. <b>파워 플레이 시작 시 소멸</b></td></tr>
+    <tr><td>69</td><td><a href="/gta6/guides/heavy-lifting/" style="color:var(--cyan);font-weight:700">쇠질</a></td><td>공용</td><td>변호사 선임 후 라울 연락</td><td>라울 후속 계획 해금</td></tr>
+    <tr><td>70</td><td><a href="/gta6/guides/photo-shoot/" style="color:var(--cyan);font-weight:700">사진/촬영</a></td><td>제이슨<span class="nw">·루시아</span></td><td>파티 하드 후 드레콴 연락</td><td>$6,000(PowerPyx)</td></tr>
+    <tr><td>71</td><td><a href="/gta6/guides/making-gainz/" style="color:var(--cyan);font-weight:700">득근</a></td><td>루시아</td><td>쇠질 완료 · 라울 연락</td><td>아약스 짐 갈래 해금</td></tr>
+    <tr class="opt-row"><td class="opt-no">선택</td><td><span class="mb miss">⚠️ 놓치면 소멸</span><a href="/gta6/guides/missables/#ch4">공개 데이트 제한</a></td><td>제이슨<span class="nw">·루시아</span></td><td>득근 이후 VCIA 테이크다운까지 호텔 스위트에서만</td><td>관계도 작업은 이 전에 끝내 두세요</td></tr>
+    <tr><td>72</td><td><a href="/gta6/guides/blood-sweat-and-gear/" style="color:var(--cyan);font-weight:700">피와 땀과 장비</a></td><td>루시아</td><td>득근 완료</td><td>아마추어 쇼 연결</td></tr>
+    <tr><td>73</td><td><a href="/gta6/guides/too-much-baggage/" style="color:var(--cyan);font-weight:700">수하물 초과</a></td><td>제이슨</td><td>득근 완료 · VCIA 공항 출입구</td><td>공항 조사 완료</td></tr>
+    <tr><td>74</td><td><a href="/gta6/guides/watch-it/" style="color:var(--cyan);font-weight:700">잘 좀 보시계</a></td><td>제이슨</td><td>득근 이후 · 워싱턴섬 매장 위층</td><td>의상 비용 · 야행 선행</td></tr>
+    <tr><td>75</td><td><a href="/gta6/guides/cash-injections/" style="color:var(--cyan);font-weight:700">자금 투입</a></td><td>루시아</td><td>아마추어 쇼 완료 후 네이트 통화</td><td>더러운 작업 해금</td></tr>
+    <tr><td>76</td><td><a href="/gta6/guides/amateur-hour/" style="color:var(--cyan);font-weight:700">아마추어 쇼</a></td><td>루시아</td><td>피와 땀과 장비 완료</td><td>네이트 연락 · 현금 표기 갈림</td></tr>
+    <tr><td>77</td><td><a href="/gta6/guides/dirty-work/" style="color:var(--cyan);font-weight:700">더러운 작업</a></td><td>공용</td><td>수하물 초과 + 자금 투입 완료</td><td>네이트 후속 대기</td></tr>
+    <tr><td>78</td><td><a href="/gta6/guides/adventures-in-babysitting/" style="color:var(--cyan);font-weight:700">야행</a></td><td>제이슨</td><td>득근 후 경호 연락 · 스타피시섬</td><td>라파 납치 연락</td></tr>
+    <tr><td>79</td><td><a href="/gta6/guides/fresh-evidence/" style="color:var(--cyan);font-weight:700">따끈따끈한 증거</a></td><td>제이슨</td><td>잘 좀 보시계 + 야행 완료</td><td>$10,000</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="deadline-band">
+  <span class="k">🚧 마감선 — 파워 플레이 시작 전</span>
+  <p><b>불량 기사!</b>는 파워 플레이를 시작하면 목록에서 사라집니다.</p>
+</div>
+<div class="tbl-wrap">
+<table class="mt mt-pre">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>선행 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>80</td><td><a href="/gta6/guides/power-play/" style="color:var(--cyan);font-weight:700">파워 플레이</a></td><td>루시아<span class="nw">·제이슨</span></td><td>더러운 작업 + 애들 장난 후 네이트 연락</td><td>$40,000 · 준비 네 갈래</td></tr>
+    <tr><td>81</td><td><a href="/gta6/guides/childs-play/" style="color:var(--cyan);font-weight:700">애들 장난</a></td><td>공용</td><td>야행 후 라파 연락 · 남은 일정 완료</td><td>$30,000 · Family Matters</td></tr>
+    <tr><td>82</td><td><a href="/gta6/guides/headliners/" style="color:var(--cyan);font-weight:700">헤드라이너</a></td><td>공용</td><td>드레콴 파티 연락 · 클럽 VYB</td><td>최대 약 $50,000 · DWNFALL</td></tr>
+    <tr><td>83</td><td><a href="/gta6/guides/close-surveillance/" style="color:var(--cyan);font-weight:700">밀착 감시</a></td><td>제이슨</td><td>파워 플레이 후 카림 연락</td><td>프로페셔널 보너스</td></tr>
+    <tr><td>84</td><td><a href="/gta6/guides/delivery-method/" style="color:var(--cyan);font-weight:700">배달 방식</a></td><td>제이슨</td><td>파워 플레이 이후 · 크로스타운 작전실</td><td>공항 준비 한 건</td></tr>
+    <tr><td>85</td><td><a href="/gta6/guides/team-building/" style="color:var(--cyan);font-weight:700">팀워크 다지기</a></td><td>루시아</td><td>파워 플레이 후 코델 연락</td><td>공항 준비 · 현금 없음</td></tr>
+    <tr><td>86</td><td><a href="/gta6/guides/fully-catered/" style="color:var(--cyan);font-weight:700">케이터링 서비스</a></td><td>공용</td><td>파워 플레이 후 라울 연락</td><td>공항 습격 차량</td></tr>
+    <tr><td>87</td><td><a href="/gta6/guides/vcia-takedown/" style="color:var(--cyan);font-weight:700">VCIA 테이크다운</a></td><td>공용</td><td>공항 준비 네 건 + 헤드라이너</td><td>$250,000</td></tr>
+    <tr><td>88</td><td><a href="/gta6/guides/tie-up-loose-ends/" style="color:var(--cyan);font-weight:700">뒷정리</a></td><td>공용</td><td>VCIA 테이크다운 완료</td><td>호텔 프런트 메시지</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="deadline-band">
+  <span class="k">🚧 마감선 — 석양 시작 전</span>
+  <p>석양을 시작하면 챕터 5까지 <b>자유 탐험이 막힙니다</b>. 셰이나 데리러 가기 · Pool Day · 에디 아코스타 파티 · 베이사이드 키패드가 여기서 닫힙니다.</p>
+</div>
+<div class="tbl-wrap">
+<table class="mt mt-pre">
+  <thead><tr><th>#</th><th>미션</th><th>플레이</th><th>선행 조건</th><th>보상</th></tr></thead>
+  <tbody>
+    <tr><td>89</td><td><a href="/gta6/guides/sunset/" style="color:var(--cyan);font-weight:700">석양</a></td><td>공용</td><td>공항 습격 후 호텔 메시지</td><td>모든 것의 원점 자동</td></tr>
+    <tr><td>90</td><td><a href="/gta6/guides/starting-from-zero/" style="color:var(--cyan);font-weight:700">모든 것의 원점</a></td><td>공용</td><td>석양 직후 자동</td><td>Top of the World, Ma · 챕터 5</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ch-link">불량 기사!는 <b>파워 플레이</b> 전, 셰이나·Pool Day·에디 파티는 <b>석양</b> 전이 마감입니다 · <a href="/gta6/guides/missables/#ch4">챕터 4 놓치면 소멸 체크리스트 ↗</a></p>
   </div>
 </details>
 
-<details class="gacc">
+<details class="gacc" id="ch5">
   <summary><span class="n">05</span>챕터 5 · 엔딩 <span class="cnt zero">0편 · 업데이트 예정</span></summary>
   <div class="acc-body">
     <p>챕터 5는 엔딩까지 포함해 스포일러 범위를 정한 뒤 공개합니다. 순서와 조건을 확인하는 대로 이 자리에 채웁니다.</p>
   </div>
 </details>
 
-<details class="gacc">
+<details class="gacc" id="loc-guides">
   <summary><span class="n">06</span>위치·차량 공략 <span class="cnt">9편</span></summary>
-  <div class="acc-body">
+<div class="acc-body">
     <p>방탄차 3종과 군용 험비, 85' 센티넬, 바네사 노트북 히든미션, 은닉물 가방 복사, 뚫어뻥, 랜디 위시리스트 17대입니다.</p>
     <div class="cards">
 <a class="gcard" href="/gta6/guides/bulletproof-car/">
@@ -438,11 +591,12 @@
   </div>
 </details>
 
-<details class="gacc">
+<details class="gacc" id="how-to-read">
   <summary><span class="n">07</span>읽는 방법 <span class="cnt">안내</span></summary>
   <div class="acc-body">
     <ul>
-      <li><b>지도 핀</b> — 각 글 위쪽의 <b>지도에서 위치 보기</b> 버튼은 공략 허브의 같은 지점으로 이동합니다. 핀을 누르면 위치 메모와 함께 상세 카드가 열립니다.</li>
+      <li><b>지도 핀</b> — 각 글 위쪽의 <b>지도에서 위치 보기</b> 버튼은 공략 지도(<a href="/gta6/" style="color:var(--cyan);font-weight:700">/gta6/</a>)의 같은 지점으로 이동합니다. 핀을 누르면 위치 메모와 함께 상세 카드가 열립니다.</li>
+      <li><b>⚠️ 놓치면 소멸</b> — 앰버 줄과 마감선(🚧)이 챕터마다 어디까지가 마감인지 보여 줍니다. 항목만 따로 모은 <a href="/gta6/guides/missables/" style="color:var(--cyan);font-weight:700">체크리스트</a>도 있습니다.</li>
       <li><b>확인일</b> — 글마다 정보를 확인한 날짜를 적었습니다. GTA 6은 패치로 차량 스폰·등록 조건이 바뀔 수 있어, 확인일이 오래된 글은 본문 맨 아래 원문 링크로 최신 상태를 함께 봐 주세요.</li>
       <li><b>실패 시 복구</b> — 미션 재도전이 없어 되돌릴 수 없는 경우와, 다시 시도할 수 있는 경우를 나눠 적었습니다.</li>
       <li><b>오류 제보</b> — 위치나 금액이 다르면 <a href="/contact/" style="color:var(--cyan);font-weight:700">문의 페이지</a>로 알려 주세요. 확인 후 본문에 정정일과 함께 반영합니다.</li>
@@ -452,7 +606,7 @@
 
 <div class="note tip">
   <span class="t">함께 보기</span>
-  <p>스토리는 <a href="/gta6/guides/story/" style="color:var(--cyan);font-weight:700">메인 미션 공략</a>에 프롤로그부터 순서대로 정리했습니다. 지도 핀과 수집품 8,555개는 <a href="/gta6/" style="color:var(--cyan);font-weight:700">GTA 6 공략 허브</a>에서, 차량 위치만 빠르게 찾을 때는 허브의 <b>히든 차량</b> 탭이 더 편합니다.</p>
+  <p>지도 핀과 수집품 8,555개는 <a href="/gta6/" style="color:var(--cyan);font-weight:700">GTA 6 공략 지도</a>에서 봅니다. 놓치면 소멸 항목만 따로 모은 <a href="/gta6/guides/missables/" style="color:var(--cyan);font-weight:700">놓치면 못 하는 미션 체크리스트</a>, 차량 위치만 빠르게 찾을 때는 공략 지도의 <b>히든 차량</b> 목록이 더 편합니다.</p>
 </div>
 
 </main>
@@ -474,9 +628,8 @@
 <footer class="foot">
   <div class="links">
     <a href="/">홈</a>
-    <a href="/gta6/">GTA 6 공략 허브</a>
-    <a href="/gta6/guides/">웹 공략 가이드</a>
-    <a href="/gta6/guides/story/">메인 미션 공략</a>
+    <a href="/gta6/">GTA 6 공략 지도</a>
+    <a href="/gta6/guides/">공략 가이드</a>
     <a href="/gta6/guides/missables/">놓치면 못 하는 미션</a>
     <a href="/about/">소개</a>
     <a href="/contact/">문의</a>

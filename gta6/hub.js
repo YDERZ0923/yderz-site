@@ -962,8 +962,14 @@ function openDataPin(i, opts){
   저장 — 체크 항목별로 키 하나 (덮어쓰기 사고 방지)
 ============================================================ */
 var STORE_PREFIX = "gta6.v1.";
-var CHECK_IDS = POSTS.filter(function(p){return p.check;}).map(function(p){return p.id;});
-var state = {tab:"all", ch:"all", region:"all", type:"all", q:"", hideFound:false,
+/* 진행 상태는 이 페이지에 실제로 보이는 것만 센다 — 카드(차량·팁)와 지도 핀.
+   스토리 글은 공략 가이드로 넘어갔으므로, 지도에 핀이 걸린 글만 남긴다. */
+var PIN_POSTS = {};
+PINS.forEach(function(p){ PIN_POSTS[p.post] = true; });
+var CHECK_IDS = POSTS.filter(function(p){
+  return p.check && (p.tab !== "story" || PIN_POSTS[p.id]);
+}).map(function(p){return p.id;});
+var state = {region:"all", type:"all", q:"", hideFound:false,
              pinCat:{vehicle:true, story:true, tip:true}, grp:{randy:true, bulletproof:true}, solo:null, selectedPin:null};
 var view = {scale:1, x:0, y:0};
 
@@ -1025,12 +1031,6 @@ function chipHtml(label, value, active, n, attr){
   return '<button class="chip" type="button" ' + attr + '="' + esc(value) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
          esc(label) + (n !== null ? ' <span class="n">' + n + '</span>' : '') + '</button>';
 }
-function renderChapterChips(){
-  var m = countBy("ch");
-  var html = chipHtml("전체", "all", state.ch === "all", POSTS.filter(function(p){return p.tab==="story";}).length, "data-ch");
-  ["1","2","3","4"].forEach(function(c){ html += chipHtml("챕터" + c, c, state.ch === c, m[c] || 0, "data-ch"); });
-  document.getElementById("chChips").innerHTML = html;
-}
 function renderRegionChips(){
   var m = countBy("region");
   var all = POSTS.filter(function(p){return p.tab === "vehicle";});
@@ -1055,31 +1055,6 @@ function renderTypeChips(){
 /* ============================================================
   스토리 / 카드 렌더
 ============================================================ */
-function renderStory(){
-  var list = POSTS.filter(function(p){
-    if(p.tab !== "story") return false;
-    if(state.ch !== "all" && p.ch !== state.ch) return false;
-    return matches(p);
-  });
-  document.getElementById("storyList").innerHTML = list.map(function(p){
-    var done = !!DONE[p.id];
-    var ep = p.epLabel || ((typeof p.ep === "number") ? "EP " + p.ep : p.ep);
-    return '<article class="row' + (done ? " done" : "") + '" data-card="' + p.id + '">' +
-      '<button class="check" type="button" aria-pressed="' + (done ? "true" : "false") + '" data-check="' + p.id + '" aria-label="' + esc(p.title) + ' 완료 표시">' + checkSvg() + '</button>' +
-      '<div class="row-main">' +
-        '<div class="row-top"><span class="badge ch' + p.ch + '">챕터 ' + p.ch + '</span><span class="ep">' + esc(ep) + '</span></div>' +
-        '<h3 class="row-title">' + esc(p.title) + '</h3>' +
-        '<p class="row-sum">' + esc(p.sum) + '</p>' +
-        '<div class="row-foot">' +
-          '<div class="tags">' + p.tags.map(function(t){return '<span class="tag">' + esc(t) + '</span>';}).join("") + '</div>' +
-          '<a class="go" href="' + p.url + '" target="_blank" rel="noopener">상세 공략 ' + arrowSvg() + '</a>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  }).join("");
-  document.getElementById("storyEmpty").classList.toggle("hide", list.length > 0);
-  return list.length;
-}
 
 /* 블로그 글이면 '블로그', 자체 웹 가이드면 '웹'으로 표기 */
 function linkWord(p){
@@ -1166,7 +1141,6 @@ function renderCounts(){
     var el = document.querySelector('[data-cnt="' + k + '"]');
     if(el) el.textContent = map[k];
   });
-  document.getElementById("storyCount").textContent = story + "편";
   document.getElementById("hiddenCount").textContent = veh + "개";
   document.getElementById("tipCount").textContent = tip + "편";
   document.getElementById("mapCount").textContent = mdNum(PINS.length + MD_PINS.length) + "핀";
@@ -1176,14 +1150,6 @@ function renderCounts(){
   POSTS.forEach(function(p){ seen[p.url] = true; });
   document.getElementById("footTotal").textContent = Object.keys(seen).length;
   document.getElementById("footPins").textContent = mdNum(PINS.length + MD_PINS.length);
-}
-function renderSections(){
-  var map = {"#map":"map", "#story":"story", "#hidden":"vehicle", "#tips":"tip"};
-  Object.keys(map).forEach(function(sel){
-    var el = document.querySelector(sel);
-    if(!el) return;
-    el.classList.toggle("hide", state.tab !== "all" && state.tab !== map[sel]);
-  });
 }
 
 /* ============================================================
@@ -1806,18 +1772,6 @@ document.addEventListener("click", function(e){
   if(state.hideFound && on) renderHidden();
 });
 
-/* 탭 */
-document.getElementById("tabs").addEventListener("click", function(e){
-  var btn = e.target.closest("[data-tab]");
-  if(!btn) return;
-  state.tab = btn.getAttribute("data-tab");
-  document.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-  renderSections();
-  var md = document.getElementById("mapDetail");
-  if(md) md.classList.remove("open");
-  if(state.tab === "map"){ applyView(); }
-  window.scrollTo({top:0, behavior:"smooth"});
-});
 
 /* 지도 필터 (YDERZ 핀) */
 function syncFilterChips(){
@@ -1904,22 +1858,6 @@ document.getElementById("catToggle").addEventListener("click", function(){
   panel.classList.toggle("hide", !open);
   this.setAttribute("aria-expanded", open ? "true" : "false");
 });
-/* 웹 공략 가이드 64편 — 기본 접힌 아코디언 */
-(function(){
-  var strip = document.getElementById("guides");
-  var btn = document.getElementById("gsToggle");
-  var body = document.getElementById("gsBody");
-  if(!strip || !btn || !body) return;
-  function setOpen(open){
-    strip.classList.toggle("is-open", open);
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if("inert" in body) body.inert = !open;
-  }
-  setOpen(false);
-  btn.addEventListener("click", function(){ setOpen(!strip.classList.contains("is-open")); });
-  /* /gta6/#guides 로 들어오면 펼친 채로 보여 줍니다 */
-  if(location.hash === "#guides") setOpen(true);
-})();
 document.getElementById("mdAll").addEventListener("click", function(){
   MD_CATS.forEach(function(c, ci){ md.on[ci] = true; });
   syncCatChips(); drawData();
@@ -1955,10 +1893,6 @@ document.addEventListener("click", function(e){
 });
 
 /* 칩 */
-document.getElementById("chChips").addEventListener("click", function(e){
-  var btn = e.target.closest("[data-ch]"); if(!btn) return;
-  state.ch = btn.getAttribute("data-ch"); renderChapterChips(); renderStory();
-});
 document.getElementById("regionChips").addEventListener("click", function(e){
   var btn = e.target.closest("[data-region]"); if(!btn) return;
   state.region = btn.getAttribute("data-region"); renderRegionChips(); renderHidden();
@@ -1980,12 +1914,12 @@ qEl.addEventListener("input", function(){
   state.q = qEl.value.trim();
   qBox.classList.toggle("has-value", state.q.length > 0);
   if(state.solo){ state.solo = null; syncFilterChips(); }
-  renderStory(); renderHidden(); renderTips(); renderPins();
+  renderHidden(); renderTips(); renderPins();
   renderMdResults(); updateMdCount(); drawData();
 });
 document.getElementById("qClear").addEventListener("click", function(){
   qEl.value = ""; state.q = ""; qBox.classList.remove("has-value");
-  renderStory(); renderHidden(); renderTips(); renderPins();
+  renderHidden(); renderTips(); renderPins();
   renderMdResults(); updateMdCount(); drawData(); qEl.focus();
 });
 
@@ -2012,7 +1946,6 @@ resetBtn.addEventListener("click", function(){
 });
 
 /* 시작 */
-renderChapterChips();
 renderRegionChips();
 renderTypeChips();
 renderGroupChips();
@@ -2020,8 +1953,6 @@ renderCatChips();
 renderQuickChips();
 updateMdCount();
 renderCounts();
-renderSections();
-renderStory();
 renderHidden();
 renderTips();
 renderDash();
@@ -2031,7 +1962,7 @@ applyView();
 
 /* ============================================================
   딥링크 — index.html?pin=bulletproof-car
-  지도 탭을 열고 해당 핀으로 부드럽게 이동한 뒤 상세 카드를 연다.
+  지도로 이동해 해당 핀을 부드럽게 확대한 뒤 상세 카드를 연다.
 ============================================================ */
 (function deepLink(){
   var key = null;
@@ -2042,13 +1973,8 @@ applyView();
   }
   var pin = findPin(key);
   if(!pin) return;
-  state.tab = "map";
-  document.querySelectorAll("[data-tab]").forEach(function(b){
-    b.setAttribute("aria-pressed", b.getAttribute("data-tab") === "map" ? "true" : "false");
-  });
   state.pinCat = {vehicle:true, story:true, tip:true};
   document.querySelectorAll("[data-mf]").forEach(function(b){ b.setAttribute("aria-pressed", "true"); });
-  renderSections();
   renderPins();
   renderCounts();
   window.setTimeout(function(){
