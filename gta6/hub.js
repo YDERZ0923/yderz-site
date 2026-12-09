@@ -1615,8 +1615,8 @@ function drawVecScene(tx, ty, s){
   }
   /* 해안선 — land 조각마다 생기는 이음매가 보이지 않도록, 외곽 스트로크를
      land 채우기 아래에 깔아 바깥쪽 테두리만 남긴다 */
-  c.strokeStyle = VC.coast;
-  c.lineWidth = 2 * Math.min(24, Math.max(0.45, 0.45 * fx)) / fx;
+  c.strokeStyle = "rgba(16,46,54,.55)";
+  c.lineWidth = 1.6 / fx;               /* 화면 1.6px 고정 — 확대해도 해안선이 두꺼워지지 않게 */
   c.lineJoin = "round";
   c.beginPath();
   for(var i = 0; i < P.land.length; i++){
