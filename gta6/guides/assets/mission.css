@@ -12,3 +12,4 @@
 .ch3list a,.chlist a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink-dim);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 10px;white-space:nowrap}
 .ch3list a:hover,.chlist a:hover{color:var(--ink);border-color:rgba(56,225,196,.40);background:var(--card-hi)}
 .ch3list a .n,.chlist a .n{color:var(--ink-mute);font-size:10.5px;font-variant-numeric:tabular-nums}
+.chlist a[aria-current]{color:var(--cyan);border-color:rgba(56,225,196,.55);background:rgba(56,225,196,.10)}
