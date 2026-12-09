@@ -203,7 +203,7 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 
 /* 섹션 접기 — 지도 아래 목록(메인 미션·히든 미션·차량·무기·팁)은 기본 접힘 */
 .sacc{border:1px solid var(--line-soft);background:var(--card);border-radius:var(--r-md);overflow:hidden;transition:border-color .16s}
-.sacc>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 16px;min-height:52px}
+.sacc>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px 13px 12px 16px;min-height:52px}
 .sacc>summary::-webkit-details-marker{display:none}
 .sacc>summary:hover{background:var(--card-hi)}
 .sacc>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
@@ -211,10 +211,20 @@ section.block{padding:26px 0 6px;scroll-margin-top:150px}
 .sacc>summary .tog{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--ink-mute)}
 .sacc>summary .tog::before{content:"펼치기"}
 .sacc[open]>summary .tog::before{content:"접기"}
-.sacc>summary::after{content:"▾";margin-left:9px;font-size:11px;color:var(--ink-dim);transition:transform .2s}
+.sacc>summary::after{
+  content:"";flex:0 0 auto;margin-left:9px;
+  width:28px;height:28px;border-radius:50%;
+  background-color:rgba(56,225,196,.13);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.4 5.9 8 10.4l4.6-4.5' fill='none' stroke='%2338e1c4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:17px 17px;
+  border:1px solid rgba(56,225,196,.45);
+  transition:transform .2s,background-color .2s,border-color .2s;
+}
+.sacc>summary:hover::after{background-color:rgba(56,225,196,.22);border-color:rgba(56,225,196,.7)}
+.sacc[open]>summary .tog{color:var(--cyan)}
 .sacc[open]{border-color:var(--line)}
 .sacc[open]>summary{border-bottom:1px solid var(--line-soft)}
-.sacc[open]>summary::after{transform:rotate(180deg);color:var(--cyan)}
+.sacc[open]>summary::after{transform:rotate(180deg);background-color:rgba(56,225,196,.26);border-color:rgba(56,225,196,.85)}
 .sacc-body{padding:14px 16px 18px}
 .sacc-body .subh{margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
 .sacc-body .subh:not(:first-child){margin-top:16px}

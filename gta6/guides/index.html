@@ -23,11 +23,21 @@
 <link rel="apple-touch-icon" href="/assets/yderz-icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-.gacc{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:0 0 12px;overflow:hidden}
-.gacc>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:15px 17px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.gacc{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:0 0 12px;overflow:hidden;scroll-margin-top:64px}
+.gacc>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:14px 13px 14px 17px;font-weight:800;font-size:16px;letter-spacing:-.01em}
 .gacc>summary::-webkit-details-marker{display:none}
-.gacc>summary::after{content:"▾";margin-left:auto;font-size:11px;color:var(--ink-dim);transition:transform .2s}
-.gacc[open]>summary::after{transform:rotate(180deg);color:var(--cyan)}
+/* 접힘 화살표 — 28px 원형 배지 안의 굵은 셰브론. 모바일에서도 한눈에 보이게 */
+.gacc>summary::after{
+  content:"";flex:0 0 auto;margin-left:auto;
+  width:28px;height:28px;border-radius:50%;
+  background-color:rgba(56,225,196,.13);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.4 5.9 8 10.4l4.6-4.5' fill='none' stroke='%2338e1c4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:17px 17px;
+  border:1px solid rgba(56,225,196,.45);
+  transition:transform .2s,background-color .2s,border-color .2s;
+}
+.gacc>summary:hover::after{background-color:rgba(56,225,196,.22);border-color:rgba(56,225,196,.7)}
+.gacc[open]>summary::after{transform:rotate(180deg);background-color:rgba(56,225,196,.26);border-color:rgba(56,225,196,.85)}
 .gacc>summary:hover{background:var(--card-hi)}
 .gacc>summary .n{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-mute);font-variant-numeric:tabular-nums}
 .gacc>summary .cnt{font-size:11px;font-weight:800;color:var(--cyan);border:1px solid rgba(56,225,196,.36);border-radius:99px;padding:2px 9px}
@@ -214,7 +224,7 @@ p.ch-link b{color:var(--ink-dim)}
   <b>선택</b>은 자유롭게 하는 사이드, <b>—</b>는 그 미션 안에서만 얻는 물건입니다.
 </p>
 
-<details class="gacc" id="ch1-missions" open>
+<details class="gacc" id="ch1-missions">
   <summary><span class="n">01</span>프롤로그 &amp; 챕터 1 <span class="cnt">22편</span></summary>
   <div class="acc-body">
     <p>프롤로그와 챕터 1 「Just Like Paradise」의 메인 미션 22개입니다. 미션마다 위치 → 선행 조건 → 단계별 순서 → 성공 확인 → 실패 복구 → 이전·다음 미션까지 같은 틀입니다.</p>
@@ -630,6 +640,15 @@ p.ch-link b{color:var(--ink-dim)}
   }
   window.addEventListener('hashchange', openTarget);
   openTarget();
+  // 상단 점프 칩 — 같은 해시를 다시 눌러도 해당 아코디언이 열리도록
+  Array.prototype.forEach.call(document.querySelectorAll('.jump a[href^="#"]'), function(a){
+    a.addEventListener('click', function(){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(!el) return;
+      var d = el.closest('details');
+      if(d){ d.open = true; }
+    });
+  });
 })();
 </script>
 <footer class="foot">
