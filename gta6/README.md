@@ -218,3 +218,11 @@ cd <yderz-site 체크아웃> && git add -A && git commit -m "지도·공략 갱�
 - YDERZ 핀은 지명 기준 근사 위치이며, 정확한 좌표·동선은 각 글의 지도 이미지를 봐야 합니다.
 - Open GTA 6 Map 핀은 도로망 기준으로 보정했지만 근사 위치입니다. 수면에 떨어지는 핀 10%는 수중 발견물·낚시·운석처럼 원래 물/해안인 항목이 대부분입니다.
 - 확인한 공략 26편(항목 27개, 뚫어뻥 카드가 4편과 같은 주소)만 링크했습니다. 추정 URL은 넣지 않았습니다.
+
+## 2026-12-09 외부 공략 사이트 스크린샷 일괄 제거 (애드센스 심사 대비)
+
+- **이유**: GTA BOOM 이용약관이 비상업용 전용이고, PowerPyx·GTA Base 등 외부 공략 사이트 캡처를 그대로 쓴 페이지는 애드센스 심사에서 위험합니다. 사용자와 협의해 웹 공략집에서는 외부 사이트 스크린샷을 전부 뺐습니다.
+- **제거 범위**: `<figure class="shotfig">` 안의 외부 캡처 `<img>` 57개 블록 + 혼합 figure의 외부 컷 3장, 이미지 파일 99개(`git rm`). ep18~ep21 계열은 파일 안에 `출처: GTA BOOM` 워터마크가 찍혀 있었고, ep1~ep17 계열도 블로그 원고 기준 `이미지: PowerPyx`·`GTA BOOM` 표기가 확인된 컷입니다.
+- **남긴 이미지**: 사용자가 직접 플레이한 영상·스크린샷에서 뽑은 컷(`bulletproof-car`, `bourbon-windsor`, `zorusso`, `sentinel-85`, `humvee`, `money-glitch`, `hidden-mission`, `randy-wishlist`), 자체 제작 인포그래픽 카드(`coffee-break`, `impounded-vehicle`, `girls-trip`, `daily-driver`, `moses`, `slam-dunk-2`, `hit-*-2`, `prologue-1`), 페이지 안 인라인 SVG 약도, 80배 지도·자체 OG 카드.
+- **OG 교체**: 외부 캡처를 `og:image`로 쓰던 51개 페이지는 챕터4와 같은 자체 카드(`{slug}-og.jpg`, 1200×630, 배경 `map-leonida-low.jpg`)로 바꿨습니다. 생성 스크립트는 `work/gta6-clean/gen_og.py`(워크스페이스).
+- **원칙(앞으로)**: 외부 공략 사이트 스크린샷은 웹 본문·OG에 넣지 않습니다. 새 미션 페이지를 만들 때는 인라인 SVG 약도 + 자체 OG 카드만 쓰고, 사진이 필요하면 사용자가 직접 찍은 컷을 받아 넣습니다.
