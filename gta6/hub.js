@@ -1503,7 +1503,7 @@ function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js?v=20261209map5";
+  sc.src = "map-vector.js?v=20261209map6";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
@@ -1595,6 +1595,22 @@ function drawVecScene(tx, ty, s){
   var bx0 = x0 / VU - 4, bx1 = x1 / VU + 4, by0 = y0 / VU - 4, by1 = y1 / VU + 4;
   var P = VEC.poly, R = VEC.road;
 
+  /* 육지 안쪽 물(호수·운하)을 연안색으로 먼저 깔아, 밴드가 못 덮는 틈이
+     바탕 바다색으로 보이지 않게 한다 */
+  if(VEC.pond){
+    var PD = VEC.pond;
+    c.fillStyle = VC.seaBands[0];
+    for(var pi = 0; pi < PD.length; pi++){
+      var pe = PD[pi];
+      if(pe[2] < bx0 || pe[0] > bx1 || pe[3] < by0 || pe[1] > by1) continue;
+      c.beginPath();
+      var pr = pe[4];
+      c.moveTo(pr[0] * VU, pr[1] * VU);
+      for(var pk = 2; pk < pr.length; pk += 2) c.lineTo(pr[pk] * VU, pr[pk + 1] * VU);
+      c.closePath();
+      c.fill();
+    }
+  }
   /* 수심 밴드 — 1배 지도와 같은 단계색(먼 바다 → 연안) */
   if(VEC.sea){
     var SB = VEC.sea;
