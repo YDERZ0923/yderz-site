@@ -1503,7 +1503,7 @@ function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js?v=20261209map";
+  sc.src = "map-vector.js?v=20261209map3";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
@@ -1539,12 +1539,14 @@ function vecSeaLayer(c, list, color, u, bx0, by0, bx1, by1){
   for(var i = 0; i < list.length; i++){
     var e = list[i];
     if(e[2] < bx0 || e[0] > bx1 || e[3] < by0 || e[1] > by1) continue;
-    var ring = e[4];
     c.beginPath();
-    c.moveTo(ring[0] * u, ring[1] * u);
-    for(var k = 2; k < ring.length; k += 2) c.lineTo(ring[k] * u, ring[k + 1] * u);
-    c.closePath();
-    c.fill();
+    for(var r = 4; r < e.length; r++){
+      var ring = e[r];
+      c.moveTo(ring[0] * u, ring[1] * u);
+      for(var k = 2; k < ring.length; k += 2) c.lineTo(ring[k] * u, ring[k + 1] * u);
+      c.closePath();
+    }
+    c.fill("evenodd");   /* 안쪽 해안선은 구멍으로 남긴다 */
   }
 }
 
