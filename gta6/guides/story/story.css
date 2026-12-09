@@ -123,3 +123,115 @@ p.ch-link b{color:var(--ink-dim)}
   .tbl-wrap table{font-size:12px}
   .tbl-wrap th,.tbl-wrap td{padding:6px 5px}
 }
+
+/* ============================================================
+   모바일 순서표 — 5칸 표를 카드 행으로 바꿔 세로 꺾임을 없앤다
+   구간: 640px 이하 / 데스크톱은 위의 5열 표를 그대로 쓴다
+   ============================================================ */
+@media (max-width:640px){
+  .tbl-wrap table.mt{
+    display:block;width:100%;min-width:0;
+    border-collapse:separate;border-spacing:0;font-size:13px;
+  }
+  .mt thead{display:none}
+  .mt tbody{display:block}
+  .mt tbody tr{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"no name play" "cond cond cond" "rew rew rew";
+    align-items:baseline;column-gap:8px;row-gap:4px;
+    margin:0 0 8px;padding:10px 12px 11px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+  }
+  .mt tbody tr:last-child{margin-bottom:0}
+  .mt td{display:block;border:0;padding:0;background:none}
+
+  /* 1행 — 번호 · 배지 · 미션명 · 플레이 */
+  .mt td:nth-child(1){
+    grid-area:no;min-width:1.5em;text-align:center;
+    font-size:12px;font-weight:800;color:var(--ink-mute);
+    font-variant-numeric:tabular-nums;line-height:1.75;
+  }
+  .mt td:nth-child(2){
+    grid-area:name;line-height:1.5;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .mt td:nth-child(2)>a{font-size:14px;font-weight:800;line-height:1.45}
+  .mt td:nth-child(2) .mb{
+    display:inline-block;white-space:nowrap;
+    margin:0 5px 0 0;font-size:9.5px;line-height:1.55;vertical-align:1.5px;
+  }
+  .mt td:nth-child(3){
+    grid-area:play;text-align:right;white-space:nowrap;
+    font-size:11px;color:var(--ink-mute);line-height:1.9;
+  }
+
+  /* 2행 — 조건 · 보상 (가로 전체 폭) */
+  .mt td:nth-child(4),.mt td:nth-child(5){
+    font-size:12.5px;line-height:1.55;color:var(--ink-dim);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .mt td:nth-child(4){grid-area:cond}
+  .mt td:nth-child(5){grid-area:rew}
+  .mt td:nth-child(4)::before,.mt td:nth-child(5)::before{
+    display:inline-block;margin:0 6px 0 0;padding:0 5px;
+    font-size:9.5px;font-weight:800;line-height:1.65;color:var(--ink-mute);
+    border:1px solid var(--line);border-radius:4px;vertical-align:1.5px;
+  }
+  .mt td:nth-child(4)::before{content:"조건"}
+  .mt td:nth-child(5)::before{content:"보상"}
+  .mt.mt-pre td:nth-child(4)::before{content:"선행"}
+
+  /* 놓치면 소멸 행 — 앰버 톤 테두리와 왼쪽 라인을 카드에서도 유지 */
+  .mt tbody tr.opt-row{
+    background:rgba(255,196,107,.05);
+    border-color:rgba(255,196,107,.22);
+    border-left:3px solid rgba(255,196,107,.55);
+  }
+  .mt tr.opt-row td{background:none;border:0}
+  .mt tr.opt-row td:nth-child(1){line-height:1.9}
+
+  /* 플레이 인물이 없는 보충 항목은 빈 대시를 숨긴다 */
+  .mt td.np{display:none}
+}
+
+/* 분기 표(지점·선택·결과)도 모바일에서는 카드로 */
+.bt td .sub{display:block}
+@media (max-width:640px){
+  .tbl-wrap table.bt{
+    display:block;width:100%;min-width:0;
+    border-collapse:separate;border-spacing:0;font-size:13px;
+  }
+  .bt thead{display:none}
+  .bt tbody{display:block}
+  .bt tbody tr{
+    display:block;margin:0 0 8px;padding:10px 12px 11px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+  }
+  .bt tbody tr:last-child{margin-bottom:0}
+  .bt td{display:block;border:0;padding:0;background:none}
+  .bt td:nth-child(1){
+    font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.5;
+    margin:0 0 4px;word-break:keep-all;
+  }
+  .bt td:nth-child(1) .sub{display:inline}
+  .bt td:nth-child(1) .sub::before{content:" · ";color:var(--ink-mute)}
+  .bt td:nth-child(2),.bt td:nth-child(3){
+    font-size:12.5px;line-height:1.55;color:var(--ink-dim);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .bt td:nth-child(2){margin:0 0 3px}
+  .bt td:nth-child(2)::before,.bt td:nth-child(3)::before{
+    display:inline-block;margin:0 6px 0 0;padding:0 5px;
+    font-size:9.5px;font-weight:800;line-height:1.65;color:var(--ink-mute);
+    border:1px solid var(--line);border-radius:4px;vertical-align:1.5px;
+  }
+  .bt td:nth-child(2)::before{content:"선택"}
+  .bt td:nth-child(3)::before{content:"결과"}
+}
+
+@media (max-width:380px){
+  .mt tbody tr{padding:9px 10px 10px;column-gap:6px}
+  .mt td:nth-child(2)>a{font-size:13.5px}
+  .mt td:nth-child(3){font-size:10.5px}
+}
