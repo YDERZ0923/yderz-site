@@ -1503,7 +1503,7 @@ function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js?v=20261209map3";
+  sc.src = "map-vector.js?v=20261209map5";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
@@ -1547,6 +1547,11 @@ function vecSeaLayer(c, list, color, u, bx0, by0, bx1, by1){
       c.closePath();
     }
     c.fill("evenodd");   /* 안쪽 해안선은 구멍으로 남긴다 */
+    /* 같은 색으로 살짝 테를 둘러, 해안선과 밴드 사이 틈(바탕 바다색)을 덮는다 */
+    c.strokeStyle = color;
+    c.lineWidth = 3;
+    c.lineJoin = "round";
+    c.stroke();
   }
 }
 
@@ -1615,8 +1620,8 @@ function drawVecScene(tx, ty, s){
   }
   /* 해안선 — land 조각마다 생기는 이음매가 보이지 않도록, 외곽 스트로크를
      land 채우기 아래에 깔아 바깥쪽 테두리만 남긴다 */
-  c.strokeStyle = "rgba(16,46,54,.55)";
-  c.lineWidth = 1.6 / fx;               /* 화면 1.6px 고정 — 확대해도 해안선이 두꺼워지지 않게 */
+  c.strokeStyle = "rgba(16,46,54,.32)";
+  c.lineWidth = 2 / fx;                 /* 화면 2px 고정 — 확대해도 해안선이 두꺼워지지 않게 */
   c.lineJoin = "round";
   c.beginPath();
   for(var i = 0; i < P.land.length; i++){
