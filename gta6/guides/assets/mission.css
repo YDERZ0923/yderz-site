@@ -1,4 +1,4 @@
-/* 챕터3 미션별 페이지 — 이전·다음 미션 이동 */
+/* 챕터2 선택 임무 페이지 — 이전·다음 이동 */
 .pager{display:grid;gap:9px;margin:16px 0 0;padding:0}
 @media (min-width:620px){.pager{grid-template-columns:1fr 1fr}}
 @media (min-width:620px){.pager.one{grid-template-columns:1fr}}
