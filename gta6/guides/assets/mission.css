@@ -13,3 +13,6 @@
 .ch3list a:hover,.chlist a:hover{color:var(--ink);border-color:rgba(56,225,196,.40);background:var(--card-hi)}
 .ch3list a .n,.chlist a .n{color:var(--ink-mute);font-size:10.5px;font-variant-numeric:tabular-nums}
 .chlist a[aria-current]{color:var(--cyan);border-color:rgba(56,225,196,.55);background:rgba(56,225,196,.10)}
+
+/* 긴 영상 ID·경로가 모바일에서 넘치지 않도록 (2026-12-13) */
+.page code{white-space:normal;word-break:break-all;overflow-wrap:anywhere}
