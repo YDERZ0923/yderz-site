@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GTA 6 모제스의 이동수단 공략 — 차량 6대 전달 의뢰 | YDERZ</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6017253577652304" crossorigin="anonymous"></script>
-<meta name="description" content="GTA 6 모제스의 이동수단(Steal Vehicles for Moses) 공략. 차량 6대 위치와 기본 보상 $18,610, 갤러리 사진·WAiNK 확인, 슬림 짐 시동, 왓킨스 정비소 전달, 상태 보너스와 모제스의 설튼까지 정리했습니다.">
+<meta name="description" content="GTA 6 모제스의 이동수단(Steal Vehicles for Moses) 공략. 차량 6대 위치와 기본 보상 $18,610, 갤러리 사진·WAiNK 확인, 슬림 짐 시동, 왓킨스 정비소 전달, 상태 보너스와 모제스의 설튼까지. 1번 요세미티 견인차부터 6번 나이트블레이드 컨테이너 잠입 루트·키패드 2727까지 차량별 상세 동선을 정리했습니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yderz.com/gta6/guides/steal-vehicles-for-moses/">
 <meta name="theme-color" content="#07080c">
@@ -25,6 +25,35 @@
 <link rel="apple-touch-icon" href="/assets/yderz-icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/gta6/guides/assets/mission.css">
+<style>
+table.gt td .ko{display:block;font-size:11.5px;color:var(--ink-mute);margin-top:1px}
+h3[id^="car-"]{font-size:17px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);scroll-margin-top:80px}
+.sp{display:inline-block;font-size:11.5px;font-weight:800;color:var(--cyan);background:rgba(56,225,196,.10);border:1px solid rgba(56,225,196,.30);border-radius:999px;padding:1px 8px;white-space:nowrap}
+@media (max-width:640px){
+  table.gt.stack{display:block;border-collapse:separate;border-spacing:0;min-width:0}
+  table.gt.stack thead{display:none}
+  table.gt.stack tbody{display:block}
+  table.gt.stack tr{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"name sp" "loc sp" "cond cond";
+    column-gap:10px;row-gap:3px;align-items:start;
+    margin:0 0 8px;padding:11px 12px 12px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+  }
+  table.gt.stack tr:last-child{margin-bottom:0}
+  table.gt.stack td{display:block;border:0;padding:0;background:none;font-size:12.5px}
+  table.gt.stack td b{font-size:14px;line-height:1.4}
+  table.gt.stack td:nth-child(1){grid-area:name;color:var(--ink)}
+  table.gt.stack td:nth-child(2){grid-area:loc;font-size:12px;color:var(--ink-mute);line-height:1.5}
+  table.gt.stack td:nth-child(3){grid-area:sp;justify-self:end;white-space:nowrap}
+  table.gt.stack td:nth-child(4){grid-area:cond;margin-top:6px;line-height:1.6}
+  table.gt.stack td:nth-child(4)::before{
+    content:"메모";display:inline-block;margin:0 6px 0 0;padding:0 5px;
+    font-size:9.5px;font-weight:800;line-height:1.7;color:var(--ink-mute);
+    border:1px solid var(--line);border-radius:4px;vertical-align:1.5px;
+  }
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +61,7 @@
     {
       "@type": "Article",
       "headline": "GTA 6 모제스의 이동수단 공략 — 차량 6대 전달 의뢰",
-      "description": "GTA 6 챕터 2 선택 임무 모제스의 이동수단(차량 절도 의뢰 6종)의 위치·보상·진행 순서를 정리한 웹 공략.",
+      "description": "GTA 6 챕터 2 선택 임무 모제스의 이동수단(차량 절도 의뢰 6종)의 위치·보상·진행 순서와 차량별 상세 동선을 정리한 웹 공략.",
       "inLanguage": "ko-KR",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -121,6 +150,7 @@
   <p>데일리 카를 마치면 모제스가 원하는 차를 <b>한 대씩</b> 문자로 보냅니다.</p>
   <p>차량은 정해진 <b>6대</b>이고 순서가 고정입니다. 한 대를 정비소에 넣어야 다음 차 위치가 열립니다.</p>
   <p>기본 보상 합계는 <b>$18,610</b>이고, 차를 긁지 않고 가져가면 <b>상태 보너스</b>가 따로 붙습니다.</p>
+  <p>1번 견인차 회수부터 6번 컨테이너 잠입까지, 차량마다 <b>동선과 주의점</b>을 따로 정리했습니다.</p>
 </div>
 
 <div class="cta-row">
@@ -162,7 +192,16 @@
   <li><b>다음 차</b> — 입금이 끝나면 곧바로 다음 차 문자와 수색 구역이 열립니다.</li>
 </ol>
 
-<h2 id="cars"><span class="num">04</span>차량 6대 — 위치와 보상</h2>
+<h2 id="cars"><span class="num">04</span>차량별 상세 공략</h2>
+<p>여섯 대는 <b>정해진 순서</b>로만 열립니다. 앞 차를 왓킨스에 넣어야 다음 차 위치가 뜨니, 아래 표로 위치와 보상을 먼저 잡고 1번부터 순서대로 내려오세요.</p>
+<ul class="chlist">
+  <li><a href="#car-1"><span class="n">1</span>요세미티 1500</a></li>
+  <li><a href="#car-2"><span class="n">2</span>카린 후토</a></li>
+  <li><a href="#car-3"><span class="n">3</span>아니스 헬리온</a></li>
+  <li><a href="#car-4"><span class="n">4</span>BF 밴디토</a></li>
+  <li><a href="#car-5"><span class="n">5</span>디클라스 바모스</a></li>
+  <li><a href="#car-6"><span class="n">6</span>웨스턴 나이트블레이드</a></li>
+</ul>
 <div class="tbl-wrap">
 <table class="gt stack">
   <thead>
@@ -209,52 +248,171 @@
 </table>
 </div>
 <p>기본 보상 합계는 <b>$18,610</b>입니다. 상태 보너스는 별도라서, 여섯 대 모두 깨끗하게 가져오면 실제 입금은 이보다 큽니다.</p>
+<p class="updated">아래 화면은 2026-12-12 직접 플레이에서 캡처했습니다.</p>
 
-<h3>실플레이 화면</h3>
+<h3 id="car-1">1번 · 디클라스 요세미티 1500</h3>
+<ul class="meta-row">
+  <li>위치 <b>포트 겔혼 남서 · 배스천 스트리트</b></li>
+  <li>보상 <b>$1,850</b></li>
+  <li class="diff-하">난이도 <b>하</b></li>
+  <li>소요 <b>3~5분</b></li>
+</ul>
+<p>수색 구역에 들어서면 차는 <b>이미 견인차에 걸려</b> 빠져나가는 중입니다. 차를 직접 훔치는 게 아니라 견인차를 세우고 화물을 내리는 작업이라, 순서만 알면 여섯 대 중 가장 빨리 끝납니다.</p>
+<ol class="steps">
+  <li><span class="st">갤러리로 사진 확인</span><span class="sd">수색 원(포트 겔혼 남서쪽 주택가)에 들어가면 <b>GALLERY</b> 프롬프트가 뜹니다. 사진으로 요세미티 1500의 색과 형태를 확인하고, 수색 구역 <b>동쪽 진입로</b>에 세워진 견인차를 찾습니다.</span></li>
+  <li><span class="st">견인차 세우기</span><span class="sd">견인차 앞을 막고 내립니다. 운전수에게 말을 걸어도 넘겨주지 않으니, 가까이 붙어 <b>근접 공격 한 방</b>으로 제압하세요.</span></li>
+  <li><span class="st">화물 내리기</span><span class="sd">견인차 <b>뒤쪽 훅</b>으로 가서 상호작용하면 요세미티가 도로에 내려옵니다. 차를 끌어내리는 게 아니라 훅을 푸는 동작입니다.</span></li>
+  <li><span class="st">시동·출발</span><span class="sd">내려온 차 운전석에서 <b>슬림 짐</b>으로 문을 열고 시동을 겁니다. 견인차는 두고 그대로 왓킨스로 출발합니다.</span></li>
+</ol>
+<div class="note warn">
+  <span class="t">주의 · 상태 보너스</span>
+  <p>느긋하게 오면 <b>견인차가 먼저 출발</b>합니다. 그때는 차로 앞을 막아 세우거나 쫓아가 운전수를 제압하면 됩니다. 견인차가 수색 구역을 벗어나기 전에 처리하세요.</p>
+  <p>훅에서 내려오는 순간과 도로로 나설 때 차체를 긁으면 상태 보너스가 깎입니다.</p>
+</div>
+
+<h3 id="car-2">2번 · 카린 후토 '85</h3>
+<ul class="meta-row">
+  <li>위치 <b>드레이퍼 아일랜드 항구 남단</b></li>
+  <li>보상 <b>$1,500</b></li>
+  <li class="diff-중">난이도 <b>중</b></li>
+  <li>소요 <b>5~8분</b></li>
+</ul>
+<p>항구 창고 안에 잠긴 채 세워져 있습니다. 펜스 너머는 <b>경비가 지켜보고</b>, 일꾼이 나를 발견하면 보안을 부릅니다. 차는 게이트 밖에 두고 걸어서 들어가는 게 정석입니다.</p>
+<ol class="steps">
+  <li><span class="st">갤러리 확인</span><span class="sd">수색 원은 드레이퍼 아일랜드 <b>남쪽 가장자리</b>. 항구에 들어서면 사진 속 차(이번 플레이는 <b>빨간 푸토</b>)와 색을 맞춰 봅니다.</span></li>
+  <li><span class="st">게이트 앞에서 하차</span><span class="sd">보안 게이트 앞 도로에 차를 세우고 <b>걸어서</b> 접근해 울타리를 넘습니다. 차로 게이트를 통과하면 경비에게 먼저 보입니다.</span></li>
+  <li><span class="st">건물 뒤편 문으로</span><span class="sd">셔터가 늘어선 큰 우편 허브 건물의 <b>뒤편(북쪽) 문</b>으로 들어갑니다. 안쪽은 창고와 사무실이 이어집니다.</span></li>
+  <li><span class="st">일꾼은 무시하고 통과</span><span class="sd">안에 일꾼이 한 명 있습니다. 싸움이 붙어 발각되면 작업자와 경비가 한꺼번에 몰려오니, 빠르게 지나가며 차 쪽으로 붙습니다.</span></li>
+  <li><span class="st">셔터 버튼</span><span class="sd">차고 구역 <b>서쪽 끝</b>에 푸토가 차고 문을 보고 서 있습니다. 차 옆 <b>버튼</b>을 눌러 셔터를 올립니다.</span></li>
+  <li><span class="st">시동·퇴장</span><span class="sd">슬림 짐으로 문을 열고 시동, 열린 셔터로 나와 항구를 빠져나갑니다. 셔터가 다 올라가기 전에 출발하면 차체를 긁습니다.</span></li>
+</ol>
+<div class="note warn">
+  <span class="t">주의 · 상태 보너스</span>
+  <p>경보가 울리면 수배가 붙고 상태 보너스가 날아갑니다. 창문을 깨지 말고 <b>슬림 짐</b>을 쓰세요.</p>
+  <p>야간이면 항구 조명이 어두워 크레인과 컨테이너 사이에서 긁기 쉽습니다. 게이트를 나설 때까지 서행하세요.</p>
+</div>
 <figure class="shotfig">
   <div class="grid two">
-    <img src="/gta6/guides/assets/steal-vehicles-shot-1.webp" width="1200" height="675" alt="GTA 6 모제스를 위해 이동 수단 훔치기 지도 카드와 아니스 헬리온 안내" decoding="async">
+    <img src="/gta6/guides/assets/steal-vehicles-shot-4.webp" width="1200" height="675" alt="GTA 6 드레이퍼 아일랜드 창고 안에서 빨간 카린 푸토에 탄 장면" loading="lazy" decoding="async">
+    <img src="/gta6/guides/assets/steal-vehicles-shot-5.webp" width="1200" height="675" alt="GTA 6 왓킨스 차량 부품 차고에 카린 푸토를 전달한 장면" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>창고 안 푸토 / 왓킨스 전달.</b> 셔터를 올리면 차고가 열리고, 차에 타고 그대로 나오면 끝입니다. 오른쪽은 전달 장면으로, 입금은 <b>벅미</b>로 들어옵니다.</figcaption>
+</figure>
+
+<h3 id="car-3">3번 · 아니스 헬리온 '95</h3>
+<ul class="meta-row">
+  <li>위치 <b>포트 겔혼 남단 · 오처드 애비뉴</b></li>
+  <li>보상 <b>$1,400</b></li>
+  <li class="diff-하">난이도 <b>하</b></li>
+  <li>소요 <b>3분</b></li>
+</ul>
+<p>여섯 대 중 가장 편합니다. 수색 원 <b>한가운데 집 진입로</b>에 그냥 세워져 있습니다. 변수는 <b>마당개</b>와 <b>집주인</b> 둘뿐입니다.</p>
+<ol class="steps">
+  <li><span class="st">갤러리 확인</span><span class="sd">사진은 '95 헬리온(박스형 SUV). 오처드 애비뉴 주택가 진입로 안쪽, 집 현관 쪽을 보고 서 있습니다.</span></li>
+  <li><span class="st">마당개 진정</span><span class="sd">개가 짖으며 달려오면 <b>L2로 겨냥</b>해 <b>PRAISE(칭찬)</b>. 그러면 PET이 열리고, 쓰다듬으면 잠깐 <b>집중(Focus)</b> 버프가 붙습니다. SCOLD·STUDY로도 반응을 볼 수 있습니다.</span></li>
+  <li><span class="st">탑승·시동</span><span class="sd">문이 잠겨 있으면 슬림 짐. 잔디에 굴러다니는 <b>미니 축구공</b>을 주워 던지면 개가 공놀이하느라 비켜줍니다.</span></li>
+  <li><span class="st">바로 출발</span><span class="sd">차를 빼는 순간 집주인이 <b>산탄총</b>을 들고 뛰어나오는 경우가 있습니다. 인사는 생략하고 그대로 왓킨스로 향합니다.</span></li>
+</ol>
+<div class="note warn">
+  <span class="t">주의 · 상태 보너스</span>
+  <p>여섯 대 중 상태 보너스를 가장 쉽게 챙길 수 있는 구간입니다. 주택가 골목에서 후진하다 담장을 긁지 않도록, 나설 때 한 번만 더 확인하세요.</p>
+  <p>개를 때리면 주인과 함께 적이 됩니다. 진정시킬 생각이 없으면 그냥 타고 나오면 됩니다.</p>
+</div>
+<figure class="shotfig">
+  <div class="grid three">
+    <img src="/gta6/guides/assets/steal-vehicles-shot-1.webp" width="1200" height="675" alt="GTA 6 모제스를 위해 이동 수단 훔치기 지도 카드와 수색 구역" decoding="async">
     <img src="/gta6/guides/assets/steal-vehicles-shot-2.webp" width="1200" height="675" alt="GTA 6 오처드 애비뉴 주택 진입로의 아니스 헬리온 앞에 선 장면" loading="lazy" decoding="async">
-  </div>
-  <figcaption><b>3번 아니스 헬리온.</b> 지도 카드에 차 이름과 한 줄 단서만 뜹니다. 오처드 애비뉴 주택 진입로에 세워진 차를 그대로 타고 나오면 끝입니다.</figcaption>
-</figure>
-<figure class="shotfig">
-  <div class="grid two">
     <img src="/gta6/guides/assets/steal-vehicles-shot-3.webp" width="1200" height="675" alt="GTA 6 차량 전달 뒤 벅미로 1,400달러가 들어온 알림" loading="lazy" decoding="async">
-    <img src="/gta6/guides/assets/steal-vehicles-shot-4.webp" width="1200" height="675" alt="GTA 6 드레이퍼 아일랜드 창고 안에서 푸토에 탄 장면" loading="lazy" decoding="async">
   </div>
-  <figcaption><b>전달 → 입금.</b> 차고 안에서 모제스가 차를 살피면 오른쪽 위에 <b>$1,400</b> 입금 알림이 뜹니다. 왼쪽처럼 2번 푸토는 항구 창고 안 차고 문을 열고 빼옵니다.</figcaption>
+  <figcaption><b>지도 카드 → 진입로 → 입금 $1,400.</b> 카드에는 차 이름과 한 줄 단서만 뜨고, 정확한 좌표는 보라색 원으로만 표시됩니다. 헬리온을 그대로 타고 나와 전달하면 $1,400이 들어옵니다.</figcaption>
 </figure>
+
+<h3 id="car-4">4번 · BF 밴디토 '77</h3>
+<ul class="meta-row">
+  <li>위치 <b>켈리 카운티 남동 · 벅스킨 늪지</b></li>
+  <li>보상 <b>$3,350</b></li>
+  <li class="diff-상">난이도 <b>상</b></li>
+  <li>소요 <b>8~12분</b></li>
+</ul>
+<p>지도 마커는 넓은 원 하나뿐입니다. 늪지를 오프로더 무리가 돌고 있고, 그중 <b>은색 1인승</b>이 밴디토입니다. <b>움직이는 차를 세우는 것</b>이 이 의뢰의 전부입니다.</p>
+<ol class="steps">
+  <li><span class="st">무리 찾기</span><span class="sd">원 안에서 흙먼지와 엔진 소리를 따라갑니다. 지나가는 오프로더 중 <b>은색·1인승</b>을 눈으로 확인하세요. 마커만 보고 서 있으면 아무것도 안 나옵니다.</span></li>
+  <li><span class="st">길 막아 세우기</span><span class="sd">늪지 <b>다리 위</b>나 <b>물 건너는 지점</b>에 자기 차를 비스듬히 세웁니다. 다리에서는 무리가 지나갈 수 없어 그대로 멈춥니다.</span></li>
+  <li><span class="st">대화로 내리기</span><span class="sd">L2로 운전수를 겨냥하고 <b>MISLEAD(속이기)</b>를 고르면 차를 세우고 내립니다. 내리면 바로 탑승. 대화 없이 잡아끌어 빼도 됩니다.</span></li>
+  <li><span class="st">동행 먼저 보내기</span><span class="sd">1인승이라 동행이 함께 있으면 앉지 못합니다. 출발 전에 헤어지지 않으면 차를 쫓아와 화를 냅니다.</span></li>
+  <li><span class="st">늪지 탈출</span><span class="sd">주인의 친구들이 오프로더로 쫓아오며 쏩니다. 밴디토가 훨씬 빠르니 싸우지 말고 늪 밖으로 빠져나갑니다.</span></li>
+</ol>
+<div class="note warn">
+  <span class="t">주의 · 상태 보너스</span>
+  <p>차체에 총을 맞으면 상태가 깎입니다. 추격자를 쏠 때도 <b>차는 맞히지 말고</b>, 늪 물길에서 시동이 꺼질 만큼 깊은 곳은 피하세요.</p>
+  <p>운전자를 쏘는 방법도 있지만 차체 손상을 피하기 어렵습니다. 세울 수 있으면 대화가 이득입니다.</p>
+</div>
 <figure class="shotfig">
   <div class="grid two">
-    <img src="/gta6/guides/assets/steal-vehicles-shot-5.webp" width="1200" height="675" alt="GTA 6 왓킨스 차량 부품 차고에 푸토를 전달한 장면" loading="lazy" decoding="async">
     <img src="/gta6/guides/assets/steal-vehicles-shot-6.webp" width="1200" height="675" alt="GTA 6 BF 밴디토 임무 카드와 판매 가치 3,350달러" loading="lazy" decoding="async">
-  </div>
-  <figcaption><b>왓킨스 도착 / 4번 밴디토.</b> 큰 간판 아래 열린 차고로 들어가면 전달이 끝납니다. 밴디토는 늪지대 수색 원 안에서 은색 1인승 차를 찾으면 됩니다(판매 가치 $3,350).</figcaption>
-</figure>
-<figure class="shotfig">
-  <div class="grid two">
     <img src="/gta6/guides/assets/steal-vehicles-shot-7.webp" width="1200" height="675" alt="GTA 6 벅스킨 늪지에서 은색 BF 밴디토를 몰고 나오는 장면" loading="lazy" decoding="async">
-    <img src="/gta6/guides/assets/steal-vehicles-shot-8.webp" width="1200" height="675" alt="GTA 6 디클라스 바모스 임무 카드와 판매 가치 4,200달러" loading="lazy" decoding="async">
   </div>
-  <figcaption><b>늪지 탈출 / 5번 바모스.</b> 밴디토는 1인승이라 동행이 있으면 미리 헤어져야 합니다. 원래 주인의 일행이 쫓아오면 그대로 도망치세요. 바모스는 그레이슨 북동쪽, 판매 가치 $4,200입니다.</figcaption>
+  <figcaption><b>4번 밴디토.</b> 카드에 판매 가치 $3,350이 찍혀 있습니다. 늪지에서 주인을 내리고 은색 1인승을 몰고 나오면, 남은 일은 왓킨스까지 도망치는 것뿐입니다.</figcaption>
 </figure>
-<figure class="shotfig">
-  <img src="/gta6/guides/assets/steal-vehicles-shot-9.webp" width="1200" height="675" alt="GTA 6 빨간 디클라스 바모스를 몰고 그레이슨 길을 달리는 장면" loading="lazy" decoding="async">
-  <figcaption><b>바모스 이동.</b> 창고에서 빼낸 뒤에는 돌아오는 길에 주민들이 길을 막기도 합니다. 충돌을 줄여야 상태 보너스를 다 받습니다. 화면은 2026-12-12 플레이에서 직접 캡처했습니다.</figcaption>
-</figure>
+
+<h3 id="car-5">5번 · 디클라스 바모스 '74</h3>
+<ul class="meta-row">
+  <li>위치 <b>그레이슨 북동 · 산속 폐가</b></li>
+  <li>보상 <b>$4,200</b></li>
+  <li class="diff-중">난이도 <b>중상</b></li>
+  <li>소요 <b>8~10분</b></li>
+</ul>
+<p>표지판이 잔뜩 꽂힌 산속 폐가입니다. 도착하면 남자 몇 명이 트레일러를 향해 사격하고 있고, 목격되면 나에게도 쏩니다. 차는 집 동쪽 별채 창고에 <b>키패드로 잠겨</b> 있습니다.</p>
+<ol class="steps">
+  <li><span class="st">산길 접근</span><span class="sd">그레이슨에서 북동쪽 산길로 올라갑니다. 사격 소리가 들리는 쪽이 목적지입니다. 능선과 수풀을 이용해 발각되지 않게 붙습니다.</span></li>
+  <li><span class="st">트레일러에서 코드 확인</span><span class="sd">집 앞 <b>메인 트레일러</b> 안 벽의 표지판에 코드가 적혀 있습니다. <b>2727</b>. 다른 건물을 뒤질 필요 없습니다.</span></li>
+  <li><span class="st">키패드 입력</span><span class="sd">창고 <b>옆문</b> 옆 키패드에 2727을 넣습니다. 이 문은 부수거나 따서 열 수 없습니다.</span></li>
+  <li><span class="st">셔터 먼저 올리기</span><span class="sd">안 <b>오른쪽 벽</b>의 버튼으로 차고 셔터를 올립니다. 시동부터 걸면 나갈 구멍이 없습니다.</span></li>
+  <li><span class="st">시동 · 수집품</span><span class="sd">빨간 바모스에 타기 전에 <b>공구함</b>의 수집품 카드를 챙깁니다. 차를 빼면 다시 들어오기 번거롭습니다.</span></li>
+  <li><span class="st">귀환길 주민 차</span><span class="sd">그레이슨으로 내려오는 길에 주민 차가 끼어들어 길을 막습니다. 세우지 말고 옆으로 피해 지나가거나, 먼저 제압합니다.</span></li>
+</ol>
+<div class="note warn">
+  <span class="t">주의 · 상태 보너스</span>
+  <p>마당의 남자들과 싸움이 길어지면 수배가 붙고 상태 보너스가 깎입니다. 차를 빼낸 뒤에는 추격보다 <b>도주 우선</b>입니다.</p>
+  <p>키패드는 한 번에, 셔터는 시동 전에. 이 두 순서만 지키면 막힐 일이 없습니다.</p>
+</div>
 <figure class="shotfig">
   <div class="grid two">
+    <img src="/gta6/guides/assets/steal-vehicles-shot-8.webp" width="1200" height="675" alt="GTA 6 디클라스 바모스 임무 카드와 판매 가치 4,200달러" loading="lazy" decoding="async">
+    <img src="/gta6/guides/assets/steal-vehicles-shot-9.webp" width="1200" height="675" alt="GTA 6 빨간 디클라스 바모스를 몰고 그레이슨 길을 달리는 장면" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>5번 바모스.</b> 카드의 판매 가치는 $4,200. 창고에서 빼낸 뒤 그레이슨 길에서 주민 차가 길을 막으면, 세우지 말고 옆으로 피해 지나가면 됩니다.</figcaption>
+</figure>
+
+<h3 id="car-6">6번 · 웨스턴 나이트블레이드</h3>
+<ul class="meta-row">
+  <li>위치 <b>앰브로시아 · 파이널 챕터 작전 구역</b></li>
+  <li>보상 <b>$6,310</b></li>
+  <li class="diff-상">난이도 <b>상</b></li>
+  <li>소요 <b>10~15분</b></li>
+</ul>
+<p>마지막이자 가장 어렵습니다. 파이널 챕터 오토바이 클럽의 작전 구역이라 <b>발각되면 전원이 총을 듭니다</b>. 방탄복과 소총을 챙기고, 가능하면 총을 쏘지 않고 들어가는 루트를 쓰세요.</p>
+<ol class="steps">
+  <li><span class="st">준비</span><span class="sd">방탄복을 입고 <b>소총</b>을 챙깁니다. 권총만으로는 상대 인원을 감당하기 어렵습니다.</span></li>
+  <li><span class="st">북쪽 초록 컨테이너 루트</span><span class="sd">펜스 <b>북쪽의 초록 컨테이너</b> 위로 올라가 펜스 안쪽 사각지대로 넘어갑니다. 지붕 위를 따라 이동하면 건물 위층 통로로 이어집니다. 이번 플레이가 쓴 길입니다.</span></li>
+  <li><span class="st">옥상 루트(다른 길)</span><span class="sd">금속 게이트 옆 건물 벽의 <b>사다리</b>로 옥상에 오른 뒤, 천장 구멍으로 2층 통로로 내려가 위층 바이커 두 명을 조용히 정리합니다.</span></li>
+  <li><span class="st">밖의 적 먼저</span><span class="sd">중앙 차고 건물로 들어가기 전에 밖의 적을 정리합니다. 경계가 올라가면 위층 플랫폼과 반대편 벽 방에서 다수가 쏟아지고, 싸움이 길어지면 경찰까지 옵니다.</span></li>
+  <li><span class="st">주황색 바이크</span><span class="sd">1층에 세워진 <b>주황색 나이트블레이드</b>. 적이 남아 있으면 시동 거는 순간 경보가 울리니, 먼저 다 정리한 뒤 탑승하세요.</span></li>
+  <li><span class="st">게이트 열고 탈출</span><span class="sd">야드 게이트 옆 <b>스위치</b>로 철문을 열고 빠져나옵니다. 목표가 '이 이동 수단을 모제스에게 가져가십시오'로 바뀝니다.</span></li>
+  <li><span class="st">야간 주행 3.5km</span><span class="sd">왓킨스까지 밤길입니다. 오토바이는 넘어지면 상태가 크게 깎이니 야간 도로에서 속도를 줄입니다.</span></li>
+</ol>
+<div class="note tip">
+  <span class="t">상태 보너스 · 실전 기록</span>
+  <p>구역 안에 마약과 특전 샷건(<b>Final Chapter KVGA-12</b>)이 있지만, 이번 목표는 바이크를 온전히 빼는 것입니다.</p>
+  <p>실플레이 입금은 기본 $6,310 + 상태 보너스 $85 = <b>$6,395</b>였습니다.</p>
+</div>
+<figure class="shotfig">
+  <div class="grid three">
     <img src="/gta6/guides/assets/steal-vehicles-shot-10.webp" width="1200" height="675" alt="GTA 6 앰브로시아 창고 안에서 오렌지색 웨스턴 나이트블레이드에 올라탄 장면" loading="lazy" decoding="async">
     <img src="/gta6/guides/assets/steal-vehicles-shot-11.webp" width="1200" height="675" alt="GTA 6 앰브로시아 컨테이너 야드를 나이트블레이드로 빠져나오는 장면" loading="lazy" decoding="async">
-  </div>
-  <figcaption><b>6번 웨스턴 나이트블레이드.</b> 창고 안 오렌지색 바이크에 타면 왼쪽 아래 차량 이름이 <b>웨스턴 나이트블레이드</b>로 바뀝니다. 야드를 빠져나오면 목표가 '이 이동 수단을 모제스에게 가져가십시오'로 잡힙니다.</figcaption>
-</figure>
-<figure class="shotfig">
-  <div class="grid">
     <img src="/gta6/guides/assets/steal-vehicles-shot-12.webp" width="1200" height="675" alt="GTA 6 왓킨스 차고에서 모제스에게 나이트블레이드를 전달하는 컷신" loading="lazy" decoding="async">
   </div>
-  <figcaption><b>왓킨스 차고 전달.</b> 야드에서 3.5km를 달려 차고로 들어가면 컷신이 뜨고 <b>나이트블레이드 → 모제스</b>가 표시됩니다. 이번 플레이 입금은 기본 $6,310에 상태 보너스가 붙은 <b>$6,395</b>였습니다.</figcaption>
+  <figcaption><b>창고 → 야드 탈출 → 왓킨스 전달.</b> 창고 안 오렌지색 바이크에 타면 왼쪽 아래 차량 이름이 <b>웨스턴 나이트블레이드</b>로 바뀝니다. 야드를 빠져나와 3.5km를 달려 차고로 들어가면 <b>나이트블레이드 → 모제스</b> 컷신과 함께 입금이 들어옵니다.</figcaption>
 </figure>
 
 <h2 id="tips"><span class="num">05</span>실전 팁 &amp; 자주 막히는 곳</h2>
@@ -264,13 +422,20 @@
   <li><b>상태 보너스</b> — 보상이 상태로 계산됩니다. 경찰이 붙으면 전달 전에 풀고, 고속도로 구간은 서행합니다.</li>
   <li><b>슬림 짐</b> — 창문을 깨면 경보가 울려 수배가 붙습니다. 잠긴 차는 슬림 짐이 정답입니다.</li>
   <li><b>한 대씩</b> — 두 대를 한꺼번에 가져가도 받지 않습니다. 앞 차를 처리해야 다음 차가 열립니다.</li>
+  <li><b>견인차는 늦기 전에</b> — 1번 요세미티는 견인차가 먼저 떠나면 쫓아가 길을 막아야 합니다. 도착하면 바로 운전수를 제압하세요.</li>
+  <li><b>개는 칭찬으로</b> — 3번 헬리온 마당개는 PRAISE로 진정시키면 PET이 열리고 집중 버프까지 붙습니다. 때리면 주인이 적이 됩니다.</li>
+  <li><b>세우는 게 먼저</b> — 4번 밴디토는 쏘기 전에 다리나 물길에서 길을 막아 세우는 편이 차체를 덜 상하게 합니다.</li>
+  <li><b>수집품 한 번에</b> — 5번 바모스 창고 공구함의 수집품 카드는 차를 빼기 전에 챙기세요.</li>
+  <li><b>게이트 스위치</b> — 6번 나이트블레이드는 적을 다 정리하고 바이크에 탄 뒤 게이트 옆 스위치로 철문을 엽니다.</li>
 </ul>
 <h3>자주 막히는 곳</h3>
 <ul>
   <li><b>차를 안 받는다</b> — 추적기가 달렸거나, 신형이거나, 정비소 근처에서 훔친 차입니다.</li>
   <li><b>지도에 다음 차가 없다</b> — 앞 차를 전달하지 않았거나 문자가 아직 오지 않은 상태입니다.</li>
   <li><b>바모스 창고가 안 열린다</b> — 트레일러 벽 표지판의 <b>2727</b>을 키패드에 넣어야 합니다.</li>
-  <li><b>나이트블레이드에서 죽는다</b> — 발각되면 전원이 쏩니다. 북쪽 초록 컨테이너로 넘어가 조용히 들어가세요.</li>
+  <li><b>나이트블레이드에서 죽는다</b> — 발각되면 전원이 쏩니다. 북쪽 초록 컨테이너로 넘어가 조용히 들어가고, 바이크는 적을 다 정리한 뒤에 타세요.</li>
+  <li><b>바모스 셔터가 안 열린다</b> — 창고 안 <b>오른쪽 벽 버튼</b>으로 셔터를 올려야 나갈 수 있습니다. 시동부터 걸면 그대로 갇힙니다.</li>
+  <li><b>헬리온에서 총을 맞는다</b> — 차를 빼면 집주인이 산탄총을 들고 나옵니다. 시동 걸자마자 출발하세요.</li>
 </ul>
 
 <h2 id="verify"><span class="num">06</span>성공 확인 &amp; 마지막 보상</h2>
