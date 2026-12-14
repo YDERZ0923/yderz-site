@@ -1538,7 +1538,7 @@ var VC = {
     street: {c: "#9aa69e", w: 1.00, cap: 7,  case: null},
     minor:  {c: "#636c63", w: 1.45, cap: 11, case: null},
     main:   {c: "#e2e8e1", w: 1.95, cap: 15, case: "#0b1210"},
-    highway:{c: "#f7ae43", w: 2.85, cap: 20, case: "#24160a"}
+    highway:{c: "#f7ae43", w: 4.00, cap: 22, case: "#24160a"}
   }
 };
 var VU = 0.05;                           /* 저장 단위(1/20px) → 3000px 공간 */
@@ -1548,7 +1548,7 @@ function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js?v=20261214vec9";
+  sc.src = "map-vector.js?v=20261214vec10";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
