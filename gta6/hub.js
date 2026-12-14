@@ -1528,17 +1528,17 @@ var VEC_MIN = 2.6;                       /* 이 배율 이상에서 벡터 배�
 var vDrawn = {tx: 0, ty: 0, s: 0};
 var vTimer = 0;
 var VC = {
-  /* 2026-12-09 새 1배 지도(map-leonida-low.jpg)와 같은 팔레트 */
-  sea: "#0b1b29",
-  seaBands: ["#2a6c68", "#235f60", "#1c5259", "#16424d", "#102d3a"],
-  land: "#6d9463", sand: "#e4d1a8", park: "#4a764e", urban: "#b8b5aa",
-  paved: "#c7c3b8", bedroom: "#a4a39b", building: "#a4a39b",
+  /* 2026-12-14 자체 렌더 지도(map-leonida-low.jpg, 인벤 택티컬 다크)와 같은 팔레트 */
+  sea: "#071e28",
+  seaBands: ["#17616e", "#0f4453", "#0c3441", "#0a2b36", "#08232d"],
+  land: "#333d2d", sand: "#6d6146", park: "#1e4026", urban: "#454b52",
+  paved: "#4e5157", bedroom: "#4b5158", building: "#6f7767",
   coast: "#12343c",
   road: {
-    street: {c: "#e2dfd5", w: 1.00, cap: 7,  case: null},
-    minor:  {c: "#eee9dd", w: 1.45, cap: 11, case: null},
-    main:   {c: "#f8f2e2", w: 1.95, cap: 15, case: "#d9d1bc"},
-    highway:{c: "#ffeab4", w: 2.85, cap: 20, case: "#d9c085"}
+    street: {c: "#9aa69e", w: 1.00, cap: 7,  case: null},
+    minor:  {c: "#636c63", w: 1.45, cap: 11, case: null},
+    main:   {c: "#e2e8e1", w: 1.95, cap: 15, case: "#0b1210"},
+    highway:{c: "#f7ae43", w: 2.85, cap: 20, case: "#24160a"}
   }
 };
 var VU = 0.05;                           /* 저장 단위(1/20px) → 3000px 공간 */
@@ -1548,7 +1548,7 @@ function ensureVec(){
   if(VEC || vecLoading || !vecCanvas) return;
   vecLoading = true;
   var sc = document.createElement("script");
-  sc.src = "map-vector.js?v=20261209map8";
+  sc.src = "map-vector.js?v=20261214vec9";
   sc.async = true;
   sc.onload = function(){
     vecLoading = false;
@@ -1680,7 +1680,7 @@ function drawVecScene(tx, ty, s){
     }
   }
   /* 얕은 여울·석호 — 물빛을 살짝 밝힌다 */
-  c.fillStyle = "rgba(44,118,114,.06)";
+  c.fillStyle = "rgba(64,152,152,.05)";
   for(var shi = 0; shi < P.shallow.length; shi++){
     var she = P.shallow[shi];
     if(she[2] < bx0 || she[0] > bx1 || she[3] < by0 || she[1] > by1) continue;
@@ -1695,7 +1695,7 @@ function drawVecScene(tx, ty, s){
   }
   /* 해안선 — land 조각마다 생기는 이음매가 보이지 않도록, 외곽 스트로크를
      land 채우기 아래에 깔아 바깥쪽 테두리만 남긴다 */
-  c.strokeStyle = "rgba(16,46,54,.32)";
+  c.strokeStyle = "rgba(95,230,210,.26)";
   c.lineWidth = 2 / fx;                 /* 화면 2px 고정 — 확대해도 해안선이 두꺼워지지 않게 */
   c.save();
   c.lineJoin = "round";
@@ -1728,7 +1728,7 @@ function drawVecScene(tx, ty, s){
     }
   }
   c.clip("evenodd");
-  c.strokeStyle = "rgba(228,209,168,.55)";
+  c.strokeStyle = "rgba(150,133,96,.55)";
   c.lineWidth = 2.6 / fx;
   c.lineJoin = "round";
   c.stroke();
@@ -1742,7 +1742,7 @@ function drawVecScene(tx, ty, s){
     vecPolyLayer(c, P.building, VC.building, bx0, by0, bx1, by1, 0.7 / fx / VU);
     /* 건물 윤곽 — 확대했을 때 형태가 읽히도록 */
     if(fx > 1.6){
-      c.strokeStyle = "rgba(40,60,52,.35)";
+      c.strokeStyle = "rgba(14,20,14,.45)";
       c.lineWidth = 0.8 / fx;
       c.beginPath();
       for(var bi = 0; bi < P.building.length; bi++){
