@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>페이지를 찾을 수 없습니다 — YDERZ (와이더즈)</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/yderz-icon-32.png">
+<link rel="apple-touch-icon" href="/assets/yderz-icon-180.png">
+<style>
+  :root{
+    --bg:#07080c; --card:#11141c; --card-hi:#171b25;
+    --line:rgba(255,255,255,.10); --line-hi:rgba(255,255,255,.20);
+    --ink:#f2f5fa; --ink-dim:#a7b0c0; --ink-mute:#79839a;
+    --pink:#ff2f7d; --cyan:#38e1c4; --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 700px at 78% -10%, rgba(255,47,125,.16), transparent 60%),
+      radial-gradient(900px 620px at 8% 108%, rgba(56,225,196,.10), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{
+    max-width:720px;margin:0 auto;
+    padding:calc(34px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;min-height:100vh;}
+  header{display:flex;align-items:center;gap:11px}
+  .mark{height:40px;width:auto;border-radius:11px;flex:0 0 auto;box-shadow:0 8px 22px rgba(255,47,125,.28)}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:17px;letter-spacing:.02em}
+  .brand span{font-size:11px;color:var(--ink-mute);letter-spacing:.14em;margin-top:3px}
+  main{flex:1 0 auto;padding:56px 0 34px}
+  .code{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--pink);margin:0 0 12px}
+  h1{margin:0 0 14px;font-size:clamp(26px,7vw,34px);line-height:1.25;letter-spacing:-.02em;font-weight:800}
+  p{margin:0 0 24px;color:var(--ink-dim);font-size:14.5px;line-height:1.78;word-break:keep-all}
+  .links{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media (max-width:460px){.links{grid-template-columns:1fr}}
+  .links a{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    font-size:14px;font-weight:700;color:var(--ink-dim)}
+  .links a:hover{color:var(--ink);border-color:var(--line-hi);background:var(--card-hi)}
+  .links a span{color:var(--ink-mute);font-size:15px}
+  footer{flex:0 0 auto;border-top:1px solid var(--line);padding-top:16px;color:var(--ink-mute);font-size:11.5px;line-height:1.7}
+  footer a{color:#c9d2e2;text-decoration:none;border-bottom:1px solid var(--line-hi)}
+  footer p{margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="mark" src="/assets/yderz-chip.png" alt="" width="70" height="40">
+    <div class="brand">
+      <b>와이더즈</b>
+      <span>GTA 6 공략 · 리뷰</span>
+    </div>
+  </header>
+
+  <main>
+    <p class="code">404 · NOT FOUND</p>
+    <h1>주소가 바뀌었거나<br>글이 내려간 것 같습니다</h1>
+    <p>
+      공략 주소는 미션마다 하나씩 고정해 두지만, 정리 과정에서 페이지 이름이 바뀌는 경우가 있습니다.
+      아래에서 원하는 곳으로 다시 찾아 주세요. 찾는 글이 보이지 않으면 문의 페이지로 알려 주시면 확인해 드립니다.
+    </p>
+
+    <div class="links">
+      <a href="/">홈 <span aria-hidden="true">→</span></a>
+      <a href="/gta6/">공략 지도 <span aria-hidden="true">→</span></a>
+      <a href="/gta6/guides/">공략 가이드 <span aria-hidden="true">→</span></a>
+      <a href="/gta6/guides/story/">메인 미션 전체 순서 <span aria-hidden="true">→</span></a>
+      <a href="/gta6/guides/missables/">놓치면 못 하는 미션 <span aria-hidden="true">→</span></a>
+      <a href="/contact/">문의 · 오류 제보 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer>
+    <p>문의 · <a href="mailto:youngdo.kim@yderz.com">youngdo.kim@yderz.com</a></p>
+    <p>GTA 6 및 관련 상표는 Rockstar Games의 자산이며, 이 사이트는 팬 공략 사이트입니다.</p>
+    <p>© 2026 YDERZ (와이더즈)</p>
+  </footer>
+</div>
+</body>
+</html>
