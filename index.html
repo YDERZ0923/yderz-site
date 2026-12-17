@@ -49,12 +49,13 @@
   .brand b{font-size:17px;letter-spacing:.02em}
   .brand span{font-size:11px;color:var(--ink-mute);letter-spacing:.14em;margin-top:3px}
 
-  main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:42px 0 34px}
+  main{flex:1 0 auto;padding:42px 0 8px}
   h1{
     margin:0 0 14px;font-size:clamp(30px,8.4vw,44px);line-height:1.18;letter-spacing:-.02em;
     font-weight:800}
   h1 em{font-style:normal;background:linear-gradient(92deg,var(--pink),#ff9d6e);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{margin:0 0 30px;max-width:34em;color:var(--ink-dim);font-size:15px;line-height:1.72;word-break:keep-all}
+  .lead b{color:var(--ink)}
 
   .links{display:grid;gap:12px}
   a.card{
@@ -81,14 +82,129 @@
     background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px 10px}
   .mini a:hover{color:var(--ink);border-color:var(--line-hi);background:rgba(255,255,255,.04)}
 
+  /* ── 본문 설명 섹션 ─────────────────────────── */
+  .sec{margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+  .sec>h2{
+    margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35;
+    display:flex;align-items:center;gap:9px}
+  .sec>h2::before{
+    content:"";flex:0 0 auto;width:4px;height:17px;border-radius:2px;
+    background:linear-gradient(180deg,var(--pink),var(--cyan))}
+  .sec .sub{margin:0 0 14px;font-size:12px;color:var(--ink-mute);letter-spacing:.02em}
+  .sec p{margin:0 0 12px;color:var(--ink-dim);font-size:14px;line-height:1.8;word-break:keep-all}
+  .sec p:last-child{margin-bottom:0}
+  .sec p b{color:var(--ink);font-weight:700}
+  .sec ul{margin:0 0 14px;padding:0;list-style:none}
+  .sec ul li{
+    position:relative;margin:0 0 9px;padding-left:16px;
+    color:var(--ink-dim);font-size:13.5px;line-height:1.72;word-break:keep-all}
+  .sec ul li:last-child{margin-bottom:0}
+  .sec ul li::before{
+    content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;
+    background:var(--cyan);opacity:.85}
+  .sec ul li b{color:var(--ink);font-weight:700}
+  .sec ol{margin:0;padding:0;list-style:none;counter-reset:step}
+  .sec ol li{
+    position:relative;margin:0 0 12px;padding-left:34px;counter-increment:step;
+    color:var(--ink-dim);font-size:13.5px;line-height:1.72;word-break:keep-all}
+  .sec ol li:last-child{margin-bottom:0}
+  .sec ol li::before{
+    content:counter(step);position:absolute;left:0;top:1px;
+    width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;color:#04211d;
+    background:linear-gradient(120deg,var(--cyan),#9cf7ee)}
+  .sec ol li b{color:var(--ink);font-weight:700}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+  @media (max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+  .stats div{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 12px}
+  .stats b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .stats span{display:block;margin-top:3px;font-size:11px;color:var(--ink-mute);line-height:1.5}
+
+  .faq details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
+  .faq details[open]{border-color:var(--line-hi);background:var(--card-hi)}
+  .faq summary{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:14px 15px;font-size:13.5px;font-weight:700;line-height:1.55;color:var(--ink);
+    cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:14px}
+  .faq summary::before{content:"Q";flex:0 0 auto;font-size:11px;font-weight:800;color:var(--pink);padding-top:2px}
+  .faq .a{padding:0 15px 15px 33px;color:var(--ink-dim);font-size:13px;line-height:1.78;word-break:keep-all}
+  .faq .a b{color:var(--ink)}
+
+  .updates{display:grid;gap:0;margin:0;padding:0;list-style:none}
+  .updates li{
+    display:grid;grid-template-columns:76px 1fr;gap:10px;padding:11px 0;
+    border-bottom:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--ink-dim)}
+  .updates li:last-child{border-bottom:0;padding-bottom:0}
+  .updates time{font-size:11.5px;font-weight:800;color:var(--cyan);letter-spacing:.01em;padding-top:2px}
+  .updates a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(56,225,196,.35)}
+
+  .more{
+    display:inline-flex;align-items:center;gap:7px;margin-top:4px;
+    font-size:13px;font-weight:800;color:var(--cyan);text-decoration:none;
+    border:1px solid rgba(56,225,196,.38);border-radius:99px;padding:9px 15px;
+    background:rgba(56,225,196,.07)}
+  .more:hover{background:rgba(56,225,196,.14)}
+
+  .linkgrid{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:14px 0 0}
+  @media (max-width:520px){.linkgrid{grid-template-columns:1fr}}
+  .linkgrid a{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-size:13px;font-weight:700;color:var(--ink-dim);line-height:1.45}
+  .linkgrid a:hover{color:var(--ink);border-color:var(--line-hi);background:var(--card-hi)}
+  .linkgrid a em{font-style:normal;flex:0 0 auto;font-size:11px;font-weight:800;color:var(--cyan)}
+
   footer{
-    flex:0 0 auto;border-top:1px solid var(--line);padding-top:16px;
+    flex:0 0 auto;margin-top:40px;border-top:1px solid var(--line);padding-top:16px;
     color:var(--ink-mute);font-size:11.5px;line-height:1.7}
   footer a{color:#c9d2e2;text-decoration:none;border-bottom:1px solid var(--line-hi)}
   footer p{margin:0 0 4px}
   .footnav{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:9px}
   .footnav a{border-bottom:0;font-weight:700}
 </style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://yderz.com/#website",
+      "url":"https://yderz.com/",
+      "name":"YDERZ (와이더즈)",
+      "alternateName":"와이더즈",
+      "description":"GTA 6 한국어판을 직접 플레이하며 만든 공략 지도와 공략 가이드.",
+      "inLanguage":"ko-KR",
+      "publisher":{"@id":"https://yderz.com/#org"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://yderz.com/#org",
+      "name":"YDERZ (와이더즈)",
+      "url":"https://yderz.com/",
+      "email":"youngdo.kim@yderz.com",
+      "description":"GTA 6 공략 지도·공략 가이드를 운영하는 개인 운영 사이트.",
+      "sameAs":["https://blog.naver.com/yderz"]
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://yderz.com/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"공략 지도와 공략 가이드는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"공략 지도는 위치를 먼저 찾을 때 쓰는 화면입니다. 레오니다 지도 위에 방탄차·랜디 위시리스트·히든 차량 핀과 수집품·활동·장소 8,555핀을 얹어 두었습니다. 공략 가이드는 미션 순서와 조건을 볼 때 씁니다. 메인 미션 99편을 순서 → 해금 조건 → 보상으로 정리하고, 그 사이에 놓치면 소멸 항목과 마감선을 넣었습니다."}},
+        {"@type":"Question","name":"사이트 이용에 회원가입이나 결제가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. yderz.com은 로그인 계정을 만들지 않는 정보 제공 사이트이고, 지도와 가이드 모두 무료로 봅니다."}},
+        {"@type":"Question","name":"지도의 발견 완료 체크는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"방문한 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. 브라우저 데이터를 지우면 체크도 함께 초기화됩니다."}},
+        {"@type":"Question","name":"공략은 어떤 기준으로 만드나요?","acceptedAnswer":{"@type":"Answer","text":"운영자가 직접 플레이한 영상과 스크린샷에서 위치·차량 이름·금액·프롬프트를 확인하고, 해외 공략과 교차 확인합니다. 두 자료의 값이 다르면 양쪽을 함께 적고 어느 쪽이 화면에 찍힌 값인지 밝힙니다. 추측으로 빈칸을 채우지 않으며, 모든 공략 글 상단에 정보를 확인한 날짜를 적습니다."}},
+        {"@type":"Question","name":"지도 핀이 실제 위치와 조금 다른데 왜 그런가요?","acceptedAnswer":{"@type":"Answer","text":"지도 핀은 근사 위치입니다. 좌표는 수집품·활동 데이터(CC BY 4.0)와 YDERZ 검증 핀을 함께 쓰고, 정확한 좌표와 동선은 각 공략 글의 인게임 지도와 화면 캡처로 안내합니다."}},
+        {"@type":"Question","name":"공략이 실제 게임과 다르면 어디에 알리나요?","acceptedAnswer":{"@type":"Answer","text":"문의 페이지(yderz.com/contact)에 적힌 양식대로 youngdo.kim@yderz.com으로 알려 주시면 됩니다. 영업일 기준 3일 이내 회신을 목표로 하고, 확인되면 본문을 고친 뒤 최종 정리일을 갱신합니다."}}
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -121,7 +237,7 @@
         <div class="ic" aria-hidden="true">🧭</div>
         <div class="tx">
           <b>GTA 6 공략 가이드</b>
-          <span>챕터 1~5 미션 99편 · 엔딩 8개 · ⚠️ 놓치면 소멸 · 위치·차량 9편</span>
+          <span>챕터 1~5 미션 99편 · 엔딩 8개 · ⚠️ 놓치면 소멸 · 위치·차량 10편</span>
         </div>
         <span class="go" aria-hidden="true">→</span>
       </a>
@@ -136,10 +252,156 @@
       </a>
     </nav>
 
-    <div class="mini">
-      <a href="/about/">소개</a>
-      <a href="/contact/">문의 · 오류 제보</a>
-    </div>
+    <!-- ============================ 이 사이트에서 하는 일 -->
+    <section class="sec" id="what">
+      <h2>yderz.com에서 하는 일</h2>
+      <p class="sub">GTA 6 한국어판 · 직접 플레이 기록 기반</p>
+
+      <p>
+        yderz.com은 GTA 6 한국어판을 직접 플레이하며 만든 공략을 모아 둔 사이트입니다.
+        같은 공략을 쓰임새에 따라 둘로 나눴습니다.
+        <b>공략 지도</b>는 “이 차가 어디 있지”, “이 수집품이 어느 골목이지”처럼 위치를 먼저 찾을 때 쓰고,
+        <b>공략 가이드</b>는 “이 미션 다음이 뭐지”, “이거 놓치면 다시 못 하나”처럼 순서와 조건을 확인할 때 씁니다.
+      </p>
+      <p>
+        블로그에 남긴 글을 그대로 옮겨 오지는 않았습니다. 웹에서는 화면을 오가며 바로 따라 할 수 있게
+        단계와 실패 지점을 다시 쓰고, 위치는 지도 핀과 인게임 캡처로 붙였습니다.
+        모든 공략 글 맨 위에는 <b>정보를 확인한 날짜</b>를 적습니다. 패치 한 번에 조건이 바뀌는 게임이라,
+        언제 확인한 내용인지가 글의 값어치를 좌우하기 때문입니다.
+      </p>
+
+      <div class="stats">
+        <div><b>99편</b><span>메인 미션 공략<br>챕터 1~5</span></div>
+        <div><b>8,555</b><span>수집품·활동·장소<br>지도 핀</span></div>
+        <div><b>36개</b><span>놓치면 소멸<br>체크 항목</span></div>
+      </div>
+    </section>
+
+    <!-- ============================ 공략 지도 -->
+    <section class="sec" id="map">
+      <h2>공략 지도 — 위치부터 찾을 때</h2>
+
+      <p>
+        레오니다 전체 지도 위에 핀을 얹은 화면입니다. 지도 바탕은 공개 벡터 데이터(CC BY 4.0)를
+        브라우저에서 직접 그려 만들었고, 확대하면 골목 단위까지 선명하게 볼 수 있습니다.
+      </p>
+      <ul>
+        <li><b>수집품·활동·장소 8,555핀</b> — 44종 카테고리를 필요한 것만 켜고 끕니다. 무기 픽업 333곳도 여기에 있습니다.</li>
+        <li><b>YDERZ 검증 핀 158개</b> — 방탄차 3대, 랜디의 위시리스트 차량, 히든 차량·장비, 스토리 주요 지점처럼 공략과 직접 연결되는 위치입니다.</li>
+        <li><b>핀을 누르면</b> 위치 설명·주의사항과 그 장소를 다룬 공략 링크가 바로 뜹니다. 발견 완료를 누르면 진행률이 올라갑니다.</li>
+        <li><b>진행률은 브라우저에만</b> 저장됩니다. 로그인도, 서버 전송도 없고 브라우저 데이터를 지우면 초기화됩니다.</li>
+      </ul>
+
+      <a class="more" href="/gta6/">공략 지도 열기 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- ============================ 공략 가이드 -->
+    <section class="sec" id="guides">
+      <h2>공략 가이드 — 순서와 조건을 볼 때</h2>
+
+      <p>
+        미션 하나에 페이지 하나입니다. 각 페이지는
+        <b>핵심 요약 → 정보 표 → 선행 조건 → 단계별 진행 순서 → 놓치면 소멸·주의 → 실전 팁 → 자주 막히는 곳 → 실플레이 확인 메모</b>
+        순서로 되어 있어, 위에서부터 읽으면 그대로 따라 할 수 있습니다.
+      </p>
+      <ul>
+        <li><b>메인 미션 99편</b> — 프롤로그·챕터 1 22편, 챕터 2 11편, 챕터 3 30편, 챕터 4 27편, 챕터 5·엔딩 9편.</li>
+        <li><b>⚠️ 놓치면 소멸</b> — 체크 항목 36개와 되돌아올 수 없는 5지점을 진행 순서 그대로 표에 넣었습니다. 관광 사기·체크아웃처럼 챕터를 닫는 미션이 기준입니다.</li>
+        <li><b>위치·차량 공략 10편</b> — 방탄차, 랜디의 위시리스트, 군용 험비, 무료·유료 차고 13곳 같은 편입니다.</li>
+        <li><b>반복 활동 5편</b> — 차량 요청, 강도 기회, 하이스트 계약처럼 하루 단위로 도는 콘텐츠.</li>
+        <li><b>엔딩 8개 분기</b> — 마지막 선택이 무엇으로 갈리는지 한 표에서 비교합니다.</li>
+      </ul>
+
+      <a class="more" href="/gta6/guides/">공략 가이드 열기 <span aria-hidden="true">→</span></a>
+
+      <div class="linkgrid">
+        <a href="/gta6/guides/story/">메인 미션 전체 순서 <em>99편</em></a>
+        <a href="/gta6/guides/missables/">⚠️ 놓치면 못 하는 미션 <em>36항목</em></a>
+        <a href="/gta6/guides/randy-wishlist/">랜디의 위시리스트 <em>17대</em></a>
+        <a href="/gta6/guides/bulletproof-car/">방탄차 얻는 법 <em>3대</em></a>
+        <a href="/gta6/guides/garages/">차고 총정리 <em>13곳 + 8곳</em></a>
+        <a href="/gta6/guides/humvee/">군용 험비 위치 <em>매각 $9,760</em></a>
+        <a href="/gta6/guides/vehicle-requests/">차량 요청 <em>하루 3회</em></a>
+        <a href="/gta6/guides/dirty-work/">더러운 작업 공략 <em>초반 미션</em></a>
+      </div>
+    </section>
+
+    <!-- ============================ 처음 오셨다면 -->
+    <section class="sec" id="start">
+      <h2>처음 오셨다면 이 순서로</h2>
+
+      <ol>
+        <li><b>지금 챕터를 확인합니다.</b> <a href="/gta6/guides/story/">메인 미션 전체 순서</a>에서 진행 중인 챕터를 찾고, 그 챕터의 마감선이 어디인지 먼저 봅니다.</li>
+        <li><b>하려는 미션 페이지를 엽니다.</b> 선행 조건과 놓치면 소멸 항목을 먼저 읽고, 그다음 진행 순서를 따라갑니다.</li>
+        <li><b>위치가 헷갈리면 지도로 넘어갑니다.</b> <a href="/gta6/">공략 지도</a>에서 핀을 찍으면 해당 공략으로 다시 돌아옵니다.</li>
+      </ol>
+    </section>
+
+    <!-- ============================ 자주 묻는 질문 -->
+    <section class="sec faq" id="faq">
+      <h2>자주 묻는 질문</h2>
+
+      <details>
+        <summary>공략 지도와 공략 가이드는 무엇이 다른가요?</summary>
+        <div class="a">지도는 <b>위치</b>, 가이드는 <b>순서와 조건</b>입니다. 지도에서 핀을 찍어 차량·수집품 위치를 확인하고, 미션 진행은 가이드에서 단계별로 봅니다. 두 화면은 서로 링크로 이어져 있습니다.</div>
+      </details>
+      <details>
+        <summary>회원가입이나 결제가 필요한가요?</summary>
+        <div class="a">아니요. 로그인 계정을 만들지 않는 정보 제공 사이트이고, 지도와 가이드 모두 무료로 봅니다. 광고는 Google AdSense로 게재되며, 광고 여부가 공략 내용에 영향을 주지 않습니다.</div>
+      </details>
+      <details>
+        <summary>지도의 발견 완료 체크는 어디에 저장되나요?</summary>
+        <div class="a">방문한 브라우저의 저장 공간(localStorage)에만 남고 서버로 보내지 않습니다. 다른 기기와 공유되지 않고, 브라우저 데이터를 지우면 체크도 함께 초기화됩니다.</div>
+      </details>
+      <details>
+        <summary>GTA 6 한국어판 기준인가요?</summary>
+        <div class="a">네. 인게임 화면에 찍힌 한국어 표기를 기준으로 미션명·금액·버튼 프롬프트를 적습니다. 해외 공략과 수치가 다르면 양쪽 값을 함께 적고, 어느 쪽이 화면에 찍힌 값인지 밝힙니다.</div>
+      </details>
+      <details>
+        <summary>공략은 어떻게 만드나요?</summary>
+        <div class="a">직접 플레이한 영상·스크린샷에서 위치와 값을 확인하고, 해외 공략과 교차 확인한 뒤 웹용으로 다시 씁니다. 확인하지 못한 절차는 단정하지 않고 “확인되지 않음”으로 남깁니다. 자세한 기준은 <a href="/about/" style="color:var(--cyan);font-weight:700">소개 페이지</a>에 있습니다.</div>
+      </details>
+      <details>
+        <summary>지도 핀이 실제 위치와 조금 다른데 왜 그런가요?</summary>
+        <div class="a">지도 핀은 근사 위치입니다. 수집품·활동 좌표는 공개 데이터(CC BY 4.0)를 쓰기 때문에 지도 위에서는 몇 걸음 어긋날 수 있습니다. 정확한 좌표와 동선은 각 공략 글에 넣은 인게임 지도와 화면 캡처로 안내합니다.</div>
+      </details>
+      <details>
+        <summary>공략이 실제 게임과 다르면 어디에 알리나요?</summary>
+        <div class="a"><a href="/contact/" style="color:var(--cyan);font-weight:700">문의 페이지</a>의 양식대로 youngdo.kim@yderz.com에 알려 주세요. 영업일 기준 3일 이내 회신을 목표로 하고, 확인되면 본문을 고친 뒤 최종 정리일을 갱신합니다.</div>
+      </details>
+    </section>
+
+    <!-- ============================ 최근 업데이트 -->
+    <section class="sec" id="updates">
+      <h2>최근 업데이트</h2>
+      <p class="sub">공략 본문과 지도에 반영한 날짜입니다</p>
+
+      <ul class="updates">
+        <li><time datetime="2026-12-17">2026-12-17</time><span><a href="/gta6/guides/vehicle-requests/">차량 요청</a> 등 반복 활동 공략에 실플레이 화면을 보강했습니다.</span></li>
+        <li><time datetime="2026-12-16">2026-12-16</time><span>메인 미션 99편의 제목·설명·공유 이미지를 한 기준으로 정리하고, 안내 문구가 겹치던 항목을 다듬었습니다.</span></li>
+        <li><time datetime="2026-12-15">2026-12-15</time><span>챕터 3 후반과 챕터 4 도입 미션에 실플레이 컷을 반영하고, 화면에 찍힌 값과 다른 표기를 정정했습니다.</span></li>
+        <li><time datetime="2026-12-14">2026-12-14</time><span>공략 지도 바탕을 벡터 직접 렌더로 바꿔, 확대할 때 끊기던 고속도로·다리를 이어 붙였습니다.</span></li>
+      </ul>
+    </section>
+
+    <!-- ============================ 운영 안내 -->
+    <section class="sec" id="operator">
+      <h2>운영 · 문의</h2>
+      <p>
+        yderz.com은 YDERZ(와이더즈)가 개인으로 운영하는 비공식 팬 공략 사이트입니다.
+        GTA 6과 관련 상표·이미지·게임 데이터는 Rockstar Games의 자산이며, Rockstar Games와 제휴·후원 관계가 없습니다.
+      </p>
+      <p>
+        공략 오류 제보와 정정 요청은 <a href="/contact/" style="color:var(--cyan);font-weight:700">문의 페이지</a>로 받습니다.
+        운영 주체와 검증 기준은 <a href="/about/" style="color:var(--cyan);font-weight:700">소개</a>,
+        쿠키·광고 처리 방침은 <a href="/privacy/" style="color:var(--cyan);font-weight:700">개인정보처리방침</a>에 정리해 두었습니다.
+      </p>
+
+      <div class="mini" style="margin-top:16px">
+        <a href="/about/">소개</a>
+        <a href="/contact/">문의 · 오류 제보</a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -147,6 +409,7 @@
       <a href="/gta6/">공략 지도</a>
       <a href="/gta6/guides/#ch1-missions">메인 미션 공략</a>
       <a href="/gta6/guides/">공략 가이드</a>
+      <a href="/gta6/guides/missables/">놓치면 못 하는 미션</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
       <a href="/privacy/">개인정보처리방침</a>
