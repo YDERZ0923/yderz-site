@@ -394,6 +394,13 @@ var POSTS = [
    url:"https://yderz.com/gta6/guides/randy-wishlist/",
    blog:"https://blog.naver.com/yderz/224509241523", blogLabel:"랜디 위시리스트 총정리 (블로그)"},
 
+  {id:"h9", tab:"vehicle", type:"방탄차", region:"엠브로시아 서쪽", diff:"중", check:true, date:"2026-12-22",
+   title:"방탄차 — 클라시크 에맨시페이터 스탈리언",
+   loc:"엠브로시아 서쪽 프롤스워터 방향 목조 차고 · 옆문 키패드 120113",
+   warn:"탑승하면 경보가 울립니다. 셔터가 아니라 옆문 옆 키패드에 120113을 입력하세요. 차고가 비어 있으면 스토리를 조금 더 진행한 뒤 다시 오세요. 지붕·뒤 유리가 약점입니다.",
+   reward:"방탄 앞·옆 유리·타이어·엔진 머슬카 (등록비 $10,650)",
+   tags:["코드 120113","방탄 4호","질소 장착"], url:"/gta6/guides/emancipator-stallion/"},
+
   /* ---------------- 무기·팁 ---------------- */
   {id:"t1", tab:"tip", kind:"히든미션", check:true, date:"2026-11-25",
    title:"챕터1·2 히든미션 — 놓치면 다시 못 깨는 것들",
@@ -453,6 +460,7 @@ var PINS = [
   {id:"p9", slug:"money-glitch", post:"t3", cat:"tip", x:63.07, y:70.22, label:"돈복사"},
   {id:"p10", slug:"bourbon-windsor", post:"h6", cat:"vehicle", grp:"bulletproof", x:73.45, y:43.80, label:"버번 윈저"},
   {id:"p11", slug:"zorusso", post:"h7", cat:"vehicle", grp:"bulletproof", x:68.70, y:68.20, label:"쓰나미 조루쏘"},
+  {id:"p13", slug:"emancipator-stallion", post:"h9", cat:"vehicle", grp:"bulletproof", x:49.90, y:32.90, label:"스탈리언"},
   {id:"p12", slug:"randy-wishlist", post:"h8", cat:"vehicle", kind:"차량 목록", x:57.00, y:49.70, label:"랜디 전시장",
    title:"랜디의 위시리스트 — 리오나이다 오토 월드", loc:"발세로 리오나이다 오토 월드 · 전시장 옆 정비 구역 안쪽 차고 (반납)", warn:"17대를 모두 여기로 가져옵니다. 반납 전에 북쪽 주유소나 페이 앤 스프레이에서 수리하면 상태 보너스를 지킬 수 있습니다.", url:"/gta6/guides/randy-wishlist/"},
   {id:"s18a", slug:"car-service", post:"m34", cat:"story", x:65.84, y:61.14, label:"18편 · 자동차 서비스",
@@ -900,7 +908,7 @@ function drawDataAt(tx, ty, s){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
   drawMapLabels(ctx, W, H, tx, ty, s);
-  /* 방탄차 3대만 보기 중에는 수집품·활동 점도 비켜 둔다 */
+  /* 방탄차 4대만 보기 중에는 수집품·활동 점도 비켜 둔다 */
   if(state.solo){ md.hits = []; return; }
 
   var q = state.q ? state.q.toLowerCase() : "";
@@ -1319,7 +1327,7 @@ function renderCounts(){
   지도 — 핀 렌더
 ============================================================ */
 function pinVisible(pin){
-  /* 방탄차 3대만 보기 — 다른 핀은 스토리·차량 구분 없이 잠시 숨긴다 */
+  /* 방탄차 4대만 보기 — 다른 핀은 스토리·차량 구분 없이 잠시 숨긴다 */
   if(state.solo) return pin.grp === state.solo;
   if(pin.grp && !state.grp[pin.grp]) return false;
   if(!state.pinCat[pin.cat]) return false;
@@ -1354,14 +1362,14 @@ function renderPins(){
   renderSolo();
 }
 
-/* 방탄차 3대만 보기 — 칩을 누르면 일반 차량·스토리 핀과 섞이지 않고 3대만 따로 뜨고,
+/* 방탄차 4대만 보기 — 칩을 누르면 일반 차량·스토리 핀과 섞이지 않고 4대만 따로 뜨고,
    같은 칩을 다시 누르면 보던 필터 그대로 돌아온다. */
 function renderSolo(){
   var box = document.getElementById("soloPanel");
   if(!box) return;
   if(!state.solo){ box.classList.add("hide"); box.innerHTML = ""; return; }
   var list = PINS.filter(function(p){ return p.grp === state.solo; });
-  var names = {p1:"브라바도 데빌즈 로프 건틀렛", p10:"버킹엄 버번 윈저", p11:"그랑포르마 쓰나미 조루쏘"};
+  var names = {p1:"브라바도 데빌즈 로프 건틀렛", p10:"버킹엄 버번 윈저", p11:"그랑포르마 쓰나미 조루쏘", p13:"클라시크 에맨시페이터 스탈리언"};
   box.innerHTML =
     '<div class="solo-head"><b>🛡️ 방탄차 ' + list.length + '대만 지도에 표시 중</b>' +
       '<span>일반 차량·스토리 핀은 숨겼습니다 · 칩을 다시 누르면 전체 핀</span></div>' +
@@ -1374,7 +1382,7 @@ function renderSolo(){
         '<span class="r-sub">' + esc(sub) + '</span></span>' +
         '<span class="r-go">지도에서 →</span></button></li>';
     }).join("") + '</ul>' +
-    '<a class="solo-blog" href="https://blog.naver.com/yderz/224509263024" target="_blank" rel="noopener">블로그 총정리 — 방탄차 3종 위치·등록비·해금 조건 <span aria-hidden="true">↗</span></a>';
+    '<a class="solo-blog" href="/gta6/guides/armored-cars/">방탄차 4종 비교 — 위치·등록비·방탄 범위 <span aria-hidden="true">↗</span></a>';
   box.classList.remove("hide");
 }
 
@@ -2092,7 +2100,7 @@ document.querySelector(".map-filters").addEventListener("click", function(e){
   drawData();
 });
 
-/* 방탄차 3대 목록에서 바로 핀 열기 */
+/* 방탄차 4대 목록에서 바로 핀 열기 */
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-solopin]");
   if(!b) return;
