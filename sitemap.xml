@@ -332,7 +332,13 @@
   </url>
   <url>
     <loc>https://yderz.com/gta6/guides/another-life/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yderz.com/gta6/guides/pool-day/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -398,7 +404,7 @@
   </url>
   <url>
     <loc>https://yderz.com/gta6/guides/amateur-hour/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
