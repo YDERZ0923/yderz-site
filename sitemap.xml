@@ -8,13 +8,13 @@
   </url>
   <url>
     <loc>https://yderz.com/gta6/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yderz.com/gta6/guides/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -470,13 +470,13 @@
   </url>
   <url>
     <loc>https://yderz.com/gta6/guides/vcia-takedown/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yderz.com/gta6/guides/tie-up-loose-ends/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -873,6 +873,18 @@
 <url>
     <loc>https://yderz.com/gta6/guides/pick-up-shayna/</loc>
     <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yderz.com/gta6/guides/thats-where-the-money-is/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yderz.com/gta6/guides/saber-shipping-yard/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
