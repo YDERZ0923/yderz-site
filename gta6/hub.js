@@ -309,7 +309,7 @@ var POSTS = [
   {id:"fully-catered", tab:"story", ch:"4", ep:"챕터 4", epLabel:"86번째", check:true, date:"2027-01-01",
    title:"케이터링 서비스 (Fully Catered)", sum:"VCIA 기내식 구역에서 Plane & Simple 트럭을 록리지로 인도하고, 작전실 라울과 모조 지폐를 가방에 담습니다. 지폐는 보상이 아닙니다.",
    tags:["기내식 트럭","가방 채우기"], url:"/gta6/guides/fully-catered/"},
-  {id:"vcia-takedown", tab:"story", ch:"4", ep:"챕터 4", epLabel:"87번째", check:true, date:"2026-12-09",
+  {id:"vcia-takedown", tab:"story", ch:"4", ep:"챕터 4", epLabel:"87번째", check:true, date:"2027-01-02",
    title:"VCIA 테이크다운 (VCIA Takedown)", sum:"공항 준비 네 건과 헤드라이너를 마치고 시작하는 공항 습격. 제이슨 옥상 5분 구간을 넘기면 $250,000.",
    tags:["공항 습격","$250,000"], url:"/gta6/guides/vcia-takedown/"},
   {id:"tie-up-loose-ends", tab:"story", ch:"4", ep:"챕터 4", epLabel:"88번째", check:true, date:"2026-12-09",
